@@ -6,20 +6,20 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 
 | | |
 |---|---|
-| Masterlist mods | 12333 |
-| Matched exactly by name | 2786 |
-| Matched fuzzily (>= 0.9) | 727 |
-| Unmatched | 8820 |
+| Masterlist mods | 12385 |
+| Matched exactly by name | 2798 |
+| Matched fuzzily (>= 0.9) | 748 |
+| Unmatched | 8839 |
 
 ## What the match would add
 
 - 33 currently unsorted mods would receive a category from their
   Nexus listing.
-- 1153 mods have a Nexus category that disagrees with the
+- 1156 mods have a Nexus category that disagrees with the
   masterlist group. Disagreement is information, not an instruction; each needs
   a look before anything changes.
-- 1900 dependency edges from author-maintained Requirements tables land
-  on matched masterlist mods, 866 of them resolved to a uuid on both
+- 1903 dependency edges from author-maintained Requirements tables land
+  on matched masterlist mods, 865 of them resolved to a uuid on both
   ends and usable as load-after constraints today.
 
 ### Sample category fills
@@ -31,8 +31,8 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 - EW_Proficiency_Potion: Utilities (fuzzy match)
 - Exhaustion: User Interface (fuzzy match)
 - Guilt-Free Slayer Form: Quests (fuzzy match)
-- DuplicationSE: User Interface (fuzzy match)
 - Initiative Variants - D20: Gameplay (fuzzy match)
+- DuplicationSE: User Interface (fuzzy match)
 - AskewShaders: Utilities (fuzzy match)
 - BetterDualWieldingAlt: Gameplay (fuzzy match)
 - BG3CraftingUpdate: Gameplay (fuzzy match)
@@ -54,8 +54,8 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 - AnimationUnlocker: ours Resources (section-majority), Nexus says Animations
 - PixellBytes' Adjustable Party Limit: ours Miscellaneous (section-majority), Nexus says Companions
 - Fade's Assorted Treasure Expansion: ours Equipment (section-majority), Nexus says Gameplay
-- Auto Send Food To Camp: ours Utilities (section-majority), Nexus says Gameplay
 - Myky's Heads: ours Heads (section-majority), Nexus says Character Customization
+- Auto Send Food To Camp: ours Utilities (section-majority), Nexus says Gameplay
 - HT_Lesser Restoration: Assorted Bug Fixes: ours Bug Fixes (section-majority), Nexus says Gameplay
 - Race CC Universal Automatic Patcher (UAP): ours Bug Fixes (section-majority), Nexus says Races
 - HT_Early Access Scenes Restored: ours Bug Fixes (section-majority), Nexus says Gameplay
