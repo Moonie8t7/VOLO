@@ -1,7 +1,7 @@
 {
   "$schema": "./masterlist.schema.json",
   "version": "2.0.0",
-  "generated": "2026-12-04T05:41:31.012Z",
+  "generated": "2026-12-04T15:41:15.767Z",
   "generator": "scripts/mine-corpus.mjs",
   "license": "CC0-1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -41,11 +41,11 @@
     ]
   },
   "provenance": {
-    "ordersAnalysed": 236,
+    "ordersAnalysed": 237,
     "working": 184,
-    "broken": 50,
+    "broken": 51,
     "unlabelled": 2,
-    "externalDependencyEdges": 898,
+    "externalDependencyEdges": 899,
     "ordersWithKnownBuild": 6,
     "sequencePairsSetAside": []
   },
@@ -277,9 +277,9 @@
       },
       "evidence": {
         "source": "curated",
-        "installs": 226,
+        "installs": 227,
         "workingInstalls": 177,
-        "brokenInstalls": 47,
+        "brokenInstalls": 48,
         "voloSortedInstalls": 93
       },
       "absence": {
@@ -303,9 +303,9 @@
       },
       "evidence": {
         "source": "curated",
-        "installs": 204,
+        "installs": 205,
         "workingInstalls": 162,
-        "brokenInstalls": 40,
+        "brokenInstalls": 41,
         "voloSortedInstalls": 78
       },
       "usesScriptExtender": true,
@@ -442,9 +442,9 @@
       "divider": 2,
       "evidence": {
         "source": "section",
-        "installs": 144,
+        "installs": 145,
         "workingInstalls": 111,
-        "brokenInstalls": 33,
+        "brokenInstalls": 34,
         "voloSortedInstalls": 57
       }
     },
@@ -869,9 +869,9 @@
       "divider": 2,
       "evidence": {
         "source": "section",
-        "installs": 102,
+        "installs": 103,
         "workingInstalls": 83,
-        "brokenInstalls": 18,
+        "brokenInstalls": 19,
         "voloSortedInstalls": 47
       },
       "absence": {
@@ -931,9 +931,9 @@
       "divider": 31,
       "evidence": {
         "source": "section-majority",
-        "installs": 96,
+        "installs": 97,
         "workingInstalls": 72,
-        "brokenInstalls": 24,
+        "brokenInstalls": 25,
         "voloSortedInstalls": 42
       },
       "absence": {
@@ -1049,6 +1049,35 @@
       "usesScriptExtender": true
     },
     {
+      "name": "Expansion",
+      "uuid": "a2c4b0fc-e745-41df-81b7-fa53950d86a0",
+      "group": "Resources",
+      "version": "37013965879902210",
+      "dependencies": [
+        {
+          "uuid": "755a8a72-407f-4f0d-9a33-274ac0f0b53d",
+          "name": "Mod Configuration Menu"
+        }
+      ],
+      "featureFlags": [
+        "Lua"
+      ],
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 16,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 90,
+        "workingInstalls": 73,
+        "brokenInstalls": 17,
+        "voloSortedInstalls": 35
+      },
+      "usesScriptExtender": true,
+      "absence": {
+        "held": 24,
+        "witnesses": 24
+      }
+    },
+    {
       "name": "Fade's Assorted Treasure Expansion",
       "uuid": "fef3fbd7-4a38-01e2-d37c-14c217c4b31e",
       "group": "Equipment",
@@ -1112,35 +1141,6 @@
         "voloSortedInstalls": 36
       },
       "usesScriptExtender": true
-    },
-    {
-      "name": "Expansion",
-      "uuid": "a2c4b0fc-e745-41df-81b7-fa53950d86a0",
-      "group": "Resources",
-      "version": "37013965879902210",
-      "dependencies": [
-        {
-          "uuid": "755a8a72-407f-4f0d-9a33-274ac0f0b53d",
-          "name": "Mod Configuration Menu"
-        }
-      ],
-      "featureFlags": [
-        "Lua"
-      ],
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 16,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 89,
-        "workingInstalls": 73,
-        "brokenInstalls": 16,
-        "voloSortedInstalls": 35
-      },
-      "usesScriptExtender": true,
-      "absence": {
-        "held": 24,
-        "witnesses": 24
-      }
     },
     {
       "name": "Tav's Hairpack - Icon Patch",
@@ -3447,6 +3447,23 @@
       }
     },
     {
+      "name": "Weightless Consumables",
+      "uuid": "1d582ce5-a2e3-9938-d44d-e5f7256e9bbe",
+      "group": "Gameplay",
+      "folder": "WeightlessConsumables_1d582ce5-a2e3-9938-d44d-e5f7256e9bbe",
+      "author": "Belinn",
+      "version": "1.0.0.3",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 5,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 51,
+        "workingInstalls": 37,
+        "brokenInstalls": 14,
+        "voloSortedInstalls": 21
+      }
+    },
+    {
       "name": "Wings Character Customisation - WCC",
       "uuid": "d07015de-33a8-6ee9-cda2-571c7bf39008",
       "group": "Bodies",
@@ -3590,20 +3607,22 @@
       }
     },
     {
-      "name": "Weightless Consumables",
-      "uuid": "1d582ce5-a2e3-9938-d44d-e5f7256e9bbe",
-      "group": "Gameplay",
-      "folder": "WeightlessConsumables_1d582ce5-a2e3-9938-d44d-e5f7256e9bbe",
-      "author": "Belinn",
-      "version": "1.0.0.3",
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 5,
+      "name": "PixellBytes' Tactician Enhanced",
+      "uuid": "7d6712c3-3b64-e94d-6f1a-9de67678b44b",
+      "group": "Environment",
+      "folder": "TacticianEnhanced_7d6712c3-3b64-e94d-6f1a-9de67678b44b",
+      "version": "36451009484029952",
+      "divider": 31,
       "evidence": {
         "source": "section-majority",
         "installs": 50,
         "workingInstalls": 37,
         "brokenInstalls": 13,
-        "voloSortedInstalls": 21
+        "voloSortedInstalls": 16
+      },
+      "absence": {
+        "held": 1,
+        "witnesses": 1
       }
     },
     {
@@ -3672,25 +3691,6 @@
         "workingInstalls": 45,
         "brokenInstalls": 4,
         "voloSortedInstalls": 15
-      }
-    },
-    {
-      "name": "PixellBytes' Tactician Enhanced",
-      "uuid": "7d6712c3-3b64-e94d-6f1a-9de67678b44b",
-      "group": "Environment",
-      "folder": "TacticianEnhanced_7d6712c3-3b64-e94d-6f1a-9de67678b44b",
-      "version": "36451009484029952",
-      "divider": 31,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 49,
-        "workingInstalls": 37,
-        "brokenInstalls": 12,
-        "voloSortedInstalls": 16
-      },
-      "absence": {
-        "held": 1,
-        "witnesses": 1
       }
     },
     {
@@ -4678,6 +4678,27 @@
       }
     },
     {
+      "name": "Ancient Mega Pack",
+      "uuid": "c6c0d2bd-6198-de9e-30ad-e8cda1793025",
+      "group": "Equipment",
+      "alternateNames": [
+        "Ancient Mega Pack + REL (random loot)"
+      ],
+      "folder": "REL_Full_Ancient_c6c0d2bd-6198-de9e-30ad-e8cda1793025",
+      "divider": 31,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 43,
+        "workingInstalls": 25,
+        "brokenInstalls": 18,
+        "voloSortedInstalls": 22
+      },
+      "absence": {
+        "held": 17,
+        "witnesses": 17
+      }
+    },
+    {
       "name": "Boo Evolved",
       "uuid": "23c93c86-d13f-569d-89b2-ac872a7a19bc",
       "group": "Spells",
@@ -4813,27 +4834,6 @@
         "workingInstalls": 33,
         "brokenInstalls": 9,
         "voloSortedInstalls": 19
-      }
-    },
-    {
-      "name": "Ancient Mega Pack",
-      "uuid": "c6c0d2bd-6198-de9e-30ad-e8cda1793025",
-      "group": "Equipment",
-      "alternateNames": [
-        "Ancient Mega Pack + REL (random loot)"
-      ],
-      "folder": "REL_Full_Ancient_c6c0d2bd-6198-de9e-30ad-e8cda1793025",
-      "divider": 31,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 42,
-        "workingInstalls": 25,
-        "brokenInstalls": 17,
-        "voloSortedInstalls": 22
-      },
-      "absence": {
-        "held": 17,
-        "witnesses": 17
       }
     },
     {
@@ -5424,6 +5424,23 @@
       }
     },
     {
+      "name": "Level_9_Hotbar_Slots",
+      "uuid": "2c92a4e4-a565-a60d-df27-120fbe28dce4",
+      "group": "User Interface",
+      "folder": "Level_9_Hotbar_Slots_2c92a4e4-a565-a60d-df27-120fbe28dce4",
+      "author": "Kane1073",
+      "version": "1.0.0.3",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 2,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 40,
+        "workingInstalls": 30,
+        "brokenInstalls": 10,
+        "voloSortedInstalls": 23
+      }
+    },
+    {
       "name": "LIX_OriginDialogTags",
       "uuid": "4d98334b-85cc-6e74-9d83-12ce80e8793c",
       "group": "Gameplay",
@@ -5610,6 +5627,20 @@
       }
     },
     {
+      "name": "ElvenWeaponryLongbows",
+      "uuid": "1b2f6885-ce5d-46e1-91c5-275b523fe469",
+      "group": "Equipment",
+      "version": "36873224096579584",
+      "divider": 42,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 39,
+        "workingInstalls": 29,
+        "brokenInstalls": 9,
+        "voloSortedInstalls": 16
+      }
+    },
+    {
       "name": "EotB Universal Automatic Patcher",
       "uuid": "3c69aa47-b4d6-437c-996e-a4172c36ecf2",
       "group": "Character Customization",
@@ -5726,23 +5757,6 @@
       }
     },
     {
-      "name": "Level_9_Hotbar_Slots",
-      "uuid": "2c92a4e4-a565-a60d-df27-120fbe28dce4",
-      "group": "User Interface",
-      "folder": "Level_9_Hotbar_Slots_2c92a4e4-a565-a60d-df27-120fbe28dce4",
-      "author": "Kane1073",
-      "version": "1.0.0.3",
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 2,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 39,
-        "workingInstalls": 30,
-        "brokenInstalls": 9,
-        "voloSortedInstalls": 23
-      }
-    },
-    {
       "name": "Loulette New Heads",
       "uuid": "858e5621-d625-6b87-5b0b-954c0f95f969",
       "group": "Heads",
@@ -5844,17 +5858,26 @@
       }
     },
     {
-      "name": "ElvenWeaponryLongbows",
-      "uuid": "1b2f6885-ce5d-46e1-91c5-275b523fe469",
-      "group": "Equipment",
-      "version": "36873224096579584",
-      "divider": 42,
+      "name": "AbsoluteWrath",
+      "uuid": "9010c099-c1e7-4ea8-8990-a883d6814975",
+      "group": "Gameplay",
+      "version": "72198344411185152",
+      "featureFlags": [
+        "Lua"
+      ],
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 18.5,
       "evidence": {
         "source": "section-majority",
         "installs": 38,
         "workingInstalls": 29,
-        "brokenInstalls": 8,
-        "voloSortedInstalls": 16
+        "brokenInstalls": 9,
+        "voloSortedInstalls": 18
+      },
+      "usesScriptExtender": true,
+      "absence": {
+        "held": 3,
+        "witnesses": 3
       }
     },
     {
@@ -6047,29 +6070,6 @@
         "workingInstalls": 30,
         "brokenInstalls": 8,
         "voloSortedInstalls": 12
-      }
-    },
-    {
-      "name": "AbsoluteWrath",
-      "uuid": "9010c099-c1e7-4ea8-8990-a883d6814975",
-      "group": "Gameplay",
-      "version": "72198344411185152",
-      "featureFlags": [
-        "Lua"
-      ],
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 18.5,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 37,
-        "workingInstalls": 29,
-        "brokenInstalls": 8,
-        "voloSortedInstalls": 18
-      },
-      "usesScriptExtender": true,
-      "absence": {
-        "held": 3,
-        "witnesses": 3
       }
     },
     {
@@ -8198,6 +8198,20 @@
       ]
     },
     {
+      "name": "D20Initiative",
+      "uuid": "1504a1b3-0934-8264-9e12-ed0f4ceecdde",
+      "group": "Gameplay",
+      "folder": "D20Initiative_1504a1b3-0934-8264-9e12-ed0f4ceecdde",
+      "divider": 5,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 31,
+        "workingInstalls": 22,
+        "brokenInstalls": 9,
+        "voloSortedInstalls": 20
+      }
+    },
+    {
       "name": "Daughter of the Grove Set ✧",
       "uuid": "c5a10546-e3b8-4433-be74-5bfd3fc806aa",
       "group": "Equipment",
@@ -8237,6 +8251,22 @@
       "absence": {
         "held": 1,
         "witnesses": 1
+      }
+    },
+    {
+      "name": "Elven_Weaponry_Tutorial_Chest",
+      "uuid": "639931a5-e4fc-4b25-92d2-7b7ffd2d4b40",
+      "group": "Equipment",
+      "alternateNames": [
+        "Elven_Weaponry_Tutorial_Chest_Smithing_Kit"
+      ],
+      "divider": 29,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 31,
+        "workingInstalls": 23,
+        "brokenInstalls": 7,
+        "voloSortedInstalls": 14
       }
     },
     {
@@ -8386,6 +8416,24 @@
         "workingInstalls": 26,
         "brokenInstalls": 4,
         "voloSortedInstalls": 13
+      }
+    },
+    {
+      "name": "MoveFaster",
+      "uuid": "681a3e27-15c3-eb9f-84e1-72449d937682",
+      "group": "Gameplay",
+      "folder": "MoveFaster_681a3e27-15c3-eb9f-84e1-72449d937682",
+      "divider": 18.5,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 31,
+        "workingInstalls": 21,
+        "brokenInstalls": 10,
+        "voloSortedInstalls": 16
+      },
+      "absence": {
+        "held": 3,
+        "witnesses": 3
       }
     },
     {
@@ -8605,20 +8653,6 @@
       }
     },
     {
-      "name": "D20Initiative",
-      "uuid": "1504a1b3-0934-8264-9e12-ed0f4ceecdde",
-      "group": "Gameplay",
-      "folder": "D20Initiative_1504a1b3-0934-8264-9e12-ed0f4ceecdde",
-      "divider": 5,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 30,
-        "workingInstalls": 22,
-        "brokenInstalls": 8,
-        "voloSortedInstalls": 20
-      }
-    },
-    {
       "name": "Dint999_Hairstyles",
       "uuid": "69b3279a-d5c0-9bf3-67da-823ec359b44a",
       "group": "Hair",
@@ -8646,22 +8680,6 @@
         "workingInstalls": 22,
         "brokenInstalls": 8,
         "voloSortedInstalls": 13
-      }
-    },
-    {
-      "name": "Elven_Weaponry_Tutorial_Chest",
-      "uuid": "639931a5-e4fc-4b25-92d2-7b7ffd2d4b40",
-      "group": "Equipment",
-      "alternateNames": [
-        "Elven_Weaponry_Tutorial_Chest_Smithing_Kit"
-      ],
-      "divider": 29,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 30,
-        "workingInstalls": 23,
-        "brokenInstalls": 6,
-        "voloSortedInstalls": 14
       }
     },
     {
@@ -8816,24 +8834,6 @@
         "workingInstalls": 28,
         "brokenInstalls": 2,
         "voloSortedInstalls": 9
-      }
-    },
-    {
-      "name": "MoveFaster",
-      "uuid": "681a3e27-15c3-eb9f-84e1-72449d937682",
-      "group": "Gameplay",
-      "folder": "MoveFaster_681a3e27-15c3-eb9f-84e1-72449d937682",
-      "divider": 18.5,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 30,
-        "workingInstalls": 21,
-        "brokenInstalls": 9,
-        "voloSortedInstalls": 16
-      },
-      "absence": {
-        "held": 3,
-        "witnesses": 3
       }
     },
     {
@@ -9032,6 +9032,19 @@
         "installs": 29,
         "workingInstalls": 24,
         "brokenInstalls": 5,
+        "voloSortedInstalls": 12
+      }
+    },
+    {
+      "name": "Elven_Weaponry_Daggers",
+      "uuid": "e3867982-8e20-4f2a-9066-9f170b19baa8",
+      "group": "Equipment",
+      "divider": 42,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 29,
+        "workingInstalls": 19,
+        "brokenInstalls": 9,
         "voloSortedInstalls": 12
       }
     },
@@ -9564,19 +9577,6 @@
       "usesScriptExtender": true
     },
     {
-      "name": "Elven_Weaponry_Daggers",
-      "uuid": "e3867982-8e20-4f2a-9066-9f170b19baa8",
-      "group": "Equipment",
-      "divider": 42,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 28,
-        "workingInstalls": 19,
-        "brokenInstalls": 8,
-        "voloSortedInstalls": 12
-      }
-    },
-    {
       "name": "Ember's Enchanted Instruments - Lutes",
       "uuid": "1fa5635b-d2d9-a787-de32-38ad8b05ef2f",
       "group": "Equipment",
@@ -9805,6 +9805,26 @@
         "brokenInstalls": 5,
         "voloSortedInstalls": 7
       }
+    },
+    {
+      "name": "Ancient Mega Pack Plus",
+      "uuid": "fcf1d25f-1309-a9f7-ff14-974e39880e42",
+      "group": "Bug Fixes",
+      "folder": "AMP_Plus_fcf1d25f-1309-a9f7-ff14-974e39880e42",
+      "divider": 104,
+      "evidence": {
+        "source": "section",
+        "installs": 27,
+        "workingInstalls": 17,
+        "brokenInstalls": 10,
+        "voloSortedInstalls": 15
+      },
+      "dependencies": [
+        {
+          "uuid": "c6c0d2bd-6198-de9e-30ad-e8cda1793025",
+          "name": "Ancient Mega Pack"
+        }
+      ]
     },
     {
       "name": "Arcanist Feat SE",
@@ -10123,6 +10143,19 @@
         "workingInstalls": 24,
         "brokenInstalls": 3,
         "voloSortedInstalls": 9
+      }
+    },
+    {
+      "name": "ElvenBladeWeaponry",
+      "uuid": "922c2661-a59b-4ed9-80ab-796dda4d6dd9",
+      "group": "Equipment",
+      "divider": 42,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 27,
+        "workingInstalls": 18,
+        "brokenInstalls": 8,
+        "voloSortedInstalls": 12
       }
     },
     {
@@ -10445,26 +10478,6 @@
       }
     },
     {
-      "name": "Ancient Mega Pack Plus",
-      "uuid": "fcf1d25f-1309-a9f7-ff14-974e39880e42",
-      "group": "Bug Fixes",
-      "folder": "AMP_Plus_fcf1d25f-1309-a9f7-ff14-974e39880e42",
-      "divider": 104,
-      "evidence": {
-        "source": "section",
-        "installs": 26,
-        "workingInstalls": 17,
-        "brokenInstalls": 9,
-        "voloSortedInstalls": 15
-      },
-      "dependencies": [
-        {
-          "uuid": "c6c0d2bd-6198-de9e-30ad-e8cda1793025",
-          "name": "Ancient Mega Pack"
-        }
-      ]
-    },
-    {
       "name": "Aylin and Isobel Join the Party",
       "uuid": "9ef1089a-2941-94e0-99c3-5efebb69f9de",
       "group": "Companions",
@@ -10608,19 +10621,6 @@
       "absence": {
         "held": 10,
         "witnesses": 10
-      }
-    },
-    {
-      "name": "ElvenBladeWeaponry",
-      "uuid": "922c2661-a59b-4ed9-80ab-796dda4d6dd9",
-      "group": "Equipment",
-      "divider": 42,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 26,
-        "workingInstalls": 18,
-        "brokenInstalls": 7,
-        "voloSortedInstalls": 12
       }
     },
     {
@@ -11650,6 +11650,23 @@
       }
     },
     {
+      "name": "Longstrider QoL",
+      "uuid": "da687c04-b95e-2838-ec19-e54537f04b53",
+      "group": "Spells",
+      "alternateNames": [
+        "Longstrider QoL (No VFX)",
+        "Longstrider_QoL_No_VFX"
+      ],
+      "divider": 48,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 25,
+        "workingInstalls": 19,
+        "brokenInstalls": 6,
+        "voloSortedInstalls": 13
+      }
+    },
+    {
       "name": "Minthara Auto-KO | Full Auto-KO",
       "uuid": "95e17e85-53a9-e747-68eb-26f0a0e222f2",
       "group": "Miscellaneous",
@@ -12194,6 +12211,39 @@
       }
     },
     {
+      "name": "Drow_Weaponry_Rapier",
+      "uuid": "3e3e23b2-c39c-4ef4-82e5-af5a67f49bf0",
+      "group": "Equipment",
+      "divider": 42,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 24,
+        "workingInstalls": 16,
+        "brokenInstalls": 7,
+        "voloSortedInstalls": 10
+      }
+    },
+    {
+      "name": "Drow_Weaponry_Scimitars",
+      "uuid": "edbce4fc-686e-4827-9a25-afd2d0e89e5c",
+      "group": "Equipment",
+      "folder": "Drow_Weaponry_Great_Scimitars",
+      "divider": 42,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 24,
+        "workingInstalls": 16,
+        "brokenInstalls": 7,
+        "voloSortedInstalls": 11
+      },
+      "dependencies": [
+        {
+          "uuid": "46528da0-6d44-4a16-9f14-feb1e30cbaa9",
+          "name": "ElvenWeaponrySmithingKit"
+        }
+      ]
+    },
+    {
       "name": "Druid_QoL",
       "uuid": "789deb36-e3da-4a5e-b737-eb644cd1dd6a",
       "group": "Classes",
@@ -12355,23 +12405,6 @@
         "workingInstalls": 20,
         "brokenInstalls": 3,
         "voloSortedInstalls": 5
-      }
-    },
-    {
-      "name": "Longstrider QoL",
-      "uuid": "da687c04-b95e-2838-ec19-e54537f04b53",
-      "group": "Spells",
-      "alternateNames": [
-        "Longstrider QoL (No VFX)",
-        "Longstrider_QoL_No_VFX"
-      ],
-      "divider": 48,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 24,
-        "workingInstalls": 19,
-        "brokenInstalls": 5,
-        "voloSortedInstalls": 13
       }
     },
     {
@@ -12720,6 +12753,20 @@
       }
     },
     {
+      "name": "Carry_Weight_Extra",
+      "uuid": "5576e2a6-0640-e35e-22c0-494950d0476f",
+      "group": "Gameplay",
+      "folder": "Carry_Weight_Extra_5576e2a6-0640-e35e-22c0-494950d0476f",
+      "divider": 46,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 23,
+        "workingInstalls": 15,
+        "brokenInstalls": 8,
+        "voloSortedInstalls": 12
+      }
+    },
+    {
       "name": "CBR_Pirates_Rebels",
       "uuid": "c845e560-7752-4c8e-ba87-90955e78b9e3",
       "group": "Armor",
@@ -12838,39 +12885,6 @@
         "held": 5,
         "witnesses": 5
       }
-    },
-    {
-      "name": "Drow_Weaponry_Rapier",
-      "uuid": "3e3e23b2-c39c-4ef4-82e5-af5a67f49bf0",
-      "group": "Equipment",
-      "divider": 42,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 23,
-        "workingInstalls": 16,
-        "brokenInstalls": 6,
-        "voloSortedInstalls": 10
-      }
-    },
-    {
-      "name": "Drow_Weaponry_Scimitars",
-      "uuid": "edbce4fc-686e-4827-9a25-afd2d0e89e5c",
-      "group": "Equipment",
-      "folder": "Drow_Weaponry_Great_Scimitars",
-      "divider": 42,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 23,
-        "workingInstalls": 16,
-        "brokenInstalls": 6,
-        "voloSortedInstalls": 11
-      },
-      "dependencies": [
-        {
-          "uuid": "46528da0-6d44-4a16-9f14-feb1e30cbaa9",
-          "name": "ElvenWeaponrySmithingKit"
-        }
-      ]
     },
     {
       "name": "ElvenWeaponrySmithingKit",
@@ -13690,20 +13704,6 @@
         "workingInstalls": 18,
         "brokenInstalls": 4,
         "voloSortedInstalls": 9
-      }
-    },
-    {
-      "name": "Carry_Weight_Extra",
-      "uuid": "5576e2a6-0640-e35e-22c0-494950d0476f",
-      "group": "Gameplay",
-      "folder": "Carry_Weight_Extra_5576e2a6-0640-e35e-22c0-494950d0476f",
-      "divider": 46,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 22,
-        "workingInstalls": 15,
-        "brokenInstalls": 7,
-        "voloSortedInstalls": 12
       }
     },
     {
@@ -15009,6 +15009,19 @@
       }
     },
     {
+      "name": "Elven_Weaponry_Paladin",
+      "uuid": "388409c0-9de0-4d78-b8aa-c26d971d84a0",
+      "group": "Equipment",
+      "divider": 43,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 21,
+        "workingInstalls": 14,
+        "brokenInstalls": 6,
+        "voloSortedInstalls": 10
+      }
+    },
+    {
       "name": "Ember's Armoury - Steel Rose Rapiers",
       "uuid": "6d4048e2-74e6-f8d8-a11e-b14e0984795f",
       "group": "Weapons",
@@ -16203,6 +16216,19 @@
       }
     },
     {
+      "name": "Drow_Weaponry_Handcrossbows",
+      "uuid": "16e356f5-adec-43be-a513-9b44f14c1467",
+      "group": "Equipment",
+      "divider": 42,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 20,
+        "workingInstalls": 13,
+        "brokenInstalls": 6,
+        "voloSortedInstalls": 7
+      }
+    },
+    {
       "name": "Druid Wild Shape Overhaul",
       "uuid": "274cf3f1-f043-4e1f-8acf-b2e79c3630b8",
       "group": "Spells",
@@ -16246,19 +16272,6 @@
         "workingInstalls": 17,
         "brokenInstalls": 3,
         "voloSortedInstalls": 7
-      }
-    },
-    {
-      "name": "Elven_Weaponry_Paladin",
-      "uuid": "388409c0-9de0-4d78-b8aa-c26d971d84a0",
-      "group": "Equipment",
-      "divider": 43,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 20,
-        "workingInstalls": 14,
-        "brokenInstalls": 5,
-        "voloSortedInstalls": 10
       }
     },
     {
@@ -17506,19 +17519,6 @@
       }
     },
     {
-      "name": "Drow_Weaponry_Handcrossbows",
-      "uuid": "16e356f5-adec-43be-a513-9b44f14c1467",
-      "group": "Equipment",
-      "divider": 42,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 19,
-        "workingInstalls": 13,
-        "brokenInstalls": 5,
-        "voloSortedInstalls": 7
-      }
-    },
-    {
       "name": "DVQR - Astarion",
       "uuid": "a25e07c1-abb7-4fb2-b5f4-5c014d52623a",
       "group": "Gameplay",
@@ -17755,6 +17755,19 @@
       }
     },
     {
+      "name": "Elven_Weaponry_Glaives",
+      "uuid": "33260598-baf8-46d3-a19e-da9832b951c5",
+      "group": "Equipment",
+      "divider": 42,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 19,
+        "workingInstalls": 13,
+        "brokenInstalls": 6,
+        "voloSortedInstalls": 8
+      }
+    },
+    {
       "name": "Elven_Weaponry_Plate",
       "uuid": "00361d1d-4dc8-44d4-b497-16fd7e538749",
       "group": "Equipment",
@@ -17765,6 +17778,19 @@
         "workingInstalls": 13,
         "brokenInstalls": 5,
         "voloSortedInstalls": 8
+      }
+    },
+    {
+      "name": "Elven_Weaponry_Ranger",
+      "uuid": "1df68f31-734e-4598-b1dd-6cddc83f2732",
+      "group": "Equipment",
+      "divider": 43,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 19,
+        "workingInstalls": 13,
+        "brokenInstalls": 5,
+        "voloSortedInstalls": 9
       }
     },
     {
@@ -18991,6 +19017,19 @@
       }
     },
     {
+      "name": "Elven_Weaponry_Axes",
+      "uuid": "6e89f233-b495-4d41-bad6-123a7497ef7a",
+      "group": "Equipment",
+      "divider": 42,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 18,
+        "workingInstalls": 11,
+        "brokenInstalls": 6,
+        "voloSortedInstalls": 7
+      }
+    },
+    {
       "name": "Elven_Weaponry_Bladesinger",
       "uuid": "4cdef3bc-d9e7-40ac-9ab4-86123185bf53",
       "group": "Equipment",
@@ -19001,32 +19040,6 @@
         "workingInstalls": 13,
         "brokenInstalls": 4,
         "voloSortedInstalls": 8
-      }
-    },
-    {
-      "name": "Elven_Weaponry_Glaives",
-      "uuid": "33260598-baf8-46d3-a19e-da9832b951c5",
-      "group": "Equipment",
-      "divider": 42,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 18,
-        "workingInstalls": 13,
-        "brokenInstalls": 5,
-        "voloSortedInstalls": 8
-      }
-    },
-    {
-      "name": "Elven_Weaponry_Ranger",
-      "uuid": "1df68f31-734e-4598-b1dd-6cddc83f2732",
-      "group": "Equipment",
-      "divider": 43,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 18,
-        "workingInstalls": 13,
-        "brokenInstalls": 4,
-        "voloSortedInstalls": 9
       }
     },
     {
@@ -20525,19 +20538,6 @@
       }
     },
     {
-      "name": "Elven_Weaponry_Axes",
-      "uuid": "6e89f233-b495-4d41-bad6-123a7497ef7a",
-      "group": "Equipment",
-      "divider": 42,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 17,
-        "workingInstalls": 11,
-        "brokenInstalls": 5,
-        "voloSortedInstalls": 7
-      }
-    },
-    {
       "name": "Elven_Weaponry_Dryad",
       "uuid": "e96214be-2240-4d26-8289-e9e31eeaa338",
       "group": "Equipment",
@@ -20549,6 +20549,19 @@
         "workingInstalls": 14,
         "brokenInstalls": 3,
         "voloSortedInstalls": 9
+      }
+    },
+    {
+      "name": "ElvenWeaponryArmor",
+      "uuid": "30a69522-5407-427f-82ba-04584c2061b1",
+      "group": "Equipment",
+      "divider": 43,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 17,
+        "workingInstalls": 11,
+        "brokenInstalls": 5,
+        "voloSortedInstalls": 8
       }
     },
     {
@@ -22088,6 +22101,19 @@
       }
     },
     {
+      "name": "Drow_Weaponry_Axes",
+      "uuid": "530566b2-add1-4795-95b7-33259fc954ff",
+      "group": "Equipment",
+      "divider": 42,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 16,
+        "workingInstalls": 10,
+        "brokenInstalls": 5,
+        "voloSortedInstalls": 6
+      }
+    },
+    {
       "name": "DukeStelmaneEdits",
       "uuid": "ddaca6ab-7cfb-6f2c-920d-cb0f924ec07e",
       "group": "NPC",
@@ -22147,19 +22173,6 @@
         "workingInstalls": 12,
         "brokenInstalls": 3,
         "voloSortedInstalls": 5
-      }
-    },
-    {
-      "name": "ElvenWeaponryArmor",
-      "uuid": "30a69522-5407-427f-82ba-04584c2061b1",
-      "group": "Equipment",
-      "divider": 43,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 16,
-        "workingInstalls": 11,
-        "brokenInstalls": 4,
-        "voloSortedInstalls": 8
       }
     },
     {
@@ -22535,6 +22548,20 @@
         "workingInstalls": 11,
         "brokenInstalls": 5,
         "voloSortedInstalls": 7
+      }
+    },
+    {
+      "name": "Infinite Arrows",
+      "uuid": "441f2e06-692e-6812-39c6-ed5ae7d25ed4",
+      "group": "Gameplay",
+      "folder": "InfiniteArrows_441f2e06-692e-6812-39c6-ed5ae7d25ed4",
+      "divider": 18.5,
+      "evidence": {
+        "source": "section",
+        "installs": 16,
+        "workingInstalls": 8,
+        "brokenInstalls": 8,
+        "voloSortedInstalls": 8
       }
     },
     {
@@ -23710,19 +23737,6 @@
       }
     },
     {
-      "name": "Drow_Weaponry_Axes",
-      "uuid": "530566b2-add1-4795-95b7-33259fc954ff",
-      "group": "Equipment",
-      "divider": 42,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 15,
-        "workingInstalls": 10,
-        "brokenInstalls": 4,
-        "voloSortedInstalls": 6
-      }
-    },
-    {
       "name": "Dynamic Sidebar 16 10",
       "uuid": "29f6c042-51ec-acb2-b7c2-929fb234da12",
       "group": "User Interface",
@@ -24039,17 +24053,17 @@
       }
     },
     {
-      "name": "Infinite Arrows",
-      "uuid": "441f2e06-692e-6812-39c6-ed5ae7d25ed4",
+      "name": "Infinite Elixirs",
+      "uuid": "aed39d7e-f5fd-a0a6-3a44-8db90ebafaf1",
       "group": "Gameplay",
-      "folder": "InfiniteArrows_441f2e06-692e-6812-39c6-ed5ae7d25ed4",
+      "folder": "InfiniteElixirs_aed39d7e-f5fd-a0a6-3a44-8db90ebafaf1",
       "divider": 18.5,
       "evidence": {
         "source": "section",
         "installs": 15,
         "workingInstalls": 8,
         "brokenInstalls": 7,
-        "voloSortedInstalls": 8
+        "voloSortedInstalls": 9
       }
     },
     {
@@ -25195,6 +25209,20 @@
       }
     },
     {
+      "name": "Beyond 20 - Ability Score Improvement Tweak Feat",
+      "uuid": "a40cc68b-2577-f166-0db4-e24b107bb62d",
+      "group": "Classes",
+      "folder": "Beyond20_a40cc68b-2577-f166-0db4-e24b107bb62d",
+      "divider": 45,
+      "evidence": {
+        "source": "section",
+        "installs": 14,
+        "workingInstalls": 9,
+        "brokenInstalls": 5,
+        "voloSortedInstalls": 6
+      }
+    },
+    {
       "name": "BG3SX Spells",
       "uuid": "86e237d1-58e4-46e4-8090-a7f90a1b56ff",
       "group": "Animations",
@@ -26099,20 +26127,6 @@
       }
     },
     {
-      "name": "Infinite Elixirs",
-      "uuid": "aed39d7e-f5fd-a0a6-3a44-8db90ebafaf1",
-      "group": "Gameplay",
-      "folder": "InfiniteElixirs_aed39d7e-f5fd-a0a6-3a44-8db90ebafaf1",
-      "divider": 18.5,
-      "evidence": {
-        "source": "section",
-        "installs": 14,
-        "workingInstalls": 8,
-        "brokenInstalls": 6,
-        "voloSortedInstalls": 9
-      }
-    },
-    {
       "name": "Isobel - Camp Clothes",
       "uuid": "1d213c1f-73c2-e585-78ff-1cc9cdea4311",
       "group": "Clothing",
@@ -26156,6 +26170,20 @@
         "workingInstalls": 12,
         "brokenInstalls": 2,
         "voloSortedInstalls": 7
+      }
+    },
+    {
+      "name": "Jump Without Bonus Action",
+      "uuid": "a4763168-6835-6aca-b5d9-6f6a5ea90907",
+      "group": "Spells",
+      "folder": "Jump_a4763168-6835-6aca-b5d9-6f6a5ea90907",
+      "divider": 48,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 14,
+        "workingInstalls": 10,
+        "brokenInstalls": 4,
+        "voloSortedInstalls": 8
       }
     },
     {
@@ -27234,20 +27262,6 @@
       }
     },
     {
-      "name": "Beyond 20 - Ability Score Improvement Tweak Feat",
-      "uuid": "a40cc68b-2577-f166-0db4-e24b107bb62d",
-      "group": "Classes",
-      "folder": "Beyond20_a40cc68b-2577-f166-0db4-e24b107bb62d",
-      "divider": 45,
-      "evidence": {
-        "source": "section",
-        "installs": 13,
-        "workingInstalls": 9,
-        "brokenInstalls": 4,
-        "voloSortedInstalls": 6
-      }
-    },
-    {
       "name": "Bladesinger Animations BUGFIX",
       "uuid": "ddbc45f8-17bc-d3d1-7abc-8a3f8c41c1ff",
       "group": "Bug Fixes",
@@ -27678,6 +27692,19 @@
         "workingInstalls": 6,
         "brokenInstalls": 7,
         "voloSortedInstalls": 7
+      }
+    },
+    {
+      "name": "Drow_Weaponry_Fencer",
+      "uuid": "64c11002-4925-4a73-982b-e018034627f1",
+      "group": "Equipment",
+      "divider": 43,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 13,
+        "workingInstalls": 10,
+        "brokenInstalls": 2,
+        "voloSortedInstalls": 4
       }
     },
     {
@@ -28134,20 +28161,6 @@
         "workingInstalls": 11,
         "brokenInstalls": 2,
         "voloSortedInstalls": 3
-      }
-    },
-    {
-      "name": "Jump Without Bonus Action",
-      "uuid": "a4763168-6835-6aca-b5d9-6f6a5ea90907",
-      "group": "Spells",
-      "folder": "Jump_a4763168-6835-6aca-b5d9-6f6a5ea90907",
-      "divider": 48,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 13,
-        "workingInstalls": 10,
-        "brokenInstalls": 3,
-        "voloSortedInstalls": 8
       }
     },
     {
@@ -30476,19 +30489,6 @@
       }
     },
     {
-      "name": "Drow_Weaponry_Fencer",
-      "uuid": "64c11002-4925-4a73-982b-e018034627f1",
-      "group": "Equipment",
-      "divider": 43,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 12,
-        "workingInstalls": 10,
-        "brokenInstalls": 1,
-        "voloSortedInstalls": 4
-      }
-    },
-    {
       "name": "Dynamic Sidebar UW",
       "uuid": "21bdbe0c-d4f9-9082-f53e-e62b69784a68",
       "group": "User Interface",
@@ -30957,6 +30957,19 @@
         "workingInstalls": 7,
         "brokenInstalls": 5,
         "voloSortedInstalls": 8
+      }
+    },
+    {
+      "name": "Infinite Potions",
+      "uuid": "b3052e04-5222-0ef3-24f9-b01af49bf3c8",
+      "group": "Gameplay",
+      "divider": 18.5,
+      "evidence": {
+        "source": "section",
+        "installs": 12,
+        "workingInstalls": 6,
+        "brokenInstalls": 6,
+        "voloSortedInstalls": 7
       }
     },
     {
@@ -34172,19 +34185,6 @@
         "workingInstalls": 8,
         "brokenInstalls": 3,
         "voloSortedInstalls": 5
-      }
-    },
-    {
-      "name": "Infinite Potions",
-      "uuid": "b3052e04-5222-0ef3-24f9-b01af49bf3c8",
-      "group": "Gameplay",
-      "divider": 18.5,
-      "evidence": {
-        "source": "section",
-        "installs": 11,
-        "workingInstalls": 6,
-        "brokenInstalls": 5,
-        "voloSortedInstalls": 7
       }
     },
     {
@@ -48185,6 +48185,20 @@
       }
     },
     {
+      "name": "NPCs have Subclasses - SE",
+      "uuid": "8fc43c5d-fe37-4d51-9cc3-a3840adc21b2",
+      "group": "Utilities",
+      "author": "Darkynho",
+      "divider": 19,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 8,
+        "workingInstalls": 6,
+        "brokenInstalls": 2,
+        "voloSortedInstalls": 3
+      }
+    },
+    {
       "name": "Nyxra Head",
       "uuid": "f4fd22be-7f21-4794-9e25-103bce19e414",
       "group": "Heads",
@@ -49185,6 +49199,20 @@
         "workingInstalls": 7,
         "brokenInstalls": 1,
         "voloSortedInstalls": 2
+      }
+    },
+    {
+      "name": "Stats_Underwear of Ability Scores",
+      "uuid": "8e0ddefb-478e-4bad-a807-e0d50c3148fe",
+      "group": "Armor",
+      "folder": "Stats_UnderwearOfAbilityScores",
+      "divider": 36,
+      "evidence": {
+        "source": "section",
+        "installs": 8,
+        "workingInstalls": 4,
+        "brokenInstalls": 4,
+        "voloSortedInstalls": 1
       }
     },
     {
@@ -52371,6 +52399,19 @@
       }
     },
     {
+      "name": "EW_Weapons_Oils",
+      "uuid": "a8cd76fc-ee5f-447a-8a95-b986bc87f877",
+      "group": "Weapons",
+      "divider": 42,
+      "evidence": {
+        "source": "section",
+        "installs": 7,
+        "workingInstalls": 5,
+        "brokenInstalls": 2,
+        "voloSortedInstalls": 5
+      }
+    },
+    {
       "name": "Extra Weapons",
       "uuid": "f3413eb8-df24-46da-98c1-bec004ac3125",
       "group": "Armor",
@@ -54128,20 +54169,6 @@
       }
     },
     {
-      "name": "NPCs have Subclasses - SE",
-      "uuid": "8fc43c5d-fe37-4d51-9cc3-a3840adc21b2",
-      "group": "Utilities",
-      "author": "Darkynho",
-      "divider": 19,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 7,
-        "workingInstalls": 6,
-        "brokenInstalls": 1,
-        "voloSortedInstalls": 3
-      }
-    },
-    {
       "name": "OBSC_Charles_Rene",
       "uuid": "7802f108-f91a-435a-8341-8b5c588b67ba",
       "group": "Equipment",
@@ -55244,20 +55271,6 @@
         "workingInstalls": 7,
         "brokenInstalls": 0,
         "voloSortedInstalls": 3
-      }
-    },
-    {
-      "name": "Stats_Underwear of Ability Scores",
-      "uuid": "8e0ddefb-478e-4bad-a807-e0d50c3148fe",
-      "group": "Armor",
-      "folder": "Stats_UnderwearOfAbilityScores",
-      "divider": 36,
-      "evidence": {
-        "source": "section",
-        "installs": 7,
-        "workingInstalls": 4,
-        "brokenInstalls": 3,
-        "voloSortedInstalls": 1
       }
     },
     {
@@ -58793,16 +58806,15 @@
       }
     },
     {
-      "name": "EW_Weapons_Oils",
-      "uuid": "a8cd76fc-ee5f-447a-8a95-b986bc87f877",
-      "group": "Weapons",
-      "divider": 42,
+      "name": "EW_Proficiency_Potion",
+      "uuid": "76566d47-a265-4c9e-ae89-ea1b1917f74a",
+      "group": "unsorted",
       "evidence": {
-        "source": "section",
+        "source": "none",
         "installs": 6,
-        "workingInstalls": 5,
-        "brokenInstalls": 1,
-        "voloSortedInstalls": 5
+        "workingInstalls": 3,
+        "brokenInstalls": 2,
+        "voloSortedInstalls": 3
       }
     },
     {
@@ -66316,18 +66328,6 @@
       }
     },
     {
-      "name": "EW_Proficiency_Potion",
-      "uuid": "76566d47-a265-4c9e-ae89-ea1b1917f74a",
-      "group": "unsorted",
-      "evidence": {
-        "source": "none",
-        "installs": 5,
-        "workingInstalls": 3,
-        "brokenInstalls": 1,
-        "voloSortedInstalls": 3
-      }
-    },
-    {
       "name": "EW_ShieldBash_Action",
       "uuid": "4460e959-45d2-43ef-aea7-1f3d17ceca4f",
       "group": "Equipment",
@@ -67455,6 +67455,46 @@
         "workingInstalls": 4,
         "brokenInstalls": 1,
         "voloSortedInstalls": 2
+      }
+    },
+    {
+      "name": "Infinite Alchemy Components",
+      "uuid": "eb03c45e-5240-d941-4384-ccbc8765ef20",
+      "group": "Equipment",
+      "folder": "InfiniteAlchemy_eb03c45e-5240-d941-4384-ccbc8765ef20",
+      "divider": 34.5,
+      "evidence": {
+        "source": "external-category",
+        "installs": 5,
+        "workingInstalls": 4,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 4
+      }
+    },
+    {
+      "name": "Infinite Coatings",
+      "uuid": "28b43944-2016-0f11-5894-8263cf43d1dc",
+      "group": "Equipment",
+      "divider": 34.5,
+      "evidence": {
+        "source": "external-category",
+        "installs": 5,
+        "workingInstalls": 0,
+        "brokenInstalls": 5,
+        "voloSortedInstalls": 3
+      }
+    },
+    {
+      "name": "Infinite Scrolls",
+      "uuid": "e71575ba-2890-9b4f-45ad-d2b39702f4e2",
+      "group": "Equipment",
+      "divider": 34.5,
+      "evidence": {
+        "source": "external-category",
+        "installs": 5,
+        "workingInstalls": 3,
+        "brokenInstalls": 2,
+        "voloSortedInstalls": 3
       }
     },
     {
@@ -68896,6 +68936,20 @@
         "installs": 5,
         "workingInstalls": 4,
         "brokenInstalls": 1,
+        "voloSortedInstalls": 1
+      }
+    },
+    {
+      "name": "Nightmare difficulty",
+      "uuid": "926179dc-80df-2453-ff2c-ee30394782b7",
+      "group": "Gameplay",
+      "folder": "Nightmare_difficulty_926179dc-80df-2453-ff2c-ee30394782b7",
+      "divider": 18.5,
+      "evidence": {
+        "source": "external-category",
+        "installs": 5,
+        "workingInstalls": 3,
+        "brokenInstalls": 2,
         "voloSortedInstalls": 1
       }
     },
@@ -71803,6 +71857,20 @@
         "workingInstalls": 3,
         "brokenInstalls": 2,
         "voloSortedInstalls": 3
+      }
+    },
+    {
+      "name": "UnlockAllRecipes",
+      "uuid": "31525017-abd5-7376-6680-1de170166928",
+      "group": "Equipment",
+      "folder": "UnlockAllRecipes_31525017-abd5-7376-6680-1de170166928",
+      "divider": 34.5,
+      "evidence": {
+        "source": "external-category",
+        "installs": 5,
+        "workingInstalls": 2,
+        "brokenInstalls": 3,
+        "voloSortedInstalls": 2
       }
     },
     {
@@ -76818,6 +76886,19 @@
       }
     },
     {
+      "name": "Dynamic Sidebar Vanilla with 2 Rows Status Holder",
+      "uuid": "b5296e38-0f0d-739b-bed9-fc92f9a71c45",
+      "group": "User Interface",
+      "divider": 5,
+      "evidence": {
+        "source": "section",
+        "installs": 4,
+        "workingInstalls": 2,
+        "brokenInstalls": 2,
+        "voloSortedInstalls": 1
+      }
+    },
+    {
       "name": "Ebrious_Mockery",
       "uuid": "775e03b9-32a1-40ab-b3a5-3264640c9da4",
       "group": "Weapons",
@@ -78865,6 +78946,22 @@
       ]
     },
     {
+      "name": "Honour Save Enabler",
+      "uuid": "ae2874ab-1067-4a9c-8664-1c8146f8b64e",
+      "group": "Gameplay",
+      "author": "Saigofu",
+      "version": "1.0.0.0",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 18.5,
+      "evidence": {
+        "source": "section",
+        "installs": 4,
+        "workingInstalls": 3,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 2
+      }
+    },
+    {
       "name": "Horn Texture Edits",
       "uuid": "1daab2c9-0471-4d9c-8331-cc4ef7ae265b",
       "group": "Character Customization",
@@ -79250,46 +79347,6 @@
         "confidence": 0.76
       },
       "divider": 34.5
-    },
-    {
-      "name": "Infinite Alchemy Components",
-      "uuid": "eb03c45e-5240-d941-4384-ccbc8765ef20",
-      "group": "Equipment",
-      "folder": "InfiniteAlchemy_eb03c45e-5240-d941-4384-ccbc8765ef20",
-      "divider": 34.5,
-      "evidence": {
-        "source": "external-category",
-        "installs": 4,
-        "workingInstalls": 4,
-        "brokenInstalls": 0,
-        "voloSortedInstalls": 4
-      }
-    },
-    {
-      "name": "Infinite Coatings",
-      "uuid": "28b43944-2016-0f11-5894-8263cf43d1dc",
-      "group": "Equipment",
-      "divider": 34.5,
-      "evidence": {
-        "source": "external-category",
-        "installs": 4,
-        "workingInstalls": 0,
-        "brokenInstalls": 4,
-        "voloSortedInstalls": 3
-      }
-    },
-    {
-      "name": "Infinite Scrolls",
-      "uuid": "e71575ba-2890-9b4f-45ad-d2b39702f4e2",
-      "group": "Equipment",
-      "divider": 34.5,
-      "evidence": {
-        "source": "external-category",
-        "installs": 4,
-        "workingInstalls": 3,
-        "brokenInstalls": 1,
-        "voloSortedInstalls": 3
-      }
     },
     {
       "name": "Initiative Variants - D20",
@@ -80575,6 +80632,20 @@
       }
     },
     {
+      "name": "Midas Touch - Free gold",
+      "uuid": "40b6ce14-5d96-f7f9-286b-f3219e17c4ae",
+      "group": "Classes",
+      "folder": "Atest_40b6ce14-5d96-f7f9-286b-f3219e17c4ae",
+      "divider": 60,
+      "evidence": {
+        "source": "external-category",
+        "installs": 4,
+        "workingInstalls": 2,
+        "brokenInstalls": 2,
+        "voloSortedInstalls": 2
+      }
+    },
+    {
       "name": "Midsommar",
       "uuid": "0a8e9c2a-2f51-68e3-f6bf-d3b89368134f",
       "group": "Utilities",
@@ -81399,20 +81470,6 @@
       "divider": 36,
       "evidence": {
         "source": "section",
-        "installs": 4,
-        "workingInstalls": 3,
-        "brokenInstalls": 1,
-        "voloSortedInstalls": 1
-      }
-    },
-    {
-      "name": "Nightmare difficulty",
-      "uuid": "926179dc-80df-2453-ff2c-ee30394782b7",
-      "group": "Gameplay",
-      "folder": "Nightmare_difficulty_926179dc-80df-2453-ff2c-ee30394782b7",
-      "divider": 18.5,
-      "evidence": {
-        "source": "external-category",
         "installs": 4,
         "workingInstalls": 3,
         "brokenInstalls": 1,
@@ -85466,20 +85523,6 @@
         "workingInstalls": 3,
         "brokenInstalls": 1,
         "voloSortedInstalls": 1
-      }
-    },
-    {
-      "name": "UnlockAllRecipes",
-      "uuid": "31525017-abd5-7376-6680-1de170166928",
-      "group": "Equipment",
-      "folder": "UnlockAllRecipes_31525017-abd5-7376-6680-1de170166928",
-      "divider": 34.5,
-      "evidence": {
-        "source": "external-category",
-        "installs": 4,
-        "workingInstalls": 2,
-        "brokenInstalls": 2,
-        "voloSortedInstalls": 2
       }
     },
     {
@@ -91747,19 +91790,6 @@
       }
     },
     {
-      "name": "Dynamic Sidebar Vanilla with 2 Rows Status Holder",
-      "uuid": "b5296e38-0f0d-739b-bed9-fc92f9a71c45",
-      "group": "User Interface",
-      "divider": 5,
-      "evidence": {
-        "source": "section",
-        "installs": 3,
-        "workingInstalls": 2,
-        "brokenInstalls": 1,
-        "voloSortedInstalls": 1
-      }
-    },
-    {
       "name": "EarlyAccess Illithid Powers Consolidated",
       "uuid": "16f297de-7080-4e41-ad8e-2e1d57f30b77",
       "group": "Audio",
@@ -91999,6 +92029,19 @@
         "workingInstalls": 1,
         "brokenInstalls": 2,
         "voloSortedInstalls": 2
+      }
+    },
+    {
+      "name": "Elixir of Experience",
+      "uuid": "bb3c9286-a58b-f0e0-9be7-cb66c2078178",
+      "group": "Gameplay",
+      "divider": 18.5,
+      "evidence": {
+        "source": "external-category",
+        "installs": 3,
+        "workingInstalls": 1,
+        "brokenInstalls": 2,
+        "voloSortedInstalls": 1
       }
     },
     {
@@ -94641,22 +94684,6 @@
       }
     },
     {
-      "name": "Honour Save Enabler",
-      "uuid": "ae2874ab-1067-4a9c-8664-1c8146f8b64e",
-      "group": "Gameplay",
-      "author": "Saigofu",
-      "version": "1.0.0.0",
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 18.5,
-      "evidence": {
-        "source": "section",
-        "installs": 3,
-        "workingInstalls": 3,
-        "brokenInstalls": 0,
-        "voloSortedInstalls": 2
-      }
-    },
-    {
       "name": "Honourable Saves",
       "uuid": "d9815910-51ab-4d92-ab5e-d46099f479c8",
       "group": "Miscellaneous",
@@ -96398,20 +96425,6 @@
         "workingInstalls": 3,
         "brokenInstalls": 0,
         "voloSortedInstalls": 0
-      }
-    },
-    {
-      "name": "Midas Touch - Free gold",
-      "uuid": "40b6ce14-5d96-f7f9-286b-f3219e17c4ae",
-      "group": "Classes",
-      "folder": "Atest_40b6ce14-5d96-f7f9-286b-f3219e17c4ae",
-      "divider": 60,
-      "evidence": {
-        "source": "external-category",
-        "installs": 3,
-        "workingInstalls": 2,
-        "brokenInstalls": 1,
-        "voloSortedInstalls": 2
       }
     },
     {
@@ -100985,6 +100998,20 @@
         "workingInstalls": 2,
         "brokenInstalls": 1,
         "voloSortedInstalls": 2
+      }
+    },
+    {
+      "name": "Stats_Camp Outfits of Skills",
+      "uuid": "3395fe46-6853-4211-8182-64d72bd0850f",
+      "group": "Clothing",
+      "folder": "Stats_CampOutfitsOfSkills",
+      "divider": 37,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 3,
+        "workingInstalls": 2,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 1
       }
     },
     {
@@ -111593,19 +111620,6 @@
       "divider": 63,
       "evidence": {
         "source": "section",
-        "installs": 2,
-        "workingInstalls": 1,
-        "brokenInstalls": 1,
-        "voloSortedInstalls": 1
-      }
-    },
-    {
-      "name": "Elixir of Experience",
-      "uuid": "bb3c9286-a58b-f0e0-9be7-cb66c2078178",
-      "group": "Gameplay",
-      "divider": 18.5,
-      "evidence": {
-        "source": "external-category",
         "installs": 2,
         "workingInstalls": 1,
         "brokenInstalls": 1,
@@ -125537,6 +125551,18 @@
       }
     },
     {
+      "name": "Sophie",
+      "uuid": "ddaee1da-bc0e-4082-9ecd-6c6e764cdf37",
+      "group": "unsorted",
+      "evidence": {
+        "source": "none",
+        "installs": 2,
+        "workingInstalls": 0,
+        "brokenInstalls": 2,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
       "name": "SoraV1",
       "uuid": "6ef1eb35-14e2-4a26-bec4-de1ae3e6dfba",
       "group": "Weapons",
@@ -126242,20 +126268,6 @@
       }
     },
     {
-      "name": "Stats_Camp Outfits of Skills",
-      "uuid": "3395fe46-6853-4211-8182-64d72bd0850f",
-      "group": "Clothing",
-      "folder": "Stats_CampOutfitsOfSkills",
-      "divider": 37,
-      "evidence": {
-        "source": "name-pattern",
-        "installs": 2,
-        "workingInstalls": 2,
-        "brokenInstalls": 0,
-        "voloSortedInstalls": 1
-      }
-    },
-    {
       "name": "Stats_Underwear of Ability Scores",
       "uuid": "dfed304b-a881-5518-a0f7-8c7ca9881d01",
       "group": "Spells",
@@ -126877,6 +126889,20 @@
         "workingInstalls": 2,
         "brokenInstalls": 0,
         "voloSortedInstalls": 0
+      }
+    },
+    {
+      "name": "Tair_ConcentrationTweaks",
+      "uuid": "97f50dc3-76b0-993d-cf50-16c91cfa176b",
+      "group": "Spells",
+      "folder": "Tair_ConcentrationTweaks_97f50dc3-76b0-993d-cf50-16c91cfa176b",
+      "divider": 47,
+      "evidence": {
+        "source": "external-category",
+        "installs": 2,
+        "workingInstalls": 1,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 1
       }
     },
     {
@@ -132643,6 +132669,18 @@
       }
     },
     {
+      "name": "AbsoluteWrath_ES",
+      "uuid": "5f732a2c-bb34-49d8-be78-23c5b8978e43",
+      "group": "unsorted",
+      "evidence": {
+        "source": "none",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
       "name": "Abstract Dice",
       "uuid": "c90c0d58-c9f0-445f-9fae-ee2678fb9c3f",
       "group": "Dice",
@@ -134882,6 +134920,32 @@
         "installs": 1,
         "workingInstalls": 1,
         "brokenInstalls": 0,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
+      "name": "Astraeus Armory",
+      "uuid": "8e176886-4d78-4960-8d88-6b20315ef459",
+      "group": "Armor",
+      "divider": 36,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
+      "name": "Astraeus Weaponry",
+      "uuid": "14fb841c-86c9-446b-a279-09a14b220226",
+      "group": "Weapons",
+      "divider": 42,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
         "voloSortedInstalls": 0
       }
     },
@@ -144413,6 +144477,45 @@
       }
     },
     {
+      "name": "Drow_Weaponry_Axes Español",
+      "uuid": "df0a0ab7-d926-49aa-bc37-3b0c441307ab",
+      "group": "Races",
+      "divider": 52,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
+      "name": "Drow_Weaponry_Fencer Español",
+      "uuid": "06092c62-d831-4ea5-8a58-0fe623aae651",
+      "group": "Races",
+      "divider": 52,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
+      "name": "Drow_Weaponry_Handcrossbows Español",
+      "uuid": "0c5e4340-09d9-42de-a64c-a4f8729d99e7",
+      "group": "Races",
+      "divider": 52,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
       "name": "DrowCantripSelect",
       "uuid": "3b21d537-4544-4b19-8b39-877aaedc6495",
       "group": "Spells",
@@ -145748,6 +145851,19 @@
       }
     },
     {
+      "name": "ElixirsNoOverwrite",
+      "uuid": "9caf6fc2-6d4d-4a77-a6a6-fe3a33c98c5c",
+      "group": "Gameplay",
+      "divider": 18.5,
+      "evidence": {
+        "source": "external-category",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
       "name": "Elle_Santa_Hats",
       "uuid": "1c069d60-b7fa-27d3-2b44-6dcd9dd40f95",
       "group": "Weapons",
@@ -145821,6 +145937,71 @@
         "installs": 1,
         "workingInstalls": 1,
         "brokenInstalls": 0,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
+      "name": "Elven_Weaponry_Axes Español",
+      "uuid": "edf095ea-418a-4613-a545-91b0b544f428",
+      "group": "Weapons",
+      "divider": 42,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
+      "name": "Elven_Weaponry_Band Español",
+      "uuid": "2ac84d55-3b6f-4fa2-9768-c519d3d0ebdc",
+      "group": "Weapons",
+      "divider": 42,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
+      "name": "Elven_Weaponry_Glaives Español",
+      "uuid": "2b61d50f-8d29-46e5-a5bd-a52306786965",
+      "group": "Weapons",
+      "divider": 42,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
+      "name": "ElvenBladeWeaponry Español",
+      "uuid": "2f4d7a0b-d47f-48b4-b2ea-f37b3395260b",
+      "group": "Weapons",
+      "divider": 42,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
+      "name": "ElvenWeaponryLongbows Español",
+      "uuid": "07bacf11-0340-4e52-b953-2272e39d881d",
+      "group": "Weapons",
+      "divider": 42,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
         "voloSortedInstalls": 0
       }
     },
@@ -151248,6 +151429,18 @@
       }
     },
     {
+      "name": "Harmony",
+      "uuid": "bda72461-d61a-231a-2d71-de79427cd734",
+      "group": "unsorted",
+      "evidence": {
+        "source": "none",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
       "name": "Harvey Head",
       "uuid": "380d1cb8-fe94-4f66-9352-76b3e65098e5",
       "group": "Heads",
@@ -155031,6 +155224,19 @@
       }
     },
     {
+      "name": "LastingGuidance",
+      "uuid": "a4f17a46-5086-3725-a397-9bbe814fef85",
+      "group": "Spells",
+      "divider": 47,
+      "evidence": {
+        "source": "external-category",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
       "name": "LathanderArmory_kr",
       "uuid": "14fbb26f-72d4-4b99-bd4d-0cfc05895124",
       "group": "Armor",
@@ -156072,6 +156278,19 @@
         "installs": 1,
         "workingInstalls": 1,
         "brokenInstalls": 0,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
+      "name": "Longbow Range",
+      "uuid": "e25a9a7f-4412-472a-baa3-1b1525410f71",
+      "group": "Weapons",
+      "divider": 42,
+      "evidence": {
+        "source": "external-category",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
         "voloSortedInstalls": 0
       }
     },
@@ -158528,6 +158747,22 @@
         "installs": 1,
         "workingInstalls": 1,
         "brokenInstalls": 0,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
+      "name": "Mod Configuration MenuES",
+      "uuid": "421025f1-a5e4-46bc-a696-65a06d384c33",
+      "group": "Resources",
+      "divider": 14,
+      "placement": {
+        "why": "MCM itself, ahead of the mods that register settings with it."
+      },
+      "evidence": {
+        "source": "curated",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
         "voloSortedInstalls": 0
       }
     },
@@ -170669,18 +170904,6 @@
       }
     },
     {
-      "name": "Sophie",
-      "uuid": "ddaee1da-bc0e-4082-9ecd-6c6e764cdf37",
-      "group": "unsorted",
-      "evidence": {
-        "source": "none",
-        "installs": 1,
-        "workingInstalls": 0,
-        "brokenInstalls": 1,
-        "voloSortedInstalls": 0
-      }
-    },
-    {
       "name": "Sorc Head",
       "uuid": "173a514f-b40b-6b83-7c8f-97414ec3e06e",
       "group": "Heads",
@@ -173078,6 +173301,25 @@
       }
     },
     {
+      "name": "Tactician Enhanced - Spanish",
+      "uuid": "1e1ac7ca-8175-6b20-085c-003b97d7ca85",
+      "group": "Gameplay",
+      "divider": 18.5,
+      "evidence": {
+        "source": "external-category",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 0
+      },
+      "dependencies": [
+        {
+          "uuid": "7d6712c3-3b64-e94d-6f1a-9de67678b44b",
+          "name": "PixellBytes' Tactician Enhanced"
+        }
+      ]
+    },
+    {
       "name": "TacticianEnhanced-CHS",
       "uuid": "name:tacticianenhancedchs",
       "group": "Spells",
@@ -173170,20 +173412,6 @@
         "workingInstalls": 1,
         "brokenInstalls": 0,
         "voloSortedInstalls": 0
-      }
-    },
-    {
-      "name": "Tair_ConcentrationTweaks",
-      "uuid": "97f50dc3-76b0-993d-cf50-16c91cfa176b",
-      "group": "Spells",
-      "folder": "Tair_ConcentrationTweaks_97f50dc3-76b0-993d-cf50-16c91cfa176b",
-      "divider": 47,
-      "evidence": {
-        "source": "external-category",
-        "installs": 1,
-        "workingInstalls": 1,
-        "brokenInstalls": 0,
-        "voloSortedInstalls": 1
       }
     },
     {
@@ -174138,6 +174366,19 @@
         "installs": 1,
         "workingInstalls": 1,
         "brokenInstalls": 0,
+        "voloSortedInstalls": 0
+      }
+    },
+    {
+      "name": "Thieves' Tools (20 Kits)",
+      "uuid": "219e3688-43e3-ef11-2a19-4532a97f6037",
+      "group": "Equipment",
+      "divider": 34.5,
+      "evidence": {
+        "source": "external-category",
+        "installs": 1,
+        "workingInstalls": 0,
+        "brokenInstalls": 1,
         "voloSortedInstalls": 0
       }
     },
