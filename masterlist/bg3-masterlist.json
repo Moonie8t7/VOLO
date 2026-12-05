@@ -1,7 +1,7 @@
 {
   "$schema": "./masterlist.schema.json",
   "version": "2.0.0",
-  "generated": "2026-12-05T13:51:32.480Z",
+  "generated": "2026-12-05T17:47:55.829Z",
   "generator": "scripts/mine-corpus.mjs",
   "license": "CC0-1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -45,7 +45,7 @@
     "working": 184,
     "broken": 52,
     "unlabelled": 2,
-    "externalDependencyEdges": 903,
+    "externalDependencyEdges": 904,
     "ordersWithKnownBuild": 6,
     "sequencePairsSetAside": []
   },
@@ -2821,8 +2821,8 @@
       },
       "usesScriptExtender": true,
       "absence": {
-        "held": 12,
-        "witnesses": 14
+        "held": 13,
+        "witnesses": 16
       }
     },
     {
@@ -93105,7 +93105,13 @@
         "workingInstalls": 2,
         "brokenInstalls": 1,
         "voloSortedInstalls": 0
-      }
+      },
+      "dependencies": [
+        {
+          "uuid": "96bc14a7-733e-4bea-859d-3695d745efc1",
+          "name": "Mazzle_Lib"
+        }
+      ]
     },
     {
       "name": "Feline Fiendish - Tieflings Too!",
@@ -106393,9 +106399,10 @@
     {
       "name": "Auto Sort Inventory",
       "uuid": "1cf951e2-85ff-4537-bbff-971a4178d607",
-      "group": "unsorted",
+      "group": "User Interface",
+      "divider": 5,
       "evidence": {
-        "source": "none",
+        "source": "external-category",
         "installs": 2,
         "workingInstalls": 1,
         "brokenInstalls": 1,
@@ -109901,9 +109908,10 @@
     {
       "name": "Daehwi's Elixir Ward",
       "uuid": "157ee789-9e89-423f-9fa5-45ba4b84d2fa",
-      "group": "unsorted",
+      "group": "Gameplay",
+      "divider": 18.5,
       "evidence": {
-        "source": "none",
+        "source": "external-category",
         "installs": 2,
         "workingInstalls": 1,
         "brokenInstalls": 1,
@@ -118276,9 +118284,10 @@
     {
       "name": "Mazzle's Stolen Glances",
       "uuid": "d7119baf-4001-4f3a-9dca-ca06f8565e78",
-      "group": "unsorted",
+      "group": "Gameplay",
+      "divider": 18.5,
       "evidence": {
-        "source": "none",
+        "source": "external-category",
         "installs": 2,
         "workingInstalls": 1,
         "brokenInstalls": 1,
@@ -119683,9 +119692,10 @@
     {
       "name": "Name Randomizer",
       "uuid": "98c25745-1837-4f70-86df-e09f3aaedb3a",
-      "group": "unsorted",
+      "group": "Character Customization",
+      "divider": 62.5,
       "evidence": {
-        "source": "none",
+        "source": "external-category",
         "installs": 2,
         "workingInstalls": 0,
         "brokenInstalls": 2,
@@ -129579,9 +129589,10 @@
     {
       "name": "Ward of the Three Sisters",
       "uuid": "name:wardofthethreesisters",
-      "group": "unsorted",
+      "group": "Companions",
+      "divider": 82,
       "evidence": {
-        "source": "none",
+        "source": "external-category",
         "installs": 2,
         "workingInstalls": 0,
         "brokenInstalls": 2,
@@ -136936,9 +136947,10 @@
     {
       "name": "BerryLib",
       "uuid": "881dae4a-72ca-4ca4-b8ab-35de618dd124",
-      "group": "unsorted",
+      "group": "Miscellaneous",
+      "divider": 89.5,
       "evidence": {
-        "source": "none",
+        "source": "external-category",
         "installs": 1,
         "workingInstalls": 1,
         "brokenInstalls": 0,
@@ -138053,9 +138065,10 @@
     {
       "name": "Blighted Village Hostility Fixed",
       "uuid": "770a0bc1-4ce7-4e60-de6d-c2e8da00210c",
-      "group": "unsorted",
+      "group": "Gameplay",
+      "divider": 18.5,
       "evidence": {
-        "source": "none",
+        "source": "external-category",
         "installs": 1,
         "workingInstalls": 1,
         "brokenInstalls": 0,
@@ -141754,7 +141767,8 @@
         "workingInstalls": 0,
         "brokenInstalls": 1,
         "voloSortedInstalls": 1
-      }
+      },
+      "usesScriptExtender": true
     },
     {
       "name": "Custom Smart Containers",
@@ -153313,9 +153327,10 @@
     {
       "name": "Immersive Character Icons",
       "uuid": "b2a58a4c-a641-4c7f-ab77-bfceb8b7ad26",
-      "group": "unsorted",
+      "group": "User Interface",
+      "divider": 5,
       "evidence": {
-        "source": "none",
+        "source": "external-category",
         "installs": 1,
         "workingInstalls": 1,
         "brokenInstalls": 0,
@@ -157413,9 +157428,10 @@
     {
       "name": "MainHandAttackOnly",
       "uuid": "2010f208-8ba0-438d-81d9-b4faa15d744d",
-      "group": "unsorted",
+      "group": "User Interface",
+      "divider": 5,
       "evidence": {
-        "source": "none",
+        "source": "external-category",
         "installs": 1,
         "workingInstalls": 0,
         "brokenInstalls": 1,
@@ -160748,7 +160764,8 @@
         "workingInstalls": 0,
         "brokenInstalls": 1,
         "voloSortedInstalls": 1
-      }
+      },
+      "usesScriptExtender": true
     },
     {
       "name": "NatureFang",
@@ -174477,9 +174494,10 @@
     {
       "name": "The Witcher - Iris Von Everec Wardrobe",
       "uuid": "ac38456b-22c5-4788-8a26-0474bbf5e320",
-      "group": "unsorted",
+      "group": "Clothing",
+      "divider": 37,
       "evidence": {
-        "source": "none",
+        "source": "external-category",
         "installs": 1,
         "workingInstalls": 1,
         "brokenInstalls": 0,

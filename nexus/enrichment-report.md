@@ -7,19 +7,19 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 | | |
 |---|---|
 | Masterlist mods | 12424 |
-| Matched exactly by name | 2805 |
-| Matched fuzzily (>= 0.9) | 749 |
-| Unmatched | 8870 |
+| Matched exactly by name | 2845 |
+| Matched fuzzily (>= 0.9) | 755 |
+| Unmatched | 8824 |
 
 ## What the match would add
 
-- 34 currently unsorted mods would receive a category from their
+- 43 currently unsorted mods would receive a category from their
   Nexus listing.
-- 1156 mods have a Nexus category that disagrees with the
+- 1171 mods have a Nexus category that disagrees with the
   masterlist group. Disagreement is information, not an instruction; each needs
   a look before anything changes.
-- 1911 dependency edges from author-maintained Requirements tables land
-  on matched masterlist mods, 872 of them resolved to a uuid on both
+- 1924 dependency edges from author-maintained Requirements tables land
+  on matched masterlist mods, 894 of them resolved to a uuid on both
   ends and usable as load-after constraints today.
 
 ### Sample category fills
@@ -34,16 +34,16 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 - Initiative Variants - D20: Gameplay (fuzzy match)
 - DuplicationSE: User Interface (fuzzy match)
 - AskewShaders: Utilities (fuzzy match)
+- Auto Sort Inventory: User Interface (exact match)
 - BetterDualWieldingAlt: Gameplay (fuzzy match)
 - BG3CraftingUpdate: Gameplay (fuzzy match)
+- Daehwi's Elixir Ward: Gameplay (exact match)
 - Durge Noblestalk Memory Swap: Gameplay (fuzzy match)
 - IllithidPowersOverhaul: Gameplay (fuzzy match)
 - kjm_InvulnerableGondians: Gameplay (fuzzy match)
 - Lay on Hands Enhanced - DND 5R: Classes (fuzzy match)
-- AbjurationWizardShield: Gameplay (fuzzy match)
-- AbsoluteWrath_ES: Gameplay (fuzzy match)
-- ArcaneArcher: Classes (fuzzy match)
-- Ase Glamping - Player Housing for Camp: Character Customization (fuzzy match)
+- Mazzle's Stolen Glances: Gameplay (exact match)
+- Name Randomizer: Character Customization (exact match)
 
 ### Sample disagreements
 

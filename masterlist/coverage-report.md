@@ -1,6 +1,6 @@
 # Masterlist coverage report
 
-Generated 2026-12-05T13:51:32.480Z by `scripts/mine-corpus.mjs`.
+Generated 2026-12-05T17:47:55.829Z by `scripts/mine-corpus.mjs`.
 
 ## Corpus
 
@@ -9,12 +9,12 @@ Generated 2026-12-05T13:51:32.480Z by `scripts/mine-corpus.mjs`.
 | Load orders analysed | 238 |
 | labelled working | 184 |
 | labelled broken | 52 |
-| load-after edges promoted from catalogues | 903 |
+| load-after edges promoted from catalogues | 904 |
 | unlabelled | 2 |
 | Separator headers parsed | 5473 |
 | **Unique mods indexed** | **12424** |
 | Seen in more than one order | 8792 |
-| With declared dependencies | 863 |
+| With declared dependencies | 864 |
 | With Script Extender flags | 237 |
 | With author metadata | 1314 |
 
@@ -41,11 +41,11 @@ Builds observed across the corpus, newest first:
 | Curated override | 98 | highest, hand-verified infrastructure |
 | Human-authored section header | 7703 | high, a modder put it there |
 | Name pattern fallback | 2263 | medium, needs review |
-| Nexus or mod.io listing category | 1256 | medium, the author's own words about what the mod is |
+| Nexus or mod.io listing category | 1266 | medium, the author's own words about what the mod is |
 | Author's other catalogued mods | 17 | medium, a specialist author's habit; needs three catalogued mods with eighty percent in one group |
 | Neighbour inference, 0.85 agreement or better | 106 | high, measured 97 percent accurate at this band |
 | Neighbour inference, 0.70 to 0.85 | 95 | medium, roughly 75 percent accurate, carries a confidence score |
-| Uncategorised | 886 | none, needs community input |
+| Uncategorised | 876 | none, needs community input |
 
 Inferred placements come from where a mod sits in submitted orders: labelled
 neighbours within six places vote for their group, weighted by closeness.
@@ -59,18 +59,18 @@ inferred entry stores its agreement score as `evidence.confidence`.
 - `Utilities`: 114
 - `Visuals`: 130
 - `Animations`: 204
-- `User Interface`: 211
-- `Clothing`: 154
+- `User Interface`: 214
+- `Clothing`: 155
 - `Equipment`: 1845
-- `Miscellaneous`: 235
+- `Miscellaneous`: 236
 - `Spells`: 919
 - `Dyes`: 86
 - `Armor`: 406
 - `Weapons`: 562
-- `Gameplay`: 714
+- `Gameplay`: 717
 - `Races`: 343
 - `Classes`: 1487
-- `Character Customization`: 515
+- `Character Customization`: 516
 - `Bug Fixes`: 552
 - `Accessories`: 126
 - `Quests`: 32
@@ -78,12 +78,12 @@ inferred entry stores its agreement score as `evidence.confidence`.
 - `Audio`: 33
 - `Heads`: 759
 - `Hair`: 375
-- `Companions`: 471
+- `Companions`: 472
 - `NPC`: 346
 - `Bodies`: 46
 - `Dice`: 477
 - `Bottom of Load Order`: 13
-- `unsorted`: 886
+- `unsorted`: 876
 
 ## What the broken orders do differently
 
@@ -94,7 +94,7 @@ easier to lose.
 
 | Signal | Broken orders | Working orders | Separates? |
 |---|---|---|---|
-| Category pairs against the working consensus | 19.5% | 20.0% | no, and it points the other way |
+| Category pairs against the working consensus | 19.7% | 20.0% | no, and it points the other way |
 | Mods in no working order anywhere | 9% | 0% | yes |
 | Declared dependencies not installed | 0.0 | 0.0 | no |
 
@@ -167,7 +167,7 @@ _none: every stated requirement names a mod this masterlist knows_
   working orders overfits badly: most pairs reflect one person's arbitrary sequencing
   rather than a real constraint. Only declared `dependencies` are emitted as hard
   edges. Revisit once submissions reach ~100 orders.
-- **886 mods are `unsorted`.** These need community categorisation.
+- **876 mods are `unsorted`.** These need community categorisation.
 - **Thin exports dominate.** Most submissions use the `{UUID, Name}` format, which
   carries no dependency or version data. Only the full BG3MM export does.
 
