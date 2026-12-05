@@ -20,9 +20,9 @@
 
 import fs from 'fs';
 import path from 'path';
+import { nexusQuery } from './nexus-api.mjs';
 
 const GAME_ID = '3474';
-const ENDPOINT = 'https://api.nexusmods.com/v2/graphql';
 const DATA_DIR = 'nexus';
 const CATALOG = path.join(DATA_DIR, 'catalog.json');
 const STATE = path.join(DATA_DIR, 'listing-state.json');
@@ -70,14 +70,6 @@ const RESTART_MODE = process.argv.includes('--restart');
 const readJson = (f, fb) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return fb; } };
 const catalog = readJson(CATALOG, { game: 'baldursgate3', categories: {}, mods: {} });
 const state = readJson(STATE, { offset: 0, complete: false, lastSync: null });
-
-const HEADERS = {
-  apikey: KEY,
-  'Content-Type': 'application/json',
-  'User-Agent': 'VOLO/1.0 (volobg3.com; load order tool)',
-  'Application-Name': 'VOLO',
-  'Application-Version': '1.0.0',
-};
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let requestsMade = 0;
@@ -149,12 +141,7 @@ async function page(offset, sortField) {
     `{ mods(filter: { gameId: [{ value: ${JSON.stringify(GAME_ID)}, op: EQUALS }] }, ` +
     `sort: ${sort}, count: ${PAGE}, offset: ${offset}) { totalCount nodes { ${NODE_FIELDS} } } }`;
 
-  const res = await fetch(ENDPOINT, {
-    method: 'POST',
-    headers: HEADERS,
-    body: JSON.stringify({ query }),
-    signal: AbortSignal.timeout(60_000),
-  });
+  const res = await nexusQuery(query, { key: KEY, script: 'bulk-list-nexus' });
   requestsMade++;
   const daily = res.headers.get('x-rl-daily-remaining');
   if (daily !== null) dailyRemaining = Number(daily);

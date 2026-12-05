@@ -18,9 +18,9 @@
 
 import fs from 'fs';
 import path from 'path';
+import { nexusQuery } from './nexus-api.mjs';
 
 const GAME_ID = '3474';
-const ENDPOINT = 'https://api.nexusmods.com/v2/graphql';
 const CATALOG = path.join('nexus', 'catalog.json');
 const STATE = path.join('nexus', 'search-state.json');
 const MASTERLIST = path.join('masterlist', 'bg3-masterlist.json');
@@ -146,18 +146,7 @@ for (let i = 0; i < targets.length; i += BATCH) {
 
   let res;
   try {
-    res = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: {
-        apikey: KEY,
-        'Content-Type': 'application/json',
-        'User-Agent': 'VOLO/1.0 (volobg3.com; load order tool)',
-        'Application-Name': 'VOLO',
-        'Application-Version': '1.0.0',
-      },
-      body: JSON.stringify({ query }),
-      signal: AbortSignal.timeout(60_000),
-    });
+    res = await nexusQuery(query, { key: KEY, script: 'find-masterlist-on-nexus' });
   } catch (err) {
     console.log(`batch at ${i}: network error (${err.message}), stopping`);
     break;

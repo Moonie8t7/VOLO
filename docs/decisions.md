@@ -1096,3 +1096,30 @@ that week were for mods the catalogue would otherwise have placed. The
 intake landings kept working throughout, because a submission regenerates
 the masterlist from the catalogues it has rather than crawling, so the
 corpus grew while the catalogues did not.
+
+### nexus-key-rejected-2026-10-16
+
+**From 16 October to 5 December 2026 the crawl added no new Nexus listings,
+and every run passed.** Nexus started answering the API key with 401 on 16
+October. The listing crawl, the masterlist search and the requirements crawl
+each logged "status 401, stopping" and exited cleanly, so the step was green
+and so was the run. The Nexus catalogue stayed at 22,662 listings for seven
+weeks while mod.io grew every day. The key in the repository secret and the
+one in the local .env were both dead, which points at a revoked or expired
+key rather than a change at Nexus.
+
+Nexus's GraphQL API serves the same read queries without a key. All three
+scripts now go through scripts/nexus-api.mjs, which sends the key when there
+is one. When Nexus rejects it, the helper puts a warning on the Actions run
+and in the step summary, then sends the rest of that run's requests without
+the key. The first crawl with it, run locally against the dead key, added
+1,066 listings in 18 seconds.
+
+The key still needs replacing: an anonymous caller gets no quota headers, so
+the crawl cannot see how close it is to a limit. The warning will appear on
+every run until the secret and the .env have a working key.
+
+The replay net in September and the coverage report in October failed the
+same way: a scheduled job stopped working and its runs stayed green. This one
+went unnoticed for seven weeks because the 401 only appeared in the step log.
+It now shows as a warning on the run page.
