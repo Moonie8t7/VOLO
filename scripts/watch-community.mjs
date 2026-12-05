@@ -6,7 +6,7 @@
  *   node watch-community.mjs --baseline record what is there now and report nothing
  *
  * This lived outside the repository on the reasoning that it was a maintainer's
- * aid for one session, scraping two pages whose markup is nobody's contract.
+ * aid for one session, scraping a page whose markup is nobody's contract.
  * The scraping part is still true and is why the parsers report how much they
  * matched. The rest was wrong: it is the only thing that says what players are
  * reporting, and it ran for weeks returning the body "Locked" for every Nexus
@@ -17,6 +17,12 @@
  *
  * State lives beside this file so a run can tell new from already-seen, and is
  * not committed: it is one machine's reading history, not project data.
+ *
+ * Reddit used to be the third source. Dropped in December 2026: the launch
+ * thread had not had a comment since early October, the feed refused more
+ * often than it answered, and the maintainer reads Reddit directly anyway.
+ * Its "could not fetch" line printed on almost every run, right above the
+ * output that needed reading.
  */
 
 import fs from 'fs';
@@ -31,14 +37,13 @@ const BASELINE = process.argv.includes('--baseline');
 const MINE = new Set(['iammoonie', 'moonie8t7', 'moonie', 'mrmoonsin', 'volo-submissions', 'github-actions[bot]', 'volo-crawler']);
 
 const NEXUS = 'https://www.nexusmods.com/baldursgate3/mods/24316?tab=posts';
-const REDDIT = 'https://www.reddit.com/r/BG3mods/comments/1vj8r7k/.rss';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36';
 
 /*
- * Retried once. Reddit answers the feed intermittently and a single refusal is
- * not news; reporting it as "could not fetch" every other run would train
- * whoever reads this to ignore the line that matters.
+ * Retried once. Pages we scrape refuse a request now and then, and a
+ * "could not fetch" line on every other run would get skipped along with
+ * everything printed near it.
  */
 const get = (url, attempts = 2) => {
   for (let i = 0; i < attempts; i++) {
@@ -111,25 +116,6 @@ function nexusItems() {
   return parseNexus(html);
 }
 
-/* ---------- Reddit ---------- */
-function redditItems() {
-  const xml = get(REDDIT);
-  if (!xml.trimStart().startsWith('<?xml')) return { error: 'Reddit did not return the feed', items: [] };
-
-  const items = [];
-  for (const [, entry] of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
-    const author = decode((entry.match(/<name>([^<]+)<\/name>/) ?? [])[1] ?? '').replace(/^\/u\//, '');
-    const at = (entry.match(/<updated>([^<]+)<\/updated>/) ?? [])[1] ?? '';
-    const href = (entry.match(/<link[^>]*href="([^"]+)"/) ?? [])[1] ?? '';
-    const content = decode((entry.match(/<content[^>]*>([\s\S]*?)<\/content>/) ?? [])[1] ?? '');
-    if (!author || !at) continue;
-    items.push({
-      source: 'reddit', id: `reddit:${href}`, author, at, text: content.slice(0, 180), url: href,
-    });
-  }
-  return { items, note: `parsed ${items.length} feed entries` };
-}
-
 /* ---------- GitHub ---------- */
 function githubItems() {
   const items = [];
@@ -175,14 +161,14 @@ function githubItems() {
 
 /*
  * Only when run directly. The parser above is imported by the smoke test, and
- * importing a file that fetches three websites as a side effect would make the
- * test suite depend on Nexus being up.
+ * importing a file that fetches websites as a side effect would make the test
+ * suite depend on Nexus being up.
  */
 const runDirectly = process.argv[1]
   && path.resolve(process.argv[1]) === path.resolve(HERE, 'watch-community.mjs');
 
 if (runDirectly) {
-  const sources = { nexus: nexusItems(), reddit: redditItems(), github: githubItems() };
+  const sources = { nexus: nexusItems(), github: githubItems() };
 
   const seen = fs.existsSync(STATE)
     ? new Set(JSON.parse(fs.readFileSync(STATE, 'utf8')).seen ?? [])
