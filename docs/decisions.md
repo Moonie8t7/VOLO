@@ -386,46 +386,6 @@ set aside is recorded in the masterlist's provenance with the count each way,
 and the landing report names any pair the order being landed tipped, so the
 next one gets read in the report and not out of a failed run.
 
-### numbered-scheme-measured-not-adopted
-
-**A numbered load order scheme is scored against every landed order and used
-for nothing else, until the log says otherwise.** The idea came from a
-community suggestion for a Dewey style divider pack, hundreds for families
-and tens inside them. What is measured here is not that pack and not its
-numbering. The suggestion raised a question, what such a scheme would look
-like if the numbers came from the corpus and the catalogues instead of from
-taste, and this is the answer. Built from 160 independent working orders
-and run through VOLO's own pairwise measure, a ten-hundred scheme comes out
-level with the 26 learned groups in-sample (73.8 against 72.8) and two
-points ahead on the pairs both have an opinion on (74.8 against 72.9). All
-of that gain is from splitting Gameplay, Visuals and Bug Fixes into the
-early and late populations the corpus shows they actually are. Held out over
-ten random halves it keeps 72.5. The tens inside a hundred are mostly
-filing (56 percent).
-
-Not enough to replace the sort. It is one corpus, one afternoon's work, and
-a regex standing in for a person deciding what a mod is. It is enough to
-keep measuring, so that is what happens: the scheme lives in
-`masterlist/numbered-scheme.json`, every landing scores the order under it
-next to VOLO's groups on the same pairs, the submitter sees both figures in
-the report, and the pair goes into `masterlist/numbered-scheme-log.json`.
-One thing to know when reading the log: its running figure is a mean per
-order, not per pair, so it sits lower than the numbers above (69.8 against
-68.6 on the corpus as of 13 October). Watch the gap between the two columns,
-not either column on its own. The browser does not read any of this, and
-the smoke test fails if it ever starts to.
-
-What would change the decision: a few months of the log with the scheme
-still ahead by the same margin on orders it never saw. Or, more likely, the
-split of the three mixed families going into the miner on its own, which
-needs no numbering at all and is the part actually worth having.
-
-Named for what it is rather than for Dewey or for the suggestion that
-prompted it. The notation is Dewey's. The idea that the top-level order is
-arbitrary is not, because shelf order means nothing and load order does.
-Where the suggestion and the data disagree, the data won, so this is a
-cousin of that pack and not a version of it.
-
 ### an-export-contains-everything-you-gave-it
 
 **Every divider pak an order arrived with goes back out in the export, and
@@ -599,6 +559,62 @@ measured 60.4 percent against 63.6. Preserved on branch
 The pattern across these: with so few working orders, the corpus is the binding
 constraint, not the algorithm. More submissions beat more cleverness.
 
+### split-mixed-families-into-groups
+
+**Splitting Gameplay, Visuals and Bug Fixes into early and late groups.**
+Proposed on the strength of the numbered scheme above and dropped before any
+code was written, once it was clear the sort orders by divider slot and not
+by group. Every mod in the three families already has a slot, and on pairs
+inside each family the slots agree with players more often than the proposed
+split would (61 against 55 for Gameplay, 63 against 54 for Bug Fixes, 57
+against 47 for Visuals). A group split would only have changed the order of
+mods that share a slot. Measured 5 December 2026 on 178 working orders.
+
+### learned-slot-order
+
+**Reordering Astra's 131 slots by where players put their mods.** The August
+decision to use Astra's sequence as the skeleton said it cost about three
+points against a learned order, on nine orders. Retested on 178: the same
+slots and the same mod assignments, with the slots ordered by each slot's
+median position in half the orders and scored on the other half, ten times.
+Astra's numbering scored 74.7 and the learned order 74.2. The cost noted in
+August has gone. Part of that is because many submitted orders are built on
+Astra's dividers, so the corpus leans its way.
+
+### corpus-pair-edges
+
+**Load-after edges from pairs the players agree on.** Where five or more
+independent working orders held two mods and at least 80 percent put them the
+opposite way round from their slots, the later one got a hard load-after edge
+on the earlier. The miner found 21,774 such pairs (50 more would have closed a
+cycle) on 1,466 mods. In-sample agreement fell from 74.3 to 71.8, so held-out
+was never run, and the masterlist grew from 5.0 MB to 8.5 MB. Each edge drags a
+mod out of its slot and past everything in between, and thousands of those
+moves pile up.
+
+The test that suggested it was misread. With each order judged only by the
+other orders, siding with the majority on every pair separately scores 85.0
+against VOLO's 78.6 on the same pairs, and two thirds of VOLO's misses are
+pairs the others agree on three to one or more. That looked like six points of
+headroom. It is not reachable: those pairwise majorities contradict each other,
+so no single order can agree with all of them.
+
+### soft-slot-reassignment
+
+**Moving a mod to the slot players actually use, or blending its own position
+with its slot's.** Two gentler uses of the same evidence, both scored on ten
+held-out halves against today's sort at 76.3. Moving any mod seen in five or
+more training orders to the slot whose median position is nearest its own
+scored 73.5; raising the bar to ten orders, 75.2. A sort key mixing the mod's
+own median position with its slot's, weighted by how many orders it appears
+in, scored 74.0 and 73.8 at two weightings.
+
+Taken together, the four tests put the slot skeleton with community filing
+close to the best a single order can do with this corpus. The two
+levers left are the mods with no slot, which cause about a tenth of the
+errors, and more submitted orders, which moved held-out agreement from 65.5 in
+August to 68.4 in December.
+
 ## Reversed
 
 ### listing-categories-fallback
@@ -653,6 +669,36 @@ evidence, neighbour inference and held-out scoring. Verified by flagging the
 rose from 338 to 544, while it still counted among the nine working orders.
 Those were the figures the day it was measured, and the corpus has moved since;
 what matters is the shape of the change, not the exact numbers.
+
+### numbered-scheme-measured-not-adopted
+
+**A numbered load order scheme was scored against every landing from 13
+October to 5 December 2026, then retired, because it had been compared with
+the wrong part of VOLO.** The idea came from a community suggestion for a
+Dewey style divider pack: hundreds for families, tens inside them. The scheme
+measured here was not that pack and did not use its numbers. It answered the
+question the suggestion raised, which was what such a scheme would look like
+if the numbers came from the corpus and the catalogues.
+
+Against VOLO's 26 broad groups it looked better. In-sample it scored 74.8
+against 72.9 on the pairs both could judge, it held 72.5 over ten held-out
+halves, and over 35 landings it came out ahead on 28. That gap held for seven
+weeks, and it looked like the case for splitting Gameplay, Visuals and Bug
+Fixes into early and late groups.
+
+VOLO does not sort by its groups. It sorts by divider slot first and uses
+the group only to break ties inside a slot, and every mod in those three
+families already has a slot. Measured against the slots, on the same 20.5
+million pairs across 178 working orders, VOLO scored 76.2 and the scheme 74.4.
+Where only the scheme separated two mods it was right 52 percent of the time;
+where only the slot did, 63 percent. Inside Gameplay, Bug Fixes and Visuals
+the slots already do the split the scheme was credited with, and do it
+better (61, 63 and 57 percent against 55, 54 and 47).
+
+So the shadow measurement went, along with the script and the scheme file.
+The log in `masterlist/numbered-scheme-log.json` stays, frozen, as the record.
+The tens inside a hundred never carried much order (56 percent). The write-up and the page sent to the person
+who suggested it were corrected the same day.
 
 ## Constraints that shaped the design
 
