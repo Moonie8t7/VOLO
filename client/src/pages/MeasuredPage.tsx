@@ -214,6 +214,55 @@ export default function MeasuredPage() {
                 wrong question, which is the next section.
               </dd>
             </div>
+            <div>
+              <dt className="font-subheader">A numbered category scheme, Dewey style</dt>
+              <dd className="text-muted-foreground">
+                Hundreds for broad families and tens inside them, with the
+                families put in the order players use. Against the divider slots
+                VOLO sorts by, it scored 74.4 to their 76.2 on the same 20.5
+                million pairs. It was scored on every submitted order for seven
+                weeks before it turned out to have been compared with the wrong
+                part of VOLO.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-subheader">Splitting Gameplay, Visuals and Bug Fixes</dt>
+              <dd className="text-muted-foreground">
+                Each holds mods that load early and mods that load late, so
+                splitting them looked like an easy win. The divider slots already
+                split them, and more accurately: inside Gameplay the slots are
+                right 61 percent of the time and the split 55.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-subheader">Reordering the dividers from the data</dt>
+              <dd className="text-muted-foreground">
+                The same dividers, put in the order players actually use them.
+                Tested on half the orders and scored on the other half, ten
+                times over, the divider set's own numbering scored 74.7 and the
+                learned order 74.2.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-subheader">Forcing pairs the players agree on</dt>
+              <dd className="text-muted-foreground">
+                Where five or more players ran two mods and four in five loaded
+                them one way round, the sort forced that order. That found 21,774
+                pairs, and the score fell from 74.3 to 71.8, because each forced
+                pair drags a mod away from everything around it. Players agree on
+                most pairs, but those agreements contradict each other often
+                enough that no single order can follow all of them.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-subheader">Moving mods to where players put them</dt>
+              <dd className="text-muted-foreground">
+                Giving a mod the divider that matches where most players load it,
+                or blending its own position with its divider's. Every version
+                scored between 73.5 and 75.2, against 76.3 for leaving the
+                dividers alone.
+              </dd>
+            </div>
           </dl>
         </section>
 
