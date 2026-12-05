@@ -1,6 +1,6 @@
 # Masterlist coverage report
 
-Generated 2026-12-05T17:47:55.829Z by `scripts/mine-corpus.mjs`.
+Generated 2026-12-05T19:14:26.885Z by `scripts/mine-corpus.mjs`.
 
 ## Corpus
 

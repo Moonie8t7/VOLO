@@ -13,7 +13,7 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 
 ## What the match would add
 
-- 43 currently unsorted mods would receive a category from their
+- 34 currently unsorted mods would receive a category from their
   Nexus listing.
 - 1171 mods have a Nexus category that disagrees with the
   masterlist group. Disagreement is information, not an instruction; each needs
@@ -34,16 +34,16 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 - Initiative Variants - D20: Gameplay (fuzzy match)
 - DuplicationSE: User Interface (fuzzy match)
 - AskewShaders: Utilities (fuzzy match)
-- Auto Sort Inventory: User Interface (exact match)
 - BetterDualWieldingAlt: Gameplay (fuzzy match)
 - BG3CraftingUpdate: Gameplay (fuzzy match)
-- Daehwi's Elixir Ward: Gameplay (exact match)
 - Durge Noblestalk Memory Swap: Gameplay (fuzzy match)
 - IllithidPowersOverhaul: Gameplay (fuzzy match)
 - kjm_InvulnerableGondians: Gameplay (fuzzy match)
 - Lay on Hands Enhanced - DND 5R: Classes (fuzzy match)
-- Mazzle's Stolen Glances: Gameplay (exact match)
-- Name Randomizer: Character Customization (exact match)
+- AbjurationWizardShield: Gameplay (fuzzy match)
+- AbsoluteWrath_ES: Gameplay (fuzzy match)
+- ArcaneArcher: Classes (fuzzy match)
+- Ase Glamping - Player Housing for Camp: Character Customization (fuzzy match)
 
 ### Sample disagreements
 
