@@ -85,8 +85,8 @@ Full detail in [docs/architecture.md](docs/architecture.md).
 
 `masterlist/bg3-masterlist.json` covers 12,486 mods. 7,703 were
 categorised from section headers modders wrote in their own orders,
-2,279 from name patterns, 1,301 from a Nexus or mod.io listing,
-17 from where their author's other catalogued mods sit, 207 inferred
+2,279 from name patterns, 1,302 from a Nexus or mod.io listing,
+17 from where their author's other catalogued mods sit, 206 inferred
 from their neighbours, 98 from curated overrides, and 881 are not
 categorised at all. 11,588 of the 12,486 sit on a divider position.
 

@@ -1,6 +1,6 @@
 # Masterlist coverage report
 
-Generated 2026-12-07T12:05:59.518Z by `scripts/mine-corpus.mjs`.
+Generated 2026-12-07T16:04:23.363Z by `scripts/mine-corpus.mjs`.
 
 ## Corpus
 
@@ -41,10 +41,10 @@ Builds observed across the corpus, newest first:
 | Curated override | 98 | highest, hand-verified infrastructure |
 | Human-authored section header | 7703 | high, a modder put it there |
 | Name pattern fallback | 2279 | medium, needs review |
-| Nexus or mod.io listing category | 1301 | medium, the author's own words about what the mod is |
+| Nexus or mod.io listing category | 1302 | medium, the author's own words about what the mod is |
 | Author's other catalogued mods | 17 | medium, a specialist author's habit; needs three catalogued mods with eighty percent in one group |
 | Neighbour inference, 0.85 agreement or better | 110 | high, measured 97 percent accurate at this band |
-| Neighbour inference, 0.70 to 0.85 | 97 | medium, roughly 75 percent accurate, carries a confidence score |
+| Neighbour inference, 0.70 to 0.85 | 96 | medium, roughly 75 percent accurate, carries a confidence score |
 | Uncategorised | 881 | none, needs community input |
 
 Inferred placements come from where a mod sits in submitted orders: labelled
@@ -56,18 +56,18 @@ inferred entry stores its agreement score as `evidence.confidence`.
 
 - `Top of Load Order`: 13
 - `Resources`: 300
-- `Utilities`: 115
+- `Utilities`: 116
 - `Visuals`: 130
-- `Animations`: 204
+- `Animations`: 203
 - `User Interface`: 214
 - `Clothing`: 156
-- `Equipment`: 1861
+- `Equipment`: 1860
 - `Miscellaneous`: 236
 - `Spells`: 927
 - `Dyes`: 86
 - `Armor`: 408
 - `Weapons`: 564
-- `Gameplay`: 727
+- `Gameplay`: 728
 - `Races`: 343
 - `Classes`: 1501
 - `Character Customization`: 516
