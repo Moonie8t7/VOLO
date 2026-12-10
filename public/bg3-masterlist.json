@@ -1,7 +1,7 @@
 {
   "$schema": "./masterlist.schema.json",
   "version": "2.0.0",
-  "generated": "2026-12-10T20:29:12.254Z",
+  "generated": "2026-12-10T23:53:16.274Z",
   "generator": "scripts/mine-corpus.mjs",
   "license": "CC0-1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -41,8 +41,8 @@
     ]
   },
   "provenance": {
-    "ordersAnalysed": 240,
-    "working": 185,
+    "ordersAnalysed": 241,
+    "working": 186,
     "broken": 53,
     "unlabelled": 2,
     "externalDependencyEdges": 908,
@@ -277,14 +277,14 @@
       },
       "evidence": {
         "source": "curated",
-        "installs": 230,
-        "workingInstalls": 178,
+        "installs": 231,
+        "workingInstalls": 179,
         "brokenInstalls": 50,
-        "voloSortedInstalls": 93
+        "voloSortedInstalls": 94
       },
       "absence": {
-        "held": 172,
-        "witnesses": 173
+        "held": 173,
+        "witnesses": 174
       }
     },
     {
@@ -303,15 +303,15 @@
       },
       "evidence": {
         "source": "curated",
-        "installs": 208,
-        "workingInstalls": 163,
+        "installs": 209,
+        "workingInstalls": 164,
         "brokenInstalls": 43,
-        "voloSortedInstalls": 78
+        "voloSortedInstalls": 79
       },
       "usesScriptExtender": true,
       "absence": {
-        "held": 160,
-        "witnesses": 170
+        "held": 161,
+        "witnesses": 171
       }
     },
     {
@@ -329,15 +329,41 @@
       },
       "evidence": {
         "source": "curated",
-        "installs": 177,
-        "workingInstalls": 142,
+        "installs": 178,
+        "workingInstalls": 143,
         "brokenInstalls": 35,
-        "voloSortedInstalls": 68
+        "voloSortedInstalls": 69
       },
       "usesScriptExtender": true,
       "absence": {
-        "held": 139,
-        "witnesses": 142
+        "held": 140,
+        "witnesses": 143
+      }
+    },
+    {
+      "name": "CommunityLibrary",
+      "uuid": "396c5966-09b0-40a1-af3f-93a5e9ce71c0",
+      "group": "Resources",
+      "version": "72479806502993922",
+      "featureFlags": [
+        "Lua"
+      ],
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 8,
+      "placement": {
+        "why": "A library, and Astra gives it a divider of its own."
+      },
+      "evidence": {
+        "source": "curated",
+        "installs": 172,
+        "workingInstalls": 133,
+        "brokenInstalls": 37,
+        "voloSortedInstalls": 69
+      },
+      "usesScriptExtender": true,
+      "absence": {
+        "held": 130,
+        "witnesses": 137
       }
     },
     {
@@ -367,32 +393,6 @@
       }
     },
     {
-      "name": "CommunityLibrary",
-      "uuid": "396c5966-09b0-40a1-af3f-93a5e9ce71c0",
-      "group": "Resources",
-      "version": "72479806502993922",
-      "featureFlags": [
-        "Lua"
-      ],
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 8,
-      "placement": {
-        "why": "A library, and Astra gives it a divider of its own."
-      },
-      "evidence": {
-        "source": "curated",
-        "installs": 171,
-        "workingInstalls": 132,
-        "brokenInstalls": 37,
-        "voloSortedInstalls": 68
-      },
-      "usesScriptExtender": true,
-      "absence": {
-        "held": 129,
-        "witnesses": 136
-      }
-    },
-    {
       "name": "CompatibilityFramework",
       "uuid": "67fbbd53-7c7d-4cfa-9409-6d737b4d92a9",
       "group": "Bottom of Load Order",
@@ -414,10 +414,10 @@
       },
       "evidence": {
         "source": "curated",
-        "installs": 165,
-        "workingInstalls": 129,
+        "installs": 166,
+        "workingInstalls": 130,
         "brokenInstalls": 34,
-        "voloSortedInstalls": 67
+        "voloSortedInstalls": 68
       },
       "usesScriptExtender": true,
       "absence": {
@@ -621,10 +621,10 @@
       },
       "evidence": {
         "source": "curated",
-        "installs": 130,
-        "workingInstalls": 101,
+        "installs": 131,
+        "workingInstalls": 102,
         "brokenInstalls": 29,
-        "voloSortedInstalls": 50
+        "voloSortedInstalls": 51
       },
       "usesScriptExtender": true,
       "absence": {
@@ -753,10 +753,10 @@
       "divider": 12,
       "evidence": {
         "source": "section-majority",
-        "installs": 107,
-        "workingInstalls": 82,
+        "installs": 108,
+        "workingInstalls": 83,
         "brokenInstalls": 25,
-        "voloSortedInstalls": 46
+        "voloSortedInstalls": 47
       },
       "absence": {
         "held": 43,
@@ -777,6 +777,25 @@
         "workingInstalls": 80,
         "brokenInstalls": 27,
         "voloSortedInstalls": 50
+      }
+    },
+    {
+      "name": "AppearanceEditOrigins",
+      "uuid": "60de8215-7e9f-4cb6-9763-05aa6aecf257",
+      "group": "Bug Fixes",
+      "author": "Eralyne",
+      "version": "2.0.1.0",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 104,
+      "placement": {
+        "why": "Also a patcher, and Astra places it at 104 under Late Loaders."
+      },
+      "evidence": {
+        "source": "curated",
+        "installs": 106,
+        "workingInstalls": 90,
+        "brokenInstalls": 16,
+        "voloSortedInstalls": 37
       }
     },
     {
@@ -813,22 +832,29 @@
       }
     },
     {
-      "name": "AppearanceEditOrigins",
-      "uuid": "60de8215-7e9f-4cb6-9763-05aa6aecf257",
-      "group": "Bug Fixes",
-      "author": "Eralyne",
-      "version": "2.0.1.0",
+      "name": "Better Hotbar [Vova's Edition]",
+      "uuid": "191c52f3-07bb-f83e-e1db-bb06ea262000",
+      "group": "User Interface",
+      "folder": "BetterHotbar_191c52f3-07bb-f83e-e1db-bb06ea262000",
+      "version": "72057594037927970",
+      "dependencies": [
+        {
+          "uuid": "26922ba9-6018-5252-075d-7ff2ba6ed879",
+          "name": "ImpUI (ImprovedUI)"
+        }
+      ],
       "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 104,
-      "placement": {
-        "why": "Also a patcher, and Astra places it at 104 under Late Loaders."
-      },
+      "divider": 2,
       "evidence": {
-        "source": "curated",
+        "source": "section",
         "installs": 105,
-        "workingInstalls": 89,
-        "brokenInstalls": 16,
-        "voloSortedInstalls": 36
+        "workingInstalls": 84,
+        "brokenInstalls": 20,
+        "voloSortedInstalls": 48
+      },
+      "absence": {
+        "held": 9,
+        "witnesses": 9
       }
     },
     {
@@ -851,32 +877,6 @@
         "workingInstalls": 79,
         "brokenInstalls": 25,
         "voloSortedInstalls": 41
-      }
-    },
-    {
-      "name": "Better Hotbar [Vova's Edition]",
-      "uuid": "191c52f3-07bb-f83e-e1db-bb06ea262000",
-      "group": "User Interface",
-      "folder": "BetterHotbar_191c52f3-07bb-f83e-e1db-bb06ea262000",
-      "version": "72057594037927970",
-      "dependencies": [
-        {
-          "uuid": "26922ba9-6018-5252-075d-7ff2ba6ed879",
-          "name": "ImpUI (ImprovedUI)"
-        }
-      ],
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 2,
-      "evidence": {
-        "source": "section",
-        "installs": 104,
-        "workingInstalls": 83,
-        "brokenInstalls": 20,
-        "voloSortedInstalls": 47
-      },
-      "absence": {
-        "held": 9,
-        "witnesses": 9
       }
     },
     {
@@ -972,6 +972,21 @@
       "usesScriptExtender": true
     },
     {
+      "name": "VFX_Library_SHV",
+      "uuid": "dd19db12-96c0-4bca-9ef6-e8d733801d23",
+      "group": "Resources",
+      "version": "36591749119868928",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 11,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 96,
+        "workingInstalls": 74,
+        "brokenInstalls": 22,
+        "voloSortedInstalls": 37
+      }
+    },
+    {
       "name": "Mark Book As Read",
       "uuid": "c72d9f6a-a6e4-48b1-98c0-0ecdc7c31cf7",
       "group": "Gameplay",
@@ -1002,21 +1017,6 @@
       "absence": {
         "held": 43,
         "witnesses": 43
-      }
-    },
-    {
-      "name": "VFX_Library_SHV",
-      "uuid": "dd19db12-96c0-4bca-9ef6-e8d733801d23",
-      "group": "Resources",
-      "version": "36591749119868928",
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 11,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 95,
-        "workingInstalls": 73,
-        "brokenInstalls": 22,
-        "voloSortedInstalls": 36
       }
     },
     {
@@ -1113,28 +1113,6 @@
       }
     },
     {
-      "name": "Tav's Hairpack - Icon Patch",
-      "uuid": "bfad4cdb-0b02-435a-96c7-06c0f6533055",
-      "group": "Hair",
-      "folder": "THSIconPatch",
-      "version": "72057594037927936",
-      "dependencies": [
-        {
-          "uuid": "da0b99ca-4406-49c1-bef9-3a08621280a2",
-          "name": "Tav's Hairpack"
-        }
-      ],
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 64,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 90,
-        "workingInstalls": 67,
-        "brokenInstalls": 23,
-        "voloSortedInstalls": 39
-      }
-    },
-    {
       "name": "VFX_Library_VladsGrimoire",
       "uuid": "0dd5b581-c210-4956-ab96-7682fb519de5",
       "group": "Resources",
@@ -1144,14 +1122,14 @@
       "divider": 11,
       "evidence": {
         "source": "section-majority",
-        "installs": 90,
-        "workingInstalls": 69,
+        "installs": 91,
+        "workingInstalls": 70,
         "brokenInstalls": 21,
-        "voloSortedInstalls": 35
+        "voloSortedInstalls": 36
       },
       "absence": {
-        "held": 56,
-        "witnesses": 67
+        "held": 57,
+        "witnesses": 68
       }
     },
     {
@@ -1177,12 +1155,34 @@
       "divider": 16,
       "evidence": {
         "source": "section-majority",
-        "installs": 89,
-        "workingInstalls": 77,
+        "installs": 90,
+        "workingInstalls": 78,
         "brokenInstalls": 12,
-        "voloSortedInstalls": 36
+        "voloSortedInstalls": 37
       },
       "usesScriptExtender": true
+    },
+    {
+      "name": "Tav's Hairpack - Icon Patch",
+      "uuid": "bfad4cdb-0b02-435a-96c7-06c0f6533055",
+      "group": "Hair",
+      "folder": "THSIconPatch",
+      "version": "72057594037927936",
+      "dependencies": [
+        {
+          "uuid": "da0b99ca-4406-49c1-bef9-3a08621280a2",
+          "name": "Tav's Hairpack"
+        }
+      ],
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 64,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 90,
+        "workingInstalls": 67,
+        "brokenInstalls": 23,
+        "voloSortedInstalls": 39
+      }
     },
     {
       "name": "P4 Horn, Makeup, Lip and Tattoo Colours",
@@ -1425,6 +1425,21 @@
       }
     },
     {
+      "name": "VFX_Vault_SHV",
+      "uuid": "f51ce3e4-fe0d-42e8-a4f1-b7234c9b7e9c",
+      "group": "Resources",
+      "version": "36169534507319297",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 11,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 80,
+        "workingInstalls": 62,
+        "brokenInstalls": 18,
+        "voloSortedInstalls": 30
+      }
+    },
+    {
       "name": "DART (Dialogue and Reactivity Tags) Framework",
       "uuid": "65e55feb-aada-4fec-821f-7d913e9b4d82",
       "group": "Resources",
@@ -1498,21 +1513,6 @@
       }
     },
     {
-      "name": "VFX_Vault_SHV",
-      "uuid": "f51ce3e4-fe0d-42e8-a4f1-b7234c9b7e9c",
-      "group": "Resources",
-      "version": "36169534507319297",
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 11,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 79,
-        "workingInstalls": 61,
-        "brokenInstalls": 18,
-        "voloSortedInstalls": 29
-      }
-    },
-    {
       "name": "ASTRL Hair Color Supplement",
       "uuid": "525600ac-ca07-4745-a5bc-0a620975e2f3",
       "group": "Hair",
@@ -1570,6 +1570,22 @@
       "usesScriptExtender": true
     },
     {
+      "name": "Telekinetic Spells",
+      "uuid": "19caa3a3-25c3-0c0d-9509-1ae390eaa972",
+      "group": "Spells",
+      "folder": "TelekinesisSpells_19caa3a3-25c3-0c0d-9509-1ae390eaa972",
+      "version": "36028797018964007",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 47,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 77,
+        "workingInstalls": 62,
+        "brokenInstalls": 15,
+        "voloSortedInstalls": 34
+      }
+    },
+    {
       "name": "Tepkunset Hair Collection",
       "uuid": "57b22f40-4886-91a0-7f70-8fec6275e773",
       "group": "Hair",
@@ -1621,22 +1637,6 @@
       "absence": {
         "held": 1,
         "witnesses": 1
-      }
-    },
-    {
-      "name": "Telekinetic Spells",
-      "uuid": "19caa3a3-25c3-0c0d-9509-1ae390eaa972",
-      "group": "Spells",
-      "folder": "TelekinesisSpells_19caa3a3-25c3-0c0d-9509-1ae390eaa972",
-      "version": "36028797018964007",
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 47,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 76,
-        "workingInstalls": 61,
-        "brokenInstalls": 15,
-        "voloSortedInstalls": 33
       }
     },
     {
@@ -1962,6 +1962,39 @@
       }
     },
     {
+      "name": "Item and Spell Bug Fixes",
+      "uuid": "010e73d5-9342-e528-eb01-8289c03ea7cb",
+      "group": "Gameplay",
+      "folder": "ItemBugFix_010e73d5-9342-e528-eb01-8289c03ea7cb",
+      "author": "Rydiak",
+      "divider": 19,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 69,
+        "workingInstalls": 56,
+        "brokenInstalls": 13,
+        "voloSortedInstalls": 28
+      }
+    },
+    {
+      "name": "PolyamoryFixes",
+      "uuid": "6c253629-15d1-2476-e4fc-128e21a1ecea",
+      "group": "Gameplay",
+      "folder": "PolyamoryFixes_6c253629-15d1-2476-e4fc-128e21a1ecea",
+      "divider": 92,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 69,
+        "workingInstalls": 49,
+        "brokenInstalls": 20,
+        "voloSortedInstalls": 36
+      },
+      "absence": {
+        "held": 1,
+        "witnesses": 1
+      }
+    },
+    {
       "name": "5e Ranger Subclasses Combined",
       "uuid": "49b32147-5aed-c262-1fa6-ec51939978c0",
       "group": "Classes",
@@ -1994,21 +2027,6 @@
       "absence": {
         "held": 5,
         "witnesses": 5
-      }
-    },
-    {
-      "name": "Item and Spell Bug Fixes",
-      "uuid": "010e73d5-9342-e528-eb01-8289c03ea7cb",
-      "group": "Gameplay",
-      "folder": "ItemBugFix_010e73d5-9342-e528-eb01-8289c03ea7cb",
-      "author": "Rydiak",
-      "divider": 19,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 68,
-        "workingInstalls": 55,
-        "brokenInstalls": 13,
-        "voloSortedInstalls": 27
       }
     },
     {
@@ -2054,24 +2072,6 @@
       "absence": {
         "held": 44,
         "witnesses": 63
-      }
-    },
-    {
-      "name": "PolyamoryFixes",
-      "uuid": "6c253629-15d1-2476-e4fc-128e21a1ecea",
-      "group": "Gameplay",
-      "folder": "PolyamoryFixes_6c253629-15d1-2476-e4fc-128e21a1ecea",
-      "divider": 92,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 68,
-        "workingInstalls": 48,
-        "brokenInstalls": 20,
-        "voloSortedInstalls": 35
-      },
-      "absence": {
-        "held": 1,
-        "witnesses": 1
       }
     },
     {
@@ -2388,6 +2388,29 @@
       ]
     },
     {
+      "name": "Damage Preview",
+      "uuid": "0e6b886d-c51f-75fb-f9bd-cf9c0c363c5b",
+      "group": "User Interface",
+      "folder": "DamagePreview_0e6b886d-c51f-75fb-f9bd-cf9c0c363c5b",
+      "author": "Caites & Noxis",
+      "version": "1.0.8.2",
+      "dependencies": [
+        {
+          "uuid": "26922ba9-6018-5252-075d-7ff2ba6ed879",
+          "name": "ImpUI (ImprovedUI)"
+        }
+      ],
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 2,
+      "evidence": {
+        "source": "section",
+        "installs": 63,
+        "workingInstalls": 50,
+        "brokenInstalls": 13,
+        "voloSortedInstalls": 23
+      }
+    },
+    {
       "name": "Soaring Ambition - Ascended Fiend Wings",
       "uuid": "3e318204-5535-bb0a-2157-494b71fba26f",
       "group": "Equipment",
@@ -2405,29 +2428,6 @@
       "absence": {
         "held": 37,
         "witnesses": 38
-      }
-    },
-    {
-      "name": "Damage Preview",
-      "uuid": "0e6b886d-c51f-75fb-f9bd-cf9c0c363c5b",
-      "group": "User Interface",
-      "folder": "DamagePreview_0e6b886d-c51f-75fb-f9bd-cf9c0c363c5b",
-      "author": "Caites & Noxis",
-      "version": "1.0.8.2",
-      "dependencies": [
-        {
-          "uuid": "26922ba9-6018-5252-075d-7ff2ba6ed879",
-          "name": "ImpUI (ImprovedUI)"
-        }
-      ],
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 2,
-      "evidence": {
-        "source": "section",
-        "installs": 62,
-        "workingInstalls": 49,
-        "brokenInstalls": 13,
-        "voloSortedInstalls": 22
       }
     },
     {
@@ -2665,6 +2665,31 @@
       }
     },
     {
+      "name": "Mazzle_Lib",
+      "uuid": "96bc14a7-733e-4bea-859d-3695d745efc1",
+      "group": "Resources",
+      "author": "Mazzle",
+      "dependencies": [
+        {
+          "uuid": "755a8a72-407f-4f0d-9a33-274ac0f0b53d",
+          "name": "BG3MCM"
+        }
+      ],
+      "divider": 12,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 58,
+        "workingInstalls": 43,
+        "brokenInstalls": 15,
+        "voloSortedInstalls": 24
+      },
+      "usesScriptExtender": true,
+      "absence": {
+        "held": 13,
+        "witnesses": 16
+      }
+    },
+    {
       "name": "UT/KAVT Universal Automatic Patcher",
       "uuid": "8d23b363-3880-46c1-a378-373223569100",
       "group": "Bug Fixes",
@@ -2766,31 +2791,6 @@
         "voloSortedInstalls": 21
       },
       "usesScriptExtender": true
-    },
-    {
-      "name": "Mazzle_Lib",
-      "uuid": "96bc14a7-733e-4bea-859d-3695d745efc1",
-      "group": "Resources",
-      "author": "Mazzle",
-      "dependencies": [
-        {
-          "uuid": "755a8a72-407f-4f0d-9a33-274ac0f0b53d",
-          "name": "BG3MCM"
-        }
-      ],
-      "divider": 12,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 57,
-        "workingInstalls": 42,
-        "brokenInstalls": 15,
-        "voloSortedInstalls": 23
-      },
-      "usesScriptExtender": true,
-      "absence": {
-        "held": 13,
-        "witnesses": 16
-      }
     },
     {
       "name": "Owlbear Cub Evolved",
@@ -2938,6 +2938,43 @@
       }
     },
     {
+      "name": "Homebrew Blade Cantrips",
+      "uuid": "33eec47a-b349-c938-3af3-c07e7352abc7",
+      "group": "Spells",
+      "folder": "HBBladeCantrips_33eec47a-b349-c938-3af3-c07e7352abc7",
+      "divider": 47,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 55,
+        "workingInstalls": 40,
+        "brokenInstalls": 15,
+        "voloSortedInstalls": 34
+      },
+      "absence": {
+        "held": 25,
+        "witnesses": 37
+      }
+    },
+    {
+      "name": "KvCampEvents",
+      "uuid": "1b8d381f-6210-4473-85be-600457267a87",
+      "group": "Resources",
+      "version": "1",
+      "featureFlags": [
+        "Lua"
+      ],
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 19,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 55,
+        "workingInstalls": 46,
+        "brokenInstalls": 9,
+        "voloSortedInstalls": 19
+      },
+      "usesScriptExtender": true
+    },
+    {
       "name": "Toarie's New Character Creation Presets WIP",
       "uuid": "405c762d-8f07-4b91-a1ef-d58a9ec2a0a0",
       "group": "Heads",
@@ -3024,43 +3061,6 @@
         "brokenInstalls": 16,
         "voloSortedInstalls": 23
       }
-    },
-    {
-      "name": "Homebrew Blade Cantrips",
-      "uuid": "33eec47a-b349-c938-3af3-c07e7352abc7",
-      "group": "Spells",
-      "folder": "HBBladeCantrips_33eec47a-b349-c938-3af3-c07e7352abc7",
-      "divider": 47,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 54,
-        "workingInstalls": 39,
-        "brokenInstalls": 15,
-        "voloSortedInstalls": 33
-      },
-      "absence": {
-        "held": 24,
-        "witnesses": 36
-      }
-    },
-    {
-      "name": "KvCampEvents",
-      "uuid": "1b8d381f-6210-4473-85be-600457267a87",
-      "group": "Resources",
-      "version": "1",
-      "featureFlags": [
-        "Lua"
-      ],
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 19,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 54,
-        "workingInstalls": 45,
-        "brokenInstalls": 9,
-        "voloSortedInstalls": 18
-      },
-      "usesScriptExtender": true
     },
     {
       "name": "MyshkaComesToCamp",
@@ -4055,6 +4055,26 @@
       }
     },
     {
+      "name": "Clear Map",
+      "uuid": "b8a896ff-621d-89d5-2fc5-f86f372b102d",
+      "group": "User Interface",
+      "alternateNames": [
+        "ClearMap"
+      ],
+      "folder": "ClearMap_b8a896ff-621d-89d5-2fc5-f86f372b102d",
+      "author": "Caites",
+      "version": "1.2.6.3",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 2,
+      "evidence": {
+        "source": "section",
+        "installs": 47,
+        "workingInstalls": 32,
+        "brokenInstalls": 15,
+        "voloSortedInstalls": 18
+      }
+    },
+    {
       "name": "MB0_MoonlightHC",
       "uuid": "ee8c8f2f-df9b-e671-67b9-5480c3db2d15",
       "group": "Character Customization",
@@ -4207,26 +4227,6 @@
       "absence": {
         "held": 23,
         "witnesses": 23
-      }
-    },
-    {
-      "name": "Clear Map",
-      "uuid": "b8a896ff-621d-89d5-2fc5-f86f372b102d",
-      "group": "User Interface",
-      "alternateNames": [
-        "ClearMap"
-      ],
-      "folder": "ClearMap_b8a896ff-621d-89d5-2fc5-f86f372b102d",
-      "author": "Caites",
-      "version": "1.2.6.3",
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 2,
-      "evidence": {
-        "source": "section",
-        "installs": 46,
-        "workingInstalls": 31,
-        "brokenInstalls": 15,
-        "voloSortedInstalls": 17
       }
     },
     {
@@ -4913,6 +4913,28 @@
       "usesScriptExtender": true
     },
     {
+      "name": "BCPP 16x9 4 5x10",
+      "uuid": "f43d53cb-aef6-6476-15dc-d71d25c2f1cc",
+      "group": "User Interface",
+      "folder": "BCPPfourfiveten_f43d53cb-aef6-6476-15dc-d71d25c2f1cc",
+      "version": "37013963732418571",
+      "dependencies": [
+        {
+          "uuid": "26922ba9-6018-5252-075d-7ff2ba6ed879",
+          "name": "ImpUI (ImprovedUI)"
+        }
+      ],
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 2,
+      "evidence": {
+        "source": "section",
+        "installs": 42,
+        "workingInstalls": 33,
+        "brokenInstalls": 8,
+        "voloSortedInstalls": 11
+      }
+    },
+    {
       "name": "CL_Inconstant Moon - Cleric Gear",
       "uuid": "13cca0f0-dded-a352-8c2d-c85b993c2b59",
       "group": "Equipment",
@@ -5184,28 +5206,6 @@
       }
     },
     {
-      "name": "BCPP 16x9 4 5x10",
-      "uuid": "f43d53cb-aef6-6476-15dc-d71d25c2f1cc",
-      "group": "User Interface",
-      "folder": "BCPPfourfiveten_f43d53cb-aef6-6476-15dc-d71d25c2f1cc",
-      "version": "37013963732418571",
-      "dependencies": [
-        {
-          "uuid": "26922ba9-6018-5252-075d-7ff2ba6ed879",
-          "name": "ImpUI (ImprovedUI)"
-        }
-      ],
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 2,
-      "evidence": {
-        "source": "section",
-        "installs": 41,
-        "workingInstalls": 32,
-        "brokenInstalls": 8,
-        "voloSortedInstalls": 10
-      }
-    },
-    {
       "name": "Better Containers 8x9",
       "uuid": "621674a3-2366-a411-a746-0ff51b931d90",
       "group": "User Interface",
@@ -5424,6 +5424,22 @@
       }
     },
     {
+      "name": "TopicalGreetings3",
+      "uuid": "2dd3eb9b-4c6d-1497-922d-215b5a374977",
+      "group": "Quests",
+      "folder": "TopicalGreetings3_2dd3eb9b-4c6d-1497-922d-215b5a374977",
+      "version": "36028797018963970",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 22,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 41,
+        "workingInstalls": 36,
+        "brokenInstalls": 5,
+        "voloSortedInstalls": 14
+      }
+    },
+    {
       "name": "Wyll Meets His Hero Fix",
       "uuid": "43922268-70ef-47a6-83ca-20be247c3a34",
       "group": "Bug Fixes",
@@ -5578,22 +5594,6 @@
         "workingInstalls": 33,
         "brokenInstalls": 7,
         "voloSortedInstalls": 18
-      }
-    },
-    {
-      "name": "TopicalGreetings3",
-      "uuid": "2dd3eb9b-4c6d-1497-922d-215b5a374977",
-      "group": "Quests",
-      "folder": "TopicalGreetings3_2dd3eb9b-4c6d-1497-922d-215b5a374977",
-      "version": "36028797018963970",
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 22,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 40,
-        "workingInstalls": 35,
-        "brokenInstalls": 5,
-        "voloSortedInstalls": 13
       }
     },
     {
@@ -5848,6 +5848,22 @@
       }
     },
     {
+      "name": "No Press Any Key Menu MCM",
+      "uuid": "eb263453-0cc2-4f0c-2375-f4e0f60e8a12",
+      "group": "User Interface",
+      "folder": "NoPressAnyKeyMenuMCM_eb263453-0cc2-4f0c-2375-f4e0f60e8a12",
+      "version": "37295434414161930",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 2,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 39,
+        "workingInstalls": 35,
+        "brokenInstalls": 4,
+        "voloSortedInstalls": 15
+      }
+    },
+    {
       "name": "Rugan, Restored - A Sweet Sight",
       "uuid": "f716bc99-6684-c720-9f89-44cf26d9865f",
       "group": "Gameplay",
@@ -6060,6 +6076,37 @@
       }
     },
     {
+      "name": "Mind Weaver Class",
+      "uuid": "63d2a82d-84e1-05be-60a3-fffddbacfba8",
+      "group": "Classes",
+      "alternateNames": [
+        "MindWeaver"
+      ],
+      "folder": "MindWeaver_63d2a82d-84e1-05be-60a3-fffddbacfba8",
+      "divider": 60,
+      "evidence": {
+        "source": "section",
+        "installs": 38,
+        "workingInstalls": 26,
+        "brokenInstalls": 12,
+        "voloSortedInstalls": 19
+      },
+      "dependencies": [
+        {
+          "uuid": "0dd5b581-c210-4956-ab96-7682fb519de5",
+          "name": "VFX_Library_VladsGrimoire"
+        },
+        {
+          "uuid": "33eec47a-b349-c938-3af3-c07e7352abc7",
+          "name": "Homebrew Blade Cantrips"
+        }
+      ],
+      "absence": {
+        "held": 16,
+        "witnesses": 17
+      }
+    },
+    {
       "name": "MizoraHumanFormWyrmCrossingOnly",
       "uuid": "64b921d6-7080-49fb-8b18-eed6afd9d62b",
       "group": "NPC",
@@ -6103,22 +6150,6 @@
         "workingInstalls": 31,
         "brokenInstalls": 7,
         "voloSortedInstalls": 15
-      }
-    },
-    {
-      "name": "No Press Any Key Menu MCM",
-      "uuid": "eb263453-0cc2-4f0c-2375-f4e0f60e8a12",
-      "group": "User Interface",
-      "folder": "NoPressAnyKeyMenuMCM_eb263453-0cc2-4f0c-2375-f4e0f60e8a12",
-      "version": "37295434414161930",
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 2,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 38,
-        "workingInstalls": 34,
-        "brokenInstalls": 4,
-        "voloSortedInstalls": 14
       }
     },
     {
@@ -6421,37 +6452,6 @@
         "voloSortedInstalls": 14
       },
       "usesScriptExtender": true
-    },
-    {
-      "name": "Mind Weaver Class",
-      "uuid": "63d2a82d-84e1-05be-60a3-fffddbacfba8",
-      "group": "Classes",
-      "alternateNames": [
-        "MindWeaver"
-      ],
-      "folder": "MindWeaver_63d2a82d-84e1-05be-60a3-fffddbacfba8",
-      "divider": 60,
-      "evidence": {
-        "source": "section",
-        "installs": 37,
-        "workingInstalls": 25,
-        "brokenInstalls": 12,
-        "voloSortedInstalls": 18
-      },
-      "dependencies": [
-        {
-          "uuid": "0dd5b581-c210-4956-ab96-7682fb519de5",
-          "name": "VFX_Library_VladsGrimoire"
-        },
-        {
-          "uuid": "33eec47a-b349-c938-3af3-c07e7352abc7",
-          "name": "Homebrew Blade Cantrips"
-        }
-      ],
-      "absence": {
-        "held": 16,
-        "witnesses": 17
-      }
     },
     {
       "name": "More Beards",
@@ -6792,6 +6792,20 @@
       }
     },
     {
+      "name": "Justice For Nessa",
+      "uuid": "593b02e9-e8c6-8e0e-f1b5-9487f3182d52",
+      "group": "Miscellaneous",
+      "folder": "Justice_For_Nessa_593b02e9-e8c6-8e0e-f1b5-9487f3182d52",
+      "divider": 49,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 36,
+        "workingInstalls": 23,
+        "brokenInstalls": 13,
+        "voloSortedInstalls": 15
+      }
+    },
+    {
       "name": "Noira_Piercing_Improvement",
       "uuid": "64c12c9f-b7cc-4f4b-b812-e196fb831fb7",
       "group": "Character Customization",
@@ -6927,6 +6941,21 @@
       "absence": {
         "held": 21,
         "witnesses": 21
+      }
+    },
+    {
+      "name": "SindaeTexturePak",
+      "uuid": "873d1b73-6adf-4f0c-9e8f-51a78fc3d9c5",
+      "group": "Hair",
+      "version": "36028797018963968",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 64,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 36,
+        "workingInstalls": 28,
+        "brokenInstalls": 8,
+        "voloSortedInstalls": 17
       }
     },
     {
@@ -7145,6 +7174,20 @@
       }
     },
     {
+      "name": "HW_HeadEdits",
+      "uuid": "0b051a3d-3f8e-4f12-a6df-a2feca729327",
+      "group": "Heads",
+      "version": "36028797018963968",
+      "divider": 63,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 35,
+        "workingInstalls": 23,
+        "brokenInstalls": 12,
+        "voloSortedInstalls": 15
+      }
+    },
+    {
       "name": "Immersive Character Lighting",
       "uuid": "b4b089c2-a627-4dfc-8b15-739c818895c7",
       "group": "Environment",
@@ -7157,20 +7200,6 @@
         "workingInstalls": 30,
         "brokenInstalls": 5,
         "voloSortedInstalls": 9
-      }
-    },
-    {
-      "name": "Justice For Nessa",
-      "uuid": "593b02e9-e8c6-8e0e-f1b5-9487f3182d52",
-      "group": "Miscellaneous",
-      "folder": "Justice_For_Nessa_593b02e9-e8c6-8e0e-f1b5-9487f3182d52",
-      "divider": 49,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 35,
-        "workingInstalls": 22,
-        "brokenInstalls": 13,
-        "voloSortedInstalls": 14
       }
     },
     {
@@ -7239,21 +7268,6 @@
         "workingInstalls": 27,
         "brokenInstalls": 8,
         "voloSortedInstalls": 19
-      }
-    },
-    {
-      "name": "SindaeTexturePak",
-      "uuid": "873d1b73-6adf-4f0c-9e8f-51a78fc3d9c5",
-      "group": "Hair",
-      "version": "36028797018963968",
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 64,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 35,
-        "workingInstalls": 27,
-        "brokenInstalls": 8,
-        "voloSortedInstalls": 16
       }
     },
     {
@@ -7410,20 +7424,6 @@
         "workingInstalls": 26,
         "brokenInstalls": 8,
         "voloSortedInstalls": 10
-      }
-    },
-    {
-      "name": "HW_HeadEdits",
-      "uuid": "0b051a3d-3f8e-4f12-a6df-a2feca729327",
-      "group": "Heads",
-      "version": "36028797018963968",
-      "divider": 63,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 34,
-        "workingInstalls": 22,
-        "brokenInstalls": 12,
-        "voloSortedInstalls": 14
       }
     },
     {
@@ -8600,6 +8600,44 @@
       }
     },
     {
+      "name": "Path of Undeath",
+      "uuid": "fe04695e-d206-4a88-b3f9-b2a65855ac4c",
+      "group": "Bottom of Load Order",
+      "alternateNames": [
+        "PathOfUndeath"
+      ],
+      "folder": "PathOfUndeath",
+      "version": "72057596185411584",
+      "featureFlags": [
+        "Lua"
+      ],
+      "lastSeenGameBuild": "4.8.400.6917144",
+      "divider": 103,
+      "placement": {
+        "why": "Reported on Nexus on 29 September 2026, with the page as the source: Siael writes that Path of Undeath should be loaded very late in the load order. The orders agree with the author and not with the row: the ten independent working orders carrying it put it at a median of 94 percent of the way down, never under a divider pak. It was filed as a library because the hand-written headers above it in three orders are Late Loader Exceptions and Compatibility Framework, and the header reader took the word framework for a library. Pinned to the first Late Loaders slot, where the corpus has it.",
+        "source": "https://www.nexusmods.com/baldursgate3/mods/21304"
+      },
+      "evidence": {
+        "source": "curated",
+        "installs": 31,
+        "workingInstalls": 24,
+        "brokenInstalls": 7,
+        "voloSortedInstalls": 15
+      },
+      "usesScriptExtender": true,
+      "loadAfter": [
+        {
+          "uuid": "3e303d29-c44c-4355-b4da-35edb432ad08",
+          "name": "Valkrana's Necrobroker Wizard Subclass",
+          "why": "Published by the mod's own author as the general load order for the Valkrana set and the mods built around it. An author stating the sequence for their own work is the strongest ordering evidence there is: everything else here is inferred from what players happened to do. Names are the author's own, which are pak folders as often as page titles, and the lookup reads folders for that reason. The one exception is the Animate Dead add-on, written here as the corpus names it because its page title and folder both order the words differently from the author's list."
+        }
+      ],
+      "absence": {
+        "held": 1,
+        "witnesses": 1
+      }
+    },
+    {
       "name": "PK_Horns_02",
       "uuid": "ce2e18dd-1166-5a17-ff3c-8ee3337e8d1f",
       "group": "Character Customization",
@@ -8950,44 +8988,6 @@
         "workingInstalls": 26,
         "brokenInstalls": 4,
         "voloSortedInstalls": 8
-      }
-    },
-    {
-      "name": "Path of Undeath",
-      "uuid": "fe04695e-d206-4a88-b3f9-b2a65855ac4c",
-      "group": "Bottom of Load Order",
-      "alternateNames": [
-        "PathOfUndeath"
-      ],
-      "folder": "PathOfUndeath",
-      "version": "72057596185411584",
-      "featureFlags": [
-        "Lua"
-      ],
-      "lastSeenGameBuild": "4.8.400.6917144",
-      "divider": 103,
-      "placement": {
-        "why": "Reported on Nexus on 29 September 2026, with the page as the source: Siael writes that Path of Undeath should be loaded very late in the load order. The orders agree with the author and not with the row: the ten independent working orders carrying it put it at a median of 94 percent of the way down, never under a divider pak. It was filed as a library because the hand-written headers above it in three orders are Late Loader Exceptions and Compatibility Framework, and the header reader took the word framework for a library. Pinned to the first Late Loaders slot, where the corpus has it.",
-        "source": "https://www.nexusmods.com/baldursgate3/mods/21304"
-      },
-      "evidence": {
-        "source": "curated",
-        "installs": 30,
-        "workingInstalls": 23,
-        "brokenInstalls": 7,
-        "voloSortedInstalls": 14
-      },
-      "usesScriptExtender": true,
-      "loadAfter": [
-        {
-          "uuid": "3e303d29-c44c-4355-b4da-35edb432ad08",
-          "name": "Valkrana's Necrobroker Wizard Subclass",
-          "why": "Published by the mod's own author as the general load order for the Valkrana set and the mods built around it. An author stating the sequence for their own work is the strongest ordering evidence there is: everything else here is inferred from what players happened to do. Names are the author's own, which are pak folders as often as page titles, and the lookup reads folders for that reason. The one exception is the Animate Dead add-on, written here as the corpus names it because its page title and folder both order the words differently from the author's list."
-        }
-      ],
-      "absence": {
-        "held": 1,
-        "witnesses": 1
       }
     },
     {
@@ -9432,6 +9432,21 @@
       }
     },
     {
+      "name": "Scratch And Shovel",
+      "uuid": "78753062-b430-4cbf-9e5a-4c3a87cf224a",
+      "group": "Spells",
+      "folder": "Scratch_And_Shovel_78753062-b430-4cbf-9e5a-4c3a87cf224a",
+      "author": "Syrchalis",
+      "divider": 49,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 29,
+        "workingInstalls": 25,
+        "brokenInstalls": 4,
+        "voloSortedInstalls": 9
+      }
+    },
+    {
       "name": "Tav's Hairpack - Patch for Custom Races",
       "uuid": "98cd5525-1a24-44f4-885a-d95140ab3a8f",
       "group": "Bug Fixes",
@@ -9867,21 +9882,6 @@
         "workingInstalls": 24,
         "brokenInstalls": 4,
         "voloSortedInstalls": 11
-      }
-    },
-    {
-      "name": "Scratch And Shovel",
-      "uuid": "78753062-b430-4cbf-9e5a-4c3a87cf224a",
-      "group": "Spells",
-      "folder": "Scratch_And_Shovel_78753062-b430-4cbf-9e5a-4c3a87cf224a",
-      "author": "Syrchalis",
-      "divider": 49,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 28,
-        "workingInstalls": 24,
-        "brokenInstalls": 4,
-        "voloSortedInstalls": 8
       }
     },
     {
@@ -12436,6 +12436,21 @@
       }
     },
     {
+      "name": "FireballDice",
+      "uuid": "e6daee50-3c37-bf3c-9f42-ef727dc23cbb",
+      "group": "Dice",
+      "folder": "FireballDice_e6daee50-3c37-bf3c-9f42-ef727dc23cbb",
+      "version": "36028797018963968",
+      "divider": 90,
+      "evidence": {
+        "source": "section",
+        "installs": 24,
+        "workingInstalls": 19,
+        "brokenInstalls": 4,
+        "voloSortedInstalls": 8
+      }
+    },
+    {
       "name": "Flutter and Whimsy (Fairy Race)",
       "uuid": "673c5b7b-a274-4916-ad89-4e3c591e1187",
       "group": "Races",
@@ -12606,6 +12621,37 @@
         "brokenInstalls": 4,
         "voloSortedInstalls": 9
       }
+    },
+    {
+      "name": "Path of Undeath - Bloodtrail",
+      "uuid": "57b41349-6574-4015-87dc-aea3fd1e4618",
+      "group": "Bottom of Load Order",
+      "folder": "Bloodtrail",
+      "version": "36451011631513600",
+      "featureFlags": [
+        "Lua"
+      ],
+      "lastSeenGameBuild": "4.8.400.6917144",
+      "divider": 103,
+      "placement": {
+        "why": "Same report and same page: Bloodtrail should load after Path of Undeath, and the five independent working orders carrying it put it at a median of 98 percent of the way down, directly behind Path of Undeath. It had been filed as a library at the top for the same reason. The sequence rule keeps it behind Path of Undeath within the slot.",
+        "source": "https://www.nexusmods.com/baldursgate3/mods/21304"
+      },
+      "evidence": {
+        "source": "curated",
+        "installs": 24,
+        "workingInstalls": 17,
+        "brokenInstalls": 7,
+        "voloSortedInstalls": 14
+      },
+      "usesScriptExtender": true,
+      "loadAfter": [
+        {
+          "uuid": "fe04695e-d206-4a88-b3f9-b2a65855ac4c",
+          "name": "Path of Undeath",
+          "why": "Published by Siael on the Bloodtrail page: Path of Undeath loads very late, Bloodtrail loads after it, and three named mods load after both. An author stating the sequence for their own work is the strongest ordering evidence there is. Reported on Nexus on 29 September 2026 by a player VOLO had been telling to move the first two much higher; the independent working orders already had them in the last few percent of the list."
+        }
+      ]
     },
     {
       "name": "QuickSmallAnimationThingy",
@@ -12998,6 +13044,23 @@
       }
     },
     {
+      "name": "Better Context Menu 130%",
+      "uuid": "5d74ac8f-e6d5-28d4-0d42-0103999c2d60",
+      "group": "User Interface",
+      "folder": "BetterContextMenuonethreezero_5d74ac8f-e6d5-28d4-0d42-0103999c2d60",
+      "author": "Caites",
+      "version": "1.3.3.9",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 2,
+      "evidence": {
+        "source": "section",
+        "installs": 23,
+        "workingInstalls": 19,
+        "brokenInstalls": 4,
+        "voloSortedInstalls": 10
+      }
+    },
+    {
       "name": "Better Healing Potions",
       "uuid": "a909a143-7da5-c347-e2d2-62590241943d",
       "group": "User Interface",
@@ -13313,21 +13376,6 @@
       }
     },
     {
-      "name": "FireballDice",
-      "uuid": "e6daee50-3c37-bf3c-9f42-ef727dc23cbb",
-      "group": "Dice",
-      "folder": "FireballDice_e6daee50-3c37-bf3c-9f42-ef727dc23cbb",
-      "version": "36028797018963968",
-      "divider": 90,
-      "evidence": {
-        "source": "section",
-        "installs": 23,
-        "workingInstalls": 18,
-        "brokenInstalls": 4,
-        "voloSortedInstalls": 7
-      }
-    },
-    {
       "name": "Grove and Growl: Druid Equipment",
       "uuid": "fdd8955f-00b1-ffb9-93b1-9e031002821d",
       "group": "Equipment",
@@ -13601,37 +13649,6 @@
         {
           "uuid": "3baef2b9-80d3-777b-a256-394f7f7be0d8",
           "name": "Fade's Equipment Distribution"
-        }
-      ]
-    },
-    {
-      "name": "Path of Undeath - Bloodtrail",
-      "uuid": "57b41349-6574-4015-87dc-aea3fd1e4618",
-      "group": "Bottom of Load Order",
-      "folder": "Bloodtrail",
-      "version": "36451011631513600",
-      "featureFlags": [
-        "Lua"
-      ],
-      "lastSeenGameBuild": "4.8.400.6917144",
-      "divider": 103,
-      "placement": {
-        "why": "Same report and same page: Bloodtrail should load after Path of Undeath, and the five independent working orders carrying it put it at a median of 98 percent of the way down, directly behind Path of Undeath. It had been filed as a library at the top for the same reason. The sequence rule keeps it behind Path of Undeath within the slot.",
-        "source": "https://www.nexusmods.com/baldursgate3/mods/21304"
-      },
-      "evidence": {
-        "source": "curated",
-        "installs": 23,
-        "workingInstalls": 16,
-        "brokenInstalls": 7,
-        "voloSortedInstalls": 13
-      },
-      "usesScriptExtender": true,
-      "loadAfter": [
-        {
-          "uuid": "fe04695e-d206-4a88-b3f9-b2a65855ac4c",
-          "name": "Path of Undeath",
-          "why": "Published by Siael on the Bloodtrail page: Path of Undeath loads very late, Bloodtrail loads after it, and three named mods load after both. An author stating the sequence for their own work is the strongest ordering evidence there is. Reported on Nexus on 29 September 2026 by a player VOLO had been telling to move the first two much higher; the independent working orders already had them in the last few percent of the list."
         }
       ]
     },
@@ -13993,23 +14010,6 @@
         "workingInstalls": 14,
         "brokenInstalls": 8,
         "voloSortedInstalls": 10
-      }
-    },
-    {
-      "name": "Better Context Menu 130%",
-      "uuid": "5d74ac8f-e6d5-28d4-0d42-0103999c2d60",
-      "group": "User Interface",
-      "folder": "BetterContextMenuonethreezero_5d74ac8f-e6d5-28d4-0d42-0103999c2d60",
-      "author": "Caites",
-      "version": "1.3.3.9",
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 2,
-      "evidence": {
-        "source": "section",
-        "installs": 22,
-        "workingInstalls": 18,
-        "brokenInstalls": 4,
-        "voloSortedInstalls": 9
       }
     },
     {
@@ -16450,6 +16450,20 @@
       }
     },
     {
+      "name": "Fallen_CC_Cleaner",
+      "uuid": "04d305aa-5be7-4604-821d-d632bae2fdf3",
+      "group": "Resources",
+      "author": "FallenStar",
+      "divider": 5,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 20,
+        "workingInstalls": 16,
+        "brokenInstalls": 4,
+        "voloSortedInstalls": 6
+      }
+    },
+    {
       "name": "FeatsOnEvenLevels",
       "uuid": "1f43462a-f72f-2e24-8459-501ec8e18a52",
       "group": "Classes",
@@ -17940,20 +17954,6 @@
         "workingInstalls": 14,
         "brokenInstalls": 4,
         "voloSortedInstalls": 9
-      }
-    },
-    {
-      "name": "Fallen_CC_Cleaner",
-      "uuid": "04d305aa-5be7-4604-821d-d632bae2fdf3",
-      "group": "Resources",
-      "author": "FallenStar",
-      "divider": 5,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 19,
-        "workingInstalls": 15,
-        "brokenInstalls": 4,
-        "voloSortedInstalls": 5
       }
     },
     {
@@ -22003,6 +22003,23 @@
       }
     },
     {
+      "name": "ActTwoExpansion",
+      "uuid": "41ec643a-e2ad-e69d-52c2-920a6f4a98ad",
+      "group": "Quests",
+      "divider": 25,
+      "placement": {
+        "why": "Reported in issue #216 as belonging in Quests, and Nexus 24689 by SquallyDaBeanz files it there too. The seven orders carrying it put it under headers that map to Miscellaneous, which is where a custom campaign lands when a player has no better heading for it; the author and the reporter agree against that, so the rule states it.",
+        "source": "https://www.nexusmods.com/baldursgate3/mods/24689"
+      },
+      "evidence": {
+        "source": "curated",
+        "installs": 16,
+        "workingInstalls": 11,
+        "brokenInstalls": 5,
+        "voloSortedInstalls": 9
+      }
+    },
+    {
       "name": "Additional CC Colours for Tieflings",
       "uuid": "bcbf4ad5-226e-e2af-e09d-ecc547c07752",
       "group": "Character Customization",
@@ -23328,6 +23345,23 @@
       }
     },
     {
+      "name": "Simple Sorting Bags",
+      "uuid": "391ebb1f-c243-c5c6-6024-7ac8f9289780",
+      "group": "Bug Fixes",
+      "folder": "Simple",
+      "author": "retroversion",
+      "version": "1.4.6.0",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 102.5,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 16,
+        "workingInstalls": 15,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 8
+      }
+    },
+    {
       "name": "Skirbie's Comfy Clothie / Underwear",
       "uuid": "6683385d-365d-dd2c-5797-be1ee64aefab",
       "group": "Equipment",
@@ -23635,23 +23669,6 @@
       "absence": {
         "held": 7,
         "witnesses": 7
-      }
-    },
-    {
-      "name": "ActTwoExpansion",
-      "uuid": "41ec643a-e2ad-e69d-52c2-920a6f4a98ad",
-      "group": "Quests",
-      "divider": 25,
-      "placement": {
-        "why": "Reported in issue #216 as belonging in Quests, and Nexus 24689 by SquallyDaBeanz files it there too. The seven orders carrying it put it under headers that map to Miscellaneous, which is where a custom campaign lands when a player has no better heading for it; the author and the reporter agree against that, so the rule states it.",
-        "source": "https://www.nexusmods.com/baldursgate3/mods/24689"
-      },
-      "evidence": {
-        "source": "curated",
-        "installs": 15,
-        "workingInstalls": 10,
-        "brokenInstalls": 5,
-        "voloSortedInstalls": 8
       }
     },
     {
@@ -24832,6 +24849,21 @@
       }
     },
     {
+      "name": "Red Witch",
+      "uuid": "f5310802-996d-dc89-eb28-042ae6622982",
+      "group": "Classes",
+      "folder": "RedWitch_f5310802-996d-dc89-eb28-042ae6622982",
+      "version": "37013959437451315",
+      "divider": 60,
+      "evidence": {
+        "source": "section",
+        "installs": 15,
+        "workingInstalls": 13,
+        "brokenInstalls": 2,
+        "voloSortedInstalls": 7
+      }
+    },
+    {
       "name": "Seadragon Assets DMH - Dragonborn CC",
       "uuid": "f9bb9f98-414f-2781-87be-84516450facd",
       "group": "Heads",
@@ -24863,23 +24895,6 @@
           "name": "Seadragon Assets - Dragonborn CC"
         }
       ]
-    },
-    {
-      "name": "Simple Sorting Bags",
-      "uuid": "391ebb1f-c243-c5c6-6024-7ac8f9289780",
-      "group": "Bug Fixes",
-      "folder": "Simple",
-      "author": "retroversion",
-      "version": "1.4.6.0",
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 102.5,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 15,
-        "workingInstalls": 14,
-        "brokenInstalls": 1,
-        "voloSortedInstalls": 7
-      }
     },
     {
       "name": "StackableBarrels",
@@ -25322,6 +25337,22 @@
       "absence": {
         "held": 4,
         "witnesses": 4
+      }
+    },
+    {
+      "name": "BCBPak",
+      "uuid": "1d24059d-ff23-4a79-8892-57c85d512416",
+      "group": "Resources",
+      "author": "Sindae",
+      "version": "1.0.0.0",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 9.5,
+      "evidence": {
+        "source": "section",
+        "installs": 14,
+        "workingInstalls": 9,
+        "brokenInstalls": 5,
+        "voloSortedInstalls": 7
       }
     },
     {
@@ -26895,17 +26926,17 @@
       "usesScriptExtender": true
     },
     {
-      "name": "Red Witch",
-      "uuid": "f5310802-996d-dc89-eb28-042ae6622982",
+      "name": "RedWitchAddon",
+      "uuid": "39c37c95-8898-5b08-d28c-90aae816009a",
       "group": "Classes",
-      "folder": "RedWitch_f5310802-996d-dc89-eb28-042ae6622982",
-      "version": "37013959437451315",
+      "folder": "RedWitchAddon_39c37c95-8898-5b08-d28c-90aae816009a",
+      "version": "36028797018963970",
       "divider": 60,
       "evidence": {
-        "source": "section",
+        "source": "section-majority",
         "installs": 14,
-        "workingInstalls": 12,
-        "brokenInstalls": 2,
+        "workingInstalls": 13,
+        "brokenInstalls": 1,
         "voloSortedInstalls": 6
       }
     },
@@ -27530,22 +27561,6 @@
         "workingInstalls": 10,
         "brokenInstalls": 3,
         "voloSortedInstalls": 4
-      }
-    },
-    {
-      "name": "BCBPak",
-      "uuid": "1d24059d-ff23-4a79-8892-57c85d512416",
-      "group": "Resources",
-      "author": "Sindae",
-      "version": "1.0.0.0",
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 9.5,
-      "evidence": {
-        "source": "section",
-        "installs": 13,
-        "workingInstalls": 8,
-        "brokenInstalls": 5,
-        "voloSortedInstalls": 6
       }
     },
     {
@@ -29202,21 +29217,6 @@
       }
     },
     {
-      "name": "RedWitchAddon",
-      "uuid": "39c37c95-8898-5b08-d28c-90aae816009a",
-      "group": "Classes",
-      "folder": "RedWitchAddon_39c37c95-8898-5b08-d28c-90aae816009a",
-      "version": "36028797018963970",
-      "divider": 60,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 13,
-        "workingInstalls": 12,
-        "brokenInstalls": 1,
-        "voloSortedInstalls": 5
-      }
-    },
-    {
       "name": "Regeneration",
       "uuid": "fb547613-a6e0-4bff-bbe4-bff091e00ee1",
       "group": "unsorted",
@@ -29708,6 +29708,21 @@
         "workingInstalls": 13,
         "brokenInstalls": 0,
         "voloSortedInstalls": 3
+      }
+    },
+    {
+      "name": "WerewolfShadowheart",
+      "uuid": "2358f478-f8f6-57d1-a845-0e17063c9354",
+      "group": "Companions",
+      "folder": "WerewolfShadowheart_2358f478-f8f6-57d1-a845-0e17063c9354",
+      "version": "36028797018963982",
+      "divider": 46,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 13,
+        "workingInstalls": 12,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 4
       }
     },
     {
@@ -32194,6 +32209,27 @@
       }
     },
     {
+      "name": "Shiny_SkinBeautyTextures",
+      "uuid": "16b5606c-d60e-85d1-6292-4d58d8d0da10",
+      "group": "NPC",
+      "alternateNames": [
+        "VeryShiny_SkinBeautyTextures",
+        "VeryShinyVeiny_SkinBeautyTextures"
+      ],
+      "folder": "SkinBeautyTextures_16b5606c-d60e-85d1-6292-4d58d8d0da10",
+      "author": "Sindae",
+      "version": "1.0.0.1",
+      "lastSeenGameBuild": "4.8.700.7143220",
+      "divider": 91,
+      "evidence": {
+        "source": "section",
+        "installs": 12,
+        "workingInstalls": 9,
+        "brokenInstalls": 3,
+        "voloSortedInstalls": 6
+      }
+    },
+    {
       "name": "Silver's Hair Mixer",
       "uuid": "84e1ea8f-9e29-40cd-9109-c87c9aa24a08",
       "group": "Hair",
@@ -32651,21 +32687,6 @@
         "workingInstalls": 10,
         "brokenInstalls": 2,
         "voloSortedInstalls": 5
-      }
-    },
-    {
-      "name": "WerewolfShadowheart",
-      "uuid": "2358f478-f8f6-57d1-a845-0e17063c9354",
-      "group": "Companions",
-      "folder": "WerewolfShadowheart_2358f478-f8f6-57d1-a845-0e17063c9354",
-      "version": "36028797018963982",
-      "divider": 46,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 12,
-        "workingInstalls": 11,
-        "brokenInstalls": 1,
-        "voloSortedInstalls": 3
       }
     },
     {
@@ -35705,27 +35726,6 @@
       "divider": 34.5,
       "evidence": {
         "source": "section-majority",
-        "installs": 11,
-        "workingInstalls": 8,
-        "brokenInstalls": 3,
-        "voloSortedInstalls": 5
-      }
-    },
-    {
-      "name": "Shiny_SkinBeautyTextures",
-      "uuid": "16b5606c-d60e-85d1-6292-4d58d8d0da10",
-      "group": "NPC",
-      "alternateNames": [
-        "VeryShiny_SkinBeautyTextures",
-        "VeryShinyVeiny_SkinBeautyTextures"
-      ],
-      "folder": "SkinBeautyTextures_16b5606c-d60e-85d1-6292-4d58d8d0da10",
-      "author": "Sindae",
-      "version": "1.0.0.1",
-      "lastSeenGameBuild": "4.8.700.7143220",
-      "divider": 91,
-      "evidence": {
-        "source": "section",
         "installs": 11,
         "workingInstalls": 8,
         "brokenInstalls": 3,
@@ -51123,6 +51123,19 @@
       }
     },
     {
+      "name": "ASTRL Glowing Eyes - Cat Eye",
+      "uuid": "15ee4cdf-88d8-4e83-853f-76423608e5d4",
+      "group": "Heads",
+      "divider": 96,
+      "evidence": {
+        "source": "section-majority",
+        "installs": 7,
+        "workingInstalls": 5,
+        "brokenInstalls": 2,
+        "voloSortedInstalls": 4
+      }
+    },
+    {
       "name": "ASTRL Hair Color Supplement (Matching Body Hair ver.)",
       "uuid": "89ddafae-178a-48ff-becd-894db73f7bf0",
       "group": "Character Customization",
@@ -55319,6 +55332,27 @@
       }
     },
     {
+      "name": "Smart Ability Override",
+      "uuid": "b03c0d2d-779b-419f-b86e-fedb022c00bb",
+      "group": "Spells",
+      "folder": "SMA",
+      "divider": 46,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 7,
+        "workingInstalls": 5,
+        "brokenInstalls": 2,
+        "voloSortedInstalls": 5
+      },
+      "loadAfter": [
+        {
+          "uuid": "1f666801-df81-4cad-8a01-39d547291bba",
+          "name": "Illithid Dominion",
+          "why": "Published by Siael on the Bloodtrail page: Path of Undeath loads very late, Bloodtrail loads after it, and three named mods load after both. An author stating the sequence for their own work is the strongest ordering evidence there is. Reported on Nexus on 29 September 2026 by a player VOLO had been telling to move the first two much higher; the independent working orders already had them in the last few percent of the list."
+        }
+      ]
+    },
+    {
       "name": "SmarterAI",
       "uuid": "cbf80a6c-f442-49aa-aa49-fc57582bfb1f",
       "group": "unsorted",
@@ -57193,19 +57227,6 @@
       }
     },
     {
-      "name": "ASTRL Glowing Eyes - Cat Eye",
-      "uuid": "15ee4cdf-88d8-4e83-853f-76423608e5d4",
-      "group": "Heads",
-      "divider": 96,
-      "evidence": {
-        "source": "section-majority",
-        "installs": 6,
-        "workingInstalls": 4,
-        "brokenInstalls": 2,
-        "voloSortedInstalls": 3
-      }
-    },
-    {
       "name": "ASTRL Skin Customization",
       "uuid": "c8ac0ce8-0772-45ee-986e-dc154a59dd23",
       "group": "unsorted",
@@ -57394,6 +57415,19 @@
         "workingInstalls": 5,
         "brokenInstalls": 1,
         "voloSortedInstalls": 3
+      }
+    },
+    {
+      "name": "Bag of Holding",
+      "uuid": "4ea76d90-3b97-4e90-9f75-95b9cc8601df",
+      "group": "Equipment",
+      "divider": 34.5,
+      "evidence": {
+        "source": "section",
+        "installs": 6,
+        "workingInstalls": 6,
+        "brokenInstalls": 0,
+        "voloSortedInstalls": 2
       }
     },
     {
@@ -59617,6 +59651,19 @@
         "workingInstalls": 5,
         "brokenInstalls": 1,
         "voloSortedInstalls": 2
+      }
+    },
+    {
+      "name": "HalfDragon",
+      "uuid": "16ba58e4-3ee5-4cfd-81e8-5a9f6d3f6b46",
+      "group": "Resources",
+      "divider": 9.5,
+      "evidence": {
+        "source": "section",
+        "installs": 6,
+        "workingInstalls": 4,
+        "brokenInstalls": 2,
+        "voloSortedInstalls": 5
       }
     },
     {
@@ -62385,27 +62432,6 @@
       }
     },
     {
-      "name": "Smart Ability Override",
-      "uuid": "b03c0d2d-779b-419f-b86e-fedb022c00bb",
-      "group": "Spells",
-      "folder": "SMA",
-      "divider": 46,
-      "evidence": {
-        "source": "name-pattern",
-        "installs": 6,
-        "workingInstalls": 4,
-        "brokenInstalls": 2,
-        "voloSortedInstalls": 4
-      },
-      "loadAfter": [
-        {
-          "uuid": "1f666801-df81-4cad-8a01-39d547291bba",
-          "name": "Illithid Dominion",
-          "why": "Published by Siael on the Bloodtrail page: Path of Undeath loads very late, Bloodtrail loads after it, and three named mods load after both. An author stating the sequence for their own work is the strongest ordering evidence there is. Reported on Nexus on 29 September 2026 by a player VOLO had been telling to move the first two much higher; the independent working orders already had them in the last few percent of the list."
-        }
-      ]
-    },
-    {
       "name": "Sol's Emporium Of Poses",
       "uuid": "506956e1-f2fd-a802-c39a-ea7a0d2b81ce",
       "group": "Bug Fixes",
@@ -62642,6 +62668,22 @@
       "absence": {
         "held": 4,
         "witnesses": 5
+      }
+    },
+    {
+      "name": "StrongSkinTextures_Shiny",
+      "uuid": "46b0e9ee-f37c-f1a1-c69d-7dd9cb334225",
+      "group": "Visuals",
+      "alternateNames": [
+        "StrongSkinTextures_ShinySmooth"
+      ],
+      "divider": 10,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 6,
+        "workingInstalls": 4,
+        "brokenInstalls": 2,
+        "voloSortedInstalls": 4
       }
     },
     {
@@ -64672,19 +64714,6 @@
         "workingInstalls": 5,
         "brokenInstalls": 0,
         "voloSortedInstalls": 2
-      }
-    },
-    {
-      "name": "Bag of Holding",
-      "uuid": "4ea76d90-3b97-4e90-9f75-95b9cc8601df",
-      "group": "Equipment",
-      "divider": 34.5,
-      "evidence": {
-        "source": "section",
-        "installs": 5,
-        "workingInstalls": 5,
-        "brokenInstalls": 0,
-        "voloSortedInstalls": 1
       }
     },
     {
@@ -67428,19 +67457,6 @@
       }
     },
     {
-      "name": "HalfDragon",
-      "uuid": "16ba58e4-3ee5-4cfd-81e8-5a9f6d3f6b46",
-      "group": "Resources",
-      "divider": 9.5,
-      "evidence": {
-        "source": "section",
-        "installs": 5,
-        "workingInstalls": 3,
-        "brokenInstalls": 2,
-        "voloSortedInstalls": 4
-      }
-    },
-    {
       "name": "Hallowed Flame - Cold and Radiant Sacred Flame",
       "uuid": "73ba2703-cb6b-46df-8a67-c1d636847794",
       "group": "Spells",
@@ -69470,6 +69486,19 @@
       }
     },
     {
+      "name": "Oakheart Sentinels Ver. 2",
+      "uuid": "76db6024-c596-95be-02ba-db9aac5b8ae9",
+      "group": "Classes",
+      "divider": 60,
+      "evidence": {
+        "source": "external-category",
+        "installs": 5,
+        "workingInstalls": 5,
+        "brokenInstalls": 0,
+        "voloSortedInstalls": 3
+      }
+    },
+    {
       "name": "Oathbreaker's Armory",
       "uuid": "8d4e6e3b-2e8c-4937-e353-a75f2103ba50",
       "group": "Armor",
@@ -71490,22 +71519,6 @@
         "workingInstalls": 4,
         "brokenInstalls": 1,
         "voloSortedInstalls": 2
-      }
-    },
-    {
-      "name": "StrongSkinTextures_Shiny",
-      "uuid": "46b0e9ee-f37c-f1a1-c69d-7dd9cb334225",
-      "group": "Visuals",
-      "alternateNames": [
-        "StrongSkinTextures_ShinySmooth"
-      ],
-      "divider": 10,
-      "evidence": {
-        "source": "name-pattern",
-        "installs": 5,
-        "workingInstalls": 3,
-        "brokenInstalls": 2,
-        "voloSortedInstalls": 3
       }
     },
     {
@@ -82122,19 +82135,6 @@
       }
     },
     {
-      "name": "Oakheart Sentinels Ver. 2",
-      "uuid": "76db6024-c596-95be-02ba-db9aac5b8ae9",
-      "group": "Classes",
-      "divider": 60,
-      "evidence": {
-        "source": "external-category",
-        "installs": 4,
-        "workingInstalls": 4,
-        "brokenInstalls": 0,
-        "voloSortedInstalls": 2
-      }
-    },
-    {
       "name": "Oath of Heroism",
       "uuid": "c4d2ced3-b15b-4246-8377-41d2089151dc",
       "group": "Classes",
@@ -83246,6 +83246,25 @@
         "brokenInstalls": 0,
         "voloSortedInstalls": 3
       }
+    },
+    {
+      "name": "Reaper",
+      "uuid": "b41676a7-fae2-46e8-12e8-7a34c4c083b7",
+      "group": "Classes",
+      "divider": 60,
+      "evidence": {
+        "source": "external-category",
+        "installs": 4,
+        "workingInstalls": 4,
+        "brokenInstalls": 0,
+        "voloSortedInstalls": 3
+      },
+      "dependencies": [
+        {
+          "uuid": "26922ba9-6018-5252-075d-7ff2ba6ed879",
+          "name": "ImpUI (ImprovedUI)"
+        }
+      ]
     },
     {
       "name": "ReapersEmbraceLegendary",
@@ -94563,6 +94582,19 @@
       ]
     },
     {
+      "name": "Half-Dragon - CC Patches - AIO",
+      "uuid": "630fc302-22eb-4166-97de-32456c84e732",
+      "group": "Bug Fixes",
+      "divider": 98,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 3,
+        "workingInstalls": 3,
+        "brokenInstalls": 0,
+        "voloSortedInstalls": 3
+      }
+    },
+    {
       "name": "Half-Orc/Half-Drow",
       "uuid": "2009eb1a-1d10-4ccd-8183-c9e56a495d92",
       "group": "Races",
@@ -99771,25 +99803,6 @@
       "usesScriptExtender": true
     },
     {
-      "name": "Reaper",
-      "uuid": "b41676a7-fae2-46e8-12e8-7a34c4c083b7",
-      "group": "Classes",
-      "divider": 60,
-      "evidence": {
-        "source": "external-category",
-        "installs": 3,
-        "workingInstalls": 3,
-        "brokenInstalls": 0,
-        "voloSortedInstalls": 2
-      },
-      "dependencies": [
-        {
-          "uuid": "26922ba9-6018-5252-075d-7ff2ba6ed879",
-          "name": "ImpUI (ImprovedUI)"
-        }
-      ]
-    },
-    {
       "name": "Reaper Doll",
       "uuid": "dc590dd4-c6ad-b4c9-e2ed-90571dca0d42",
       "group": "Equipment",
@@ -103037,6 +103050,19 @@
         "workingInstalls": 3,
         "brokenInstalls": 0,
         "voloSortedInstalls": 1
+      }
+    },
+    {
+      "name": "VOIDWALKER - Custom Class",
+      "uuid": "466f3d4b-18c1-2ee8-90bd-f4e9e1bf1d3c",
+      "group": "Classes",
+      "divider": 56,
+      "evidence": {
+        "source": "name-pattern",
+        "installs": 3,
+        "workingInstalls": 2,
+        "brokenInstalls": 1,
+        "voloSortedInstalls": 2
       }
     },
     {
@@ -115079,19 +115105,6 @@
       }
     },
     {
-      "name": "Half-Dragon - CC Patches - AIO",
-      "uuid": "630fc302-22eb-4166-97de-32456c84e732",
-      "group": "Bug Fixes",
-      "divider": 98,
-      "evidence": {
-        "source": "name-pattern",
-        "installs": 2,
-        "workingInstalls": 2,
-        "brokenInstalls": 0,
-        "voloSortedInstalls": 2
-      }
-    },
-    {
       "name": "Half-Elf Half-Orc Subrace - Half-Drow Patch",
       "uuid": "fa682a72-ffbe-47b8-a1da-c72ad5b0d515",
       "group": "Races",
@@ -118589,6 +118602,18 @@
         "workingInstalls": 1,
         "brokenInstalls": 1,
         "voloSortedInstalls": 2
+      }
+    },
+    {
+      "name": "Mazzle and Maraji's Beautiful And Bigger Books",
+      "uuid": "4f097991-6e82-4ffe-88d3-a784aa6f3424",
+      "group": "unsorted",
+      "evidence": {
+        "source": "none",
+        "installs": 2,
+        "workingInstalls": 2,
+        "brokenInstalls": 0,
+        "voloSortedInstalls": 1
       }
     },
     {
@@ -129776,19 +129801,6 @@
         "workingInstalls": 2,
         "brokenInstalls": 0,
         "voloSortedInstalls": 0
-      }
-    },
-    {
-      "name": "VOIDWALKER - Custom Class",
-      "uuid": "466f3d4b-18c1-2ee8-90bd-f4e9e1bf1d3c",
-      "group": "Classes",
-      "divider": 56,
-      "evidence": {
-        "source": "name-pattern",
-        "installs": 2,
-        "workingInstalls": 1,
-        "brokenInstalls": 1,
-        "voloSortedInstalls": 1
       }
     },
     {
@@ -158359,15 +158371,27 @@
       }
     },
     {
-      "name": "Mazzle and Maraji's Beautiful And Bigger Books",
-      "uuid": "4f097991-6e82-4ffe-88d3-a784aa6f3424",
+      "name": "Mazzle's Everybody Blinks",
+      "uuid": "d686bf9f-7f11-4da8-8ed1-4e17a2256988",
       "group": "unsorted",
       "evidence": {
         "source": "none",
         "installs": 1,
         "workingInstalls": 1,
         "brokenInstalls": 0,
-        "voloSortedInstalls": 0
+        "voloSortedInstalls": 1
+      }
+    },
+    {
+      "name": "Mazzle's Everything is Lip Synced",
+      "uuid": "a575757a-95bb-4a62-b7ef-c34567a6b8b6",
+      "group": "unsorted",
+      "evidence": {
+        "source": "none",
+        "installs": 1,
+        "workingInstalls": 1,
+        "brokenInstalls": 0,
+        "voloSortedInstalls": 1
       }
     },
     {
@@ -178714,6 +178738,19 @@
         "workingInstalls": 1,
         "brokenInstalls": 0,
         "voloSortedInstalls": 0
+      }
+    },
+    {
+      "name": "Weightless Gold",
+      "uuid": "9ff9a9e8-25e8-4435-8dbb-31c61ed1ddda",
+      "group": "Gameplay",
+      "divider": 18.5,
+      "evidence": {
+        "source": "external-category",
+        "installs": 1,
+        "workingInstalls": 1,
+        "brokenInstalls": 0,
+        "voloSortedInstalls": 1
       }
     },
     {
