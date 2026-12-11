@@ -16,6 +16,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useStore } from '@/lib/store';
 import { countWord } from '@/lib/words';
+import { slotLabel } from '@/lib/optimiser';
 import dividers from '@/lib/dividers.json';
 import type { Issue, IssueSeverity, Mod, Placement, SortResult } from '@/lib/types';
 
@@ -28,7 +29,7 @@ import type { Issue, IssueSeverity, Mod, Placement, SortResult } from '@/lib/typ
  */
 const PROVENANCE: Record<Placement['groupSource'], { short: string; full: string }> = {
   masterlist: { short: '', full: 'Category from the community masterlist.' },
-  curated: { short: 'curated', full: 'Placed by a hand-written maintainer rule, not mined from data.' },
+  curated: { short: 'curated', full: 'Placed by a rule written by hand into the masterlist.' },
   inferred: { short: 'inferred', full: 'Inferred from where this mod sits in submitted orders.' },
   listing: { short: 'listing', full: "From the mod's own Nexus or mod.io listing. Nobody has placed it in an order yet." },
   author: { short: 'author', full: "Placed where this author's other catalogued mods sit. Nobody has placed or listed this mod itself yet." },
@@ -64,7 +65,7 @@ function countByProvenance(result: SortResult): Record<Placement['groupSource'],
 function MoveControls({ name, onMove }: { name: string; onMove: (d: -1 | 1) => void }) {
   const button =
     'flex h-5 w-6 items-center justify-center text-muted-foreground/50 ' +
-    'opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100 ' +
+    'opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 ' +
     'hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none ' +
     'focus-visible:ring-1 focus-visible:ring-ring';
 
@@ -81,24 +82,6 @@ function MoveControls({ name, onMove }: { name: string; onMove: (d: -1 | 1) => v
     </span>
   );
 }
-
-/**
- * Divider slot numbers to the leaf of their label, e.g. 45 to "Feats".
- *
- * The slot decides where a mod sits, and it is finer than the group: calling a
- * feats mod "Classes" is true but is not the reason it sits where it does,
- * and it looks wrong to anyone who knows the taxonomy.
- */
-const SLOT_LABEL: Map<number, string> = new Map(
-  (dividers.all as { num: number; name: string }[]).map(d => {
-    const parts = d.name.split(String.fromCharCode(183)).map(p => p.trim());
-    let leaf = parts[parts.length - 1] ?? d.name;
-    // Catch-all leaves are meaningless alone: "Other" says nothing, "UI Other"
-    // says where. The section is the second segment, after the number.
-    if (/^Other/i.test(leaf) && parts.length >= 3) leaf = `${parts[parts.length - 2]} ${leaf}`;
-    return [d.num, leaf.replace(/[^\x20-\x7E]/g, '').trim()];
-  }),
-);
 
 /**
  * Astra's skeleton as the two-level thing it already is: fifteen categories,
@@ -141,10 +124,12 @@ const SLOT_TREE: { num: number; label: string; slots: { num: number; label: stri
  * knows "it is a clothing mod" would send them away with nothing.
  */
 function SlotPicker({
-  count, alsoByAuthor, onApply, onCancel,
+  count, alsoByAuthor, author, onApply, onCancel,
 }: {
   count: number;
   alsoByAuthor: Mod[];
+  /** The selected mods' author, taken from the masterlist when the export has none. */
+  author?: string;
   onApply: (divider: number, alsoAuthor: boolean) => void;
   onCancel: () => void;
 }) {
@@ -204,7 +189,7 @@ function SlotPicker({
           />
           Also {alsoByAuthor.length === 1
             ? alsoByAuthor[0].name
-            : `${alsoByAuthor.length} more by ${alsoByAuthor[0].author}`}
+            : `${alsoByAuthor.length} more by ${author ?? 'the same author'}`}
         </label>
       )}
 
@@ -406,7 +391,7 @@ export default function OptimisePage() {
             <p className="text-muted-foreground mt-2 font-body" role="status" aria-atomic="true">
               {sourceName && <span className="font-mono text-xs">{sourceName}</span>}
             {sourceName && ', '}
-              {stats.total} mods, {stats.moved} moved, {stats.hardEdges} dependency
+              {stats.total} mods, {stats.moved} moved, {stats.hardEdges} ordering
               {stats.hardEdges === 1 ? ' rule' : ' rules'} applied
             </p>
           </div>
@@ -432,7 +417,7 @@ export default function OptimisePage() {
           <Metric
             label="placed by the community"
             value={byProvenance.masterlist}
-            hint="Filed here by players in the load orders they submitted. The strongest evidence VOLO has."
+            hint="Filed here by players in the load orders they submitted, and only a curated rule outranks it."
           />
           <Metric
             label="curated"
@@ -467,7 +452,7 @@ export default function OptimisePage() {
           <Metric
             label="unplaced"
             value={byProvenance.default}
-            hint="Nothing places this mod yet: nobody has filed it in a submitted order, no listing gives it a category, and its name gives nothing away. It waits at the end rather than being guessed somewhere."
+            hint="Nothing places this mod yet. Nobody has filed it in a submitted order, neither its listing nor its author's other mods give it a category, and its name gives nothing away, so it waits at the end."
             muted
           />
         </dl>
@@ -479,8 +464,8 @@ export default function OptimisePage() {
                 You have filed {countWord(Object.keys(assigned).length)}{' '}
                 {Object.keys(assigned).length === 1 ? 'mod' : 'mods'} yourself.
                 They sort where you put them, and the choice stays in this
-                browser. Submitting an order you have played on is what teaches
-                VOLO the placement for everybody else.
+                browser. To teach VOLO the placement for everybody else, play on
+                the order and submit it.
               </span>
               <button onClick={clearAssignments} className="underline hover:text-foreground text-sm shrink-0">
                 Undo my categories
@@ -494,8 +479,8 @@ export default function OptimisePage() {
             <AlertDescription className="font-body flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <span>
                 You have moved {manualMoves} mod{manualMoves === 1 ? '' : 's'} by hand.
-                The export follows your order, not ours. If it works, submitting it
-                teaches VOLO the placement.
+                The export follows your order as you left it. If it works,
+                submitting it teaches VOLO the placement.
               </span>
               <button onClick={clearManual} className="underline hover:text-foreground text-sm shrink-0">
                 Undo my changes
@@ -507,12 +492,12 @@ export default function OptimisePage() {
         {issues.map((issue, i) => <IssueCard key={i} issue={issue} mods={result.mods} />)}
 
         <Card className="border-ornate shadow-bg3">
-          <CardHeader className="flex-row items-center justify-between space-y-0 gap-4">
+          <CardHeader className="flex-col items-stretch gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
             <CardTitle className="font-display flex items-center gap-2">
               <Layers className="h-5 w-5 text-primary/70" aria-hidden="true" />
               Load order
             </CardTitle>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               {(unsortedCount > 0 || unsortedOnly) && (
                 /* Without this, someone with 900 mods scrolls past 850 sorted
                    ones to reach the pile they came here to deal with. */
@@ -543,7 +528,7 @@ export default function OptimisePage() {
                     : `Select all ${selectableShown.length}`}
                 </button>
               )}
-            <div className="relative w-64">
+            <div className="relative w-full sm:w-64">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
               <Input
                 value={query}
@@ -563,12 +548,13 @@ export default function OptimisePage() {
             <SlotPicker
               count={selected.size}
               alsoByAuthor={alsoByAuthor}
+              author={alsoByAuthor[0] && authorOf(alsoByAuthor[0])}
               onApply={applySlot}
               onCancel={() => { setSelected(new Set()); lastClicked.current = null; }}
             />
           )}
 
-          <CardContent>
+          <CardContent className="px-2 sm:px-6">
             {!visible.length && (
               <p className="py-8 text-center text-muted-foreground font-body">
                 {unsortedOnly && !unsortedCount
@@ -647,7 +633,7 @@ export default function OptimisePage() {
                       draggable
                       title="Drag to move"
                       aria-hidden="true"
-                      className="flex h-8 w-5 shrink-0 cursor-grab items-center justify-center text-muted-foreground/40 hover:text-foreground active:cursor-grabbing"
+                      className="flex h-8 w-5 shrink-0 cursor-grab items-center justify-center text-muted-foreground/40 hover:text-foreground active:cursor-grabbing [@media(hover:none)]:hidden"
                       onDragStart={e => {
                         e.dataTransfer.effectAllowed = 'move';
                         e.dataTransfer.setData('text/plain', mod.uuid);
@@ -663,7 +649,7 @@ export default function OptimisePage() {
                       <GripVertical className="h-4 w-4" />
                     </span>
                     <button
-                      className="flex-1 min-w-0 flex items-center gap-4 py-3 text-left px-2"
+                      className="flex-1 min-w-0 flex flex-wrap items-center gap-x-3 gap-y-1 py-3 text-left px-2 sm:flex-nowrap sm:gap-4"
                       /*
                        * Selecting a mod name ends in a click on the row, which
                        * would open the details the reader was dragging across.
@@ -678,7 +664,7 @@ export default function OptimisePage() {
                       }}
                       aria-expanded={isOpen}
                     >
-                      <span className="w-8 text-right text-xs text-muted-foreground font-mono">
+                      <span className="w-6 shrink-0 text-right text-xs text-muted-foreground font-mono sm:w-8">
                         {(p?.position ?? 0) + 1}
                       </span>
                       {/*
@@ -688,7 +674,7 @@ export default function OptimisePage() {
                         Asked for, and the masterlist page already behaves this
                         way because its rows are not buttons.
                       */}
-                      <span className="flex-1 min-w-0 select-text">
+                      <span className="min-w-0 grow basis-[calc(100%-2.25rem)] select-text sm:basis-0">
                         <span className="block truncate font-medium font-body">{mod.name}</span>
                         {authorOf(mod) && (
                           <span className="block truncate text-xs text-muted-foreground">{authorOf(mod)}</span>
@@ -699,13 +685,13 @@ export default function OptimisePage() {
                           {p.movedBy < 0 ? 'up' : 'down'} {Math.abs(p.movedBy)}
                         </Badge>
                       )}
-                      <span className="shrink-0 flex items-center gap-1.5">
+                      <span className="ml-9 flex min-w-0 grow items-center gap-1.5 sm:ml-0 sm:grow-0 sm:shrink-0">
                         <Badge
                           variant={p?.group === 'unsorted' ? 'outline' : 'secondary'}
                           className="text-xs"
                           title={p?.group}
                         >
-                          {(p?.divider !== undefined && SLOT_LABEL.get(p.divider))
+                          {slotLabel(p?.divider)
                             || p?.group || 'unsorted'}
                         </Badge>
                         {p && PROVENANCE[p.groupSource].short && (
@@ -716,16 +702,16 @@ export default function OptimisePage() {
                             {PROVENANCE[p.groupSource].short}
                           </span>
                         )}
+                        <ChevronDown
+                          className={`ml-auto h-4 w-4 text-muted-foreground shrink-0 transition-transform sm:ml-2.5 ${
+                            isOpen ? 'rotate-180' : ''
+                          }`} aria-hidden="true" />
                       </span>
-                      <ChevronDown
-                        className={`h-4 w-4 text-muted-foreground shrink-0 transition-transform ${
-                          isOpen ? 'rotate-180' : ''
-                        }`} aria-hidden="true" />
                     </button>
                     </div>
 
                     {isOpen && p && (
-                      <div className="pl-16 pr-2 pb-4 space-y-1 text-sm text-muted-foreground font-body">
+                      <div className="pl-4 pr-2 pb-4 space-y-1 text-sm text-muted-foreground font-body sm:pl-16">
                         {p.reasons.map((r, i) => (
                           <p key={i} className="flex gap-2">
                             <span className="text-primary/60">-</span>
@@ -754,11 +740,6 @@ export default function OptimisePage() {
                 );
               })}
             </ol>
-            {!visible.length && (
-              <p className="py-8 text-center text-muted-foreground font-body">
-                No mods match "{query}".
-              </p>
-            )}
           </CardContent>
         </Card>
       </div>
@@ -857,12 +838,26 @@ function IssueMods({ issue, mods }: { issue: Issue; mods: Mod[] }) {
   );
 }
 
+/** The heading each kind of issue is shown under. */
+const ISSUE_TITLE: Record<Issue['kind'], string> = {
+  'missing-dependency': 'Missing requirement',
+  cycle: 'Rules that contradict each other',
+  duplicate: 'Duplicate',
+  unsorted: 'Not placed yet',
+  'unknown-mod': 'Unknown mod',
+  incompatible: 'Incompatible',
+  'curated-note': 'Note',
+  'script-extender': 'Script Extender',
+  'fixed-dependency': 'Requirement order fixed',
+  'never-verified': 'Only seen in broken orders',
+};
+
 function IssueCard({ issue, mods }: { issue: Issue; mods: Mod[] }) {
   const Icon = SEVERITY_ICON[issue.severity];
   return (
     <Alert variant={issue.severity === 'critical' ? 'destructive' : 'default'}>
       <Icon className="h-4 w-4" aria-hidden="true" />
-      <AlertTitle className="font-subheader capitalize">{issue.kind.replace('-', ' ')}</AlertTitle>
+      <AlertTitle className="font-subheader">{ISSUE_TITLE[issue.kind]}</AlertTitle>
       <AlertDescription className="font-body">
         {issue.message}
         <IssueMods issue={issue} mods={mods} />

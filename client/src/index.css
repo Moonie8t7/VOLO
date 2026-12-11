@@ -1119,6 +1119,13 @@
     contain-intrinsic-size: auto 57px;
   }
 
+  /* On a phone the badge wraps under the name, so a collapsed row is taller. */
+  @media (max-width: 639px) {
+    .row-defer {
+      contain-intrinsic-size: auto 92px;
+    }
+  }
+
   /* Where a dragged row would land: a gold line along the edge of the row
      under the pointer, on the side the drop will take. */
   .drop-before {

@@ -320,13 +320,14 @@ export function exportOrder(result: SortResult, format: ExportFormat, options: E
         {
           generator: 'VOLO',
           generated: new Date().toISOString(),
-          // Plain-language stats. "Dependency rules" are declared requirements
-          // where both mods are present, enforced as load-before constraints.
+          // Plain-language stats. "Ordering rules" are the load-before constraints
+          // enforced between mods the user has: declared requirements and
+          // orders authors published for their own mods.
           stats: {
             mods: result.stats.total,
             movedBySort: result.stats.moved,
             knownToMasterlist: result.stats.knownToMasterlist,
-            dependencyRulesApplied: result.stats.hardEdges,
+            orderingRulesApplied: result.stats.hardEdges,
             notYetCategorised: result.stats.unsorted,
           },
           mods: mods.map((m, i) => ({

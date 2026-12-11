@@ -244,6 +244,32 @@ const SLOT_GROUPS: Map<number, GroupName> = (() => {
 
 const groupForSlot = (num: number): GroupName | undefined => SLOT_GROUPS.get(num);
 
+/*
+ * The slot decides where a mod sits, and it is finer than the group: calling a
+ * feats mod "Classes" is true but is not the reason it sits where it does,
+ * and it looks wrong to anyone who knows the taxonomy.
+ */
+const SLOT_LABEL: Map<number, string> = new Map(
+  (dividers.all as { num: number; name: string }[]).map(d => {
+    const parts = d.name.split(String.fromCharCode(183)).map(p => p.trim());
+    let leaf = parts[parts.length - 1] ?? d.name;
+    // Catch-all leaves are meaningless alone: "Other" says nothing, "UI Other"
+    // says where. The section is the second segment, after the number.
+    if (/^Other/i.test(leaf) && parts.length >= 3) leaf = `${parts[parts.length - 2]} ${leaf}`;
+    return [d.num, leaf.replace(/[^\x20-\x7E]/g, '').trim()];
+  }),
+);
+
+/**
+ * The short name of a divider slot, as a sorted row shows it.
+ *
+ * @param num The slot number, if the mod has one.
+ * @returns The slot's name, such as "Spells" or "UI Other", or undefined.
+ */
+export function slotLabel(num?: number): string | undefined {
+  return num === undefined ? undefined : SLOT_LABEL.get(num);
+}
+
 /**
  * Index the masterlist by UUID, then by normalised name, then by folder.
  *
@@ -633,7 +659,7 @@ export function sortLoadOrder(
       if (masterlistEntry(target)?.loadsAfterDependents) {
         reasons.get(target.uuid)?.push({
           kind: 'dependency',
-          text: `${mod.name} requires it, but working orders load it later, so it stays where it is.`,
+          text: `${mod.name} requires it, but working orders load it after the mods that need it, so it keeps its later slot.`,
           relatedUuid: mod.uuid,
         });
         continue;
@@ -710,8 +736,9 @@ export function sortLoadOrder(
      */
     const seen = absenceOf.get(depName);
     const without = seen ? seen.witnesses - seen.held : 0;
+    const using = wanters.length === 1 ? 'this mod' : 'these mods';
     const orders = seen
-      ? `${seen.witnesses} working order${seen.witnesses === 1 ? '' : 's'} using these mods`
+      ? `${seen.witnesses} working order${seen.witnesses === 1 ? '' : 's'} using ${using}`
       : '';
     /*
      * None missing it is the strongest reading available and was the most
@@ -721,7 +748,7 @@ export function sortLoadOrder(
      */
     const evidence = !seen || seen.witnesses === 0 ? ''
       : without === 0
-        ? ` All ${orders} have it.`
+        ? (seen.witnesses === 1 ? ` The one working order using ${using} has it.` : ` All ${orders} have it.`)
         : ` Of ${orders}, ${without} ${without === 1 ? 'does' : 'do'} not have it.`;
     issues.push({
       /*
@@ -820,7 +847,7 @@ export function sortLoadOrder(
     }
   }
 
-  // Step 4: anything left unemitted is part of a dependency cycle.
+  // Step 4: anything left unemitted is caught in a loop of ordering rules.
   if (sorted.length < mods.length) {
     const stuck = mods.filter(m => !sorted.includes(m));
     const names = stuck.slice(0, 5).map(m => m.name).join(', ');
@@ -828,12 +855,12 @@ export function sortLoadOrder(
       severity: 'critical',
       kind: 'cycle',
       message:
-        `${stuck.length} mods form a circular dependency and cannot be ordered: ` +
+        `${stuck.length} mods are caught in a loop of ordering rules and cannot be ordered: ` +
         names + (stuck.length > 5 ? `, and ${stuck.length - 5} more` : ''),
       uuids: stuck.map(m => m.uuid),
       resolution:
-        'One of these dependencies is wrong. Check the mod pages, then report it ' +
-        'so the masterlist can be corrected.',
+        'One of these rules is wrong. Expand the rows to see which requirement or ' +
+        'published load order each mod follows, then report it so the masterlist can be corrected.',
     });
     // Append them in original order so the user still gets a usable list.
     sorted.push(...stuck.sort((a, b) => a.originalIndex - b.originalIndex));
@@ -848,22 +875,25 @@ export function sortLoadOrder(
     const src = groupSource.get(mod.uuid) ?? 'default';
     const conf = confidence.get(mod.uuid);
     const rs = reasons.get(mod.uuid) ?? [];
+    const div = dividerOf(mod);
+    const name = slotLabel(div) ?? g;
     rs.unshift({
       kind: 'group',
       text:
         g === DEFAULT_GROUP
           ? 'Not yet categorised by anyone, so it sits at the end, where the ' +
             'submitted orders put mods nobody has placed.'
-          : src === 'inferred'
-            ? `Categorised as "${g}" from where it sits in submitted load orders` +
-              (conf ? `, with ${Math.round(conf * 100)} percent of its neighbours agreeing.` : '.')
-            : src === 'listing'
-              ? `Categorised as "${g}" from its Nexus or mod.io listing, because ` +
-                'no submitted order has placed it yet.'
-              : `Categorised as "${g}", which loads in that part of the order.`,
+          : src === 'you'
+            ? `You put this under "${name}".`
+            : src === 'inferred'
+              ? `Categorised as "${name}" from where it sits in submitted load orders` +
+                (conf ? `, with ${Math.round(conf * 100)} percent of its neighbours agreeing.` : '.')
+              : src === 'listing'
+                ? `Categorised as "${name}" from its Nexus or mod.io listing, because ` +
+                  'no submitted order has placed it yet.'
+                : `Categorised as "${name}", which loads in that part of the order.`,
     });
     if (position !== mod.originalIndex) moved++;
-    const div = dividerOf(mod);
     placements.set(mod.uuid, {
       uuid: mod.uuid,
       resolvedUuid: resolvedUuid.get(mod.uuid),
@@ -914,6 +944,7 @@ export function sortLoadOrder(
   const incomingPosition = new Map(mods.map(m => [m.uuid, m.originalIndex]));
   const repaired: string[] = [];
   const repairedDetail: string[] = [];
+  let repairedPairs = 0;
   for (const mod of mods) {
     const declared = [
       ...(mod.dependencies ?? []),
@@ -926,7 +957,10 @@ export function sortLoadOrder(
       const depWas = incomingPosition.get(target.uuid);
       const modWas = incomingPosition.get(mod.uuid);
       if (depWas === undefined || modWas === undefined || depWas < modWas) continue;
-      repaired.push(mod.uuid);
+      // The sort leaves these where working orders put them, so nothing moved.
+      if (masterlistEntry(target)?.loadsAfterDependents) continue;
+      if (!repaired.includes(mod.uuid)) repaired.push(mod.uuid);
+      repairedPairs++;
       if (repairedDetail.length < 5) {
         repairedDetail.push(`${mod.name} needs ${target.name}`);
       }
@@ -939,10 +973,10 @@ export function sortLoadOrder(
       message:
         `${repaired.length} mod${repaired.length > 1 ? 's' : ''} in the order you ` +
         `imported loaded before something ${repaired.length > 1 ? 'they' : 'it'} ` +
-        `require${repaired.length > 1 ? '' : 's'}. VOLO has moved them: ` +
+        `require${repaired.length > 1 ? '' : 's'}. VOLO has moved ${repaired.length > 1 ? 'them' : 'it'}: ` +
         repairedDetail.join(', ') +
-        (repaired.length > repairedDetail.length ? ', and more' : '') + '.',
-      uuids: [...new Set(repaired)],
+        (repairedPairs > repairedDetail.length ? ', and more' : '') + '.',
+      uuids: repaired,
       resolution: 'Export the sorted order to apply the fix.',
     });
   }
@@ -1019,7 +1053,7 @@ export function sortLoadOrder(
         'appeared in load orders people reported as broken, never in one confirmed working.',
       uuids: neverVerified.map(m => m.uuid),
       resolution:
-        'That is not proof of fault, but if this order misbehaves, start here. '
+        'Being in a broken order does not make a mod the cause. If this order misbehaves, start here. '
         + `Only mods seen this way in ${CAUTION_MIN_BROKEN_ORDERS} or more separate orders are `
         + 'listed, so one unlucky report does not raise it.',
     });
@@ -1031,9 +1065,9 @@ export function sortLoadOrder(
       severity: 'info',
       kind: 'unsorted',
       message:
-        `${unsortedMods.length} mod${unsortedMods.length === 1 ? ' is' : 's are'} ` +
-        'not in the masterlist yet. They keep their order relative to each other, ' +
-        'but sit after the mods VOLO could place.',
+        `${unsortedMods.length} mod${unsortedMods.length === 1 ? ' has' : 's have'} ` +
+        'no category from any source yet. They keep their order relative to each other, ' +
+        'after the mods VOLO could place.',
       uuids: unsortedMods.map(m => m.uuid),
       resolution: 'Know where any of these belong? Tick them below and file them yourself.',
     });
