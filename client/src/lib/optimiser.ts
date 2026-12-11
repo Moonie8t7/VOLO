@@ -20,7 +20,7 @@
 import dividers from './dividers.json';
 import type {
   Mod, Masterlist, MasterlistPlugin, SortResult, Placement, Reason, Issue, GroupName,
-  ExternalListing,
+  ExternalListing, ModRef,
 } from './types';
 
 const DEFAULT_GROUP = 'unsorted';
@@ -159,6 +159,47 @@ export function sourceLink(source?: string): { href: string; label: string } | n
   const host = url.hostname.replace(/^www\./, '');
   const site = host === 'nexusmods.com' ? 'Nexus' : host === 'mod.io' ? 'mod.io' : host;
   return { href: url.href, label: `Read it on ${site}` };
+}
+
+type SequenceEdge = NonNullable<MasterlistPlugin['loadAfter']>[number];
+type SequenceKind = SequenceEdge['kind'];
+
+/**
+ * The mods in the user's list that a published sequence puts a mod after.
+ *
+ * Each edge is followed through mods the user does not have, so the chain
+ * still holds when one in the middle is missing. A step from a community
+ * convention makes the whole chain a convention. The link is kept only when
+ * every step came from the same page, because a chain that crosses from one
+ * published order into another has no single page that says it.
+ *
+ * @param edges The mod's loadAfter edges from the masterlist.
+ * @param presentFor Finds the user's copy of a referenced mod, if they have one.
+ * @param byUuid Masterlist rows by uuid, for following a missing mod's own edges.
+ * @returns One entry per mod reached, with the kind and the page to cite.
+ */
+function bridgeSequence(
+  edges: SequenceEdge[],
+  presentFor: (ref: ModRef) => Mod | undefined,
+  byUuid: Map<string, MasterlistPlugin>,
+): { target: Mod; kind: SequenceKind; source?: string }[] {
+  const found = new Map<string, { target: Mod; kind: SequenceKind; source?: string }>();
+  const seen = new Set<string>();
+  const walk = (edge: SequenceEdge, kind: SequenceKind, source: string | undefined) => {
+    if (seen.has(edge.uuid)) return;
+    seen.add(edge.uuid);
+    const target = presentFor(edge);
+    if (target) {
+      if (!found.has(target.uuid)) found.set(target.uuid, { target, kind, source });
+      return;
+    }
+    for (const next of byUuid.get(edge.uuid)?.loadAfter ?? []) {
+      const nextKind = kind === 'convention' || next.kind === 'convention' ? 'convention' : kind;
+      walk(next, nextKind, next.source === source ? source : undefined);
+    }
+  };
+  for (const edge of edges) walk(edge, edge.kind, edge.source);
+  return [...found.values()];
 }
 
 /**
@@ -617,18 +658,24 @@ export function sortLoadOrder(
    * Hard edges, like a declared dependency, and explained as something else
    * entirely. A published sequence says these load in this order; it does not
    * say the later ones need the earlier ones, so nothing here can report a mod
-   * as missing. If the mod named ahead of this one is not in the user's list,
-   * the constraint simply has nothing to apply to and is dropped.
+   * as missing.
+   *
+   * The masterlist only links mods that sit next to each other in a sequence.
+   * Dread Overlord reaches Necromancy Reanimated through the Animate Dead
+   * add-on, so for a user without the add-on the edge is followed through it,
+   * and through any other mod they do not have, until it reaches one they do.
+   * A pair the corpus set aside has no edge in the masterlist, so nothing is
+   * bridged across it.
    *
    * Both mods in the pair get a line, the earlier one naming what it goes
-   * before. When a row only named the mod ahead of it, following a chain meant
-   * opening every row in it (issue #219).
+   * before, so a chain can be followed from either end (issue #219).
    */
+  const presentFor = (ref: ModRef) =>
+    present.get(ref.uuid) ?? byNormName.get(ref.name.toLowerCase().replace(/[^a-z0-9]/g, ''));
+
   for (const mod of mods) {
-    for (const ahead of masterlistEntry(mod)?.loadAfter ?? []) {
-      const target = present.get(ahead.uuid)
-        ?? byNormName.get(ahead.name.toLowerCase().replace(/[^a-z0-9]/g, ''));
-      if (!target || target.uuid === mod.uuid) continue;
+    for (const { target, kind, source } of bridgeSequence(masterlistEntry(mod)?.loadAfter ?? [], presentFor, byUuid)) {
+      if (target.uuid === mod.uuid) continue;
 
       if (!dependents.has(target.uuid)) dependents.set(target.uuid, new Set());
       if (dependents.get(target.uuid)!.has(mod.uuid)) continue;
@@ -636,8 +683,8 @@ export function sortLoadOrder(
       indegree.set(mod.uuid, (indegree.get(mod.uuid) ?? 0) + 1);
       hardEdges++;
 
-      const whose = ahead.kind === 'convention' ? 'A published community load order' : "The author's published load order";
-      const link = sourceLink(ahead.source);
+      const whose = kind === 'convention' ? 'A published community load order' : "The author's published load order";
+      const link = sourceLink(source);
       reasons.get(mod.uuid)!.push({
         kind: 'sequence',
         text: `${whose} puts this after ${target.name}.`,

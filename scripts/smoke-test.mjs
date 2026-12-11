@@ -2730,6 +2730,9 @@ for (const file of fs.readdirSync(CORPUS).sort()) {
  *
  * Both mods in a carried pair have to explain it on their rows, and where the
  * rule has a source, link to it. Issue #219 asked for both.
+ *
+ * Each mod in the middle of a chain is then taken out, and the two either side
+ * of it, fed in the wrong way round, still have to come out in order.
  */
 {
   console.log('');
@@ -2739,7 +2742,7 @@ for (const file of fs.readdirSync(CORPUS).sort()) {
   const { indexRuleNames, resolveSequence } = await import('./curated-rules.mjs');
   const ruleNames = indexRuleNames(masterlist.plugins);
 
-  let checked = 0, violations = 0, cycles = 0, overruled = 0;
+  let checked = 0, violations = 0, cycles = 0, overruled = 0, bridged = 0;
   for (const seq of rules.sequences ?? []) {
     const { rows } = resolveSequence(seq, ruleNames);
     if (rows.length < 2) continue;
@@ -2770,13 +2773,26 @@ for (const file of fs.readdirSync(CORPUS).sort()) {
         console.log(`  FAIL  ${rows[i].name} and ${rows[i + 1].name} do not both explain the published order with its link`);
       }
     }
+
+    for (let i = 1; i < rows.length - 1; i++) {
+      const carried = (a, b) => (b.loadAfter ?? []).some(e => e.uuid === a.uuid);
+      if (!carried(rows[i - 1], rows[i]) || !carried(rows[i], rows[i + 1])) continue;
+      const gapped = [rows[i + 1], rows[i - 1]].map((p, k) => ({ uuid: p.uuid, name: p.name, originalIndex: k }));
+      const sorted = sortLoadOrder(gapped, masterlist).mods.map(m => m.uuid);
+      bridged++;
+      if (sorted.indexOf(rows[i - 1].uuid) > sorted.indexOf(rows[i + 1].uuid)) {
+        violations++;
+        console.log(`  FAIL  without ${rows[i].name}, ${rows[i - 1].name} no longer loads before ${rows[i + 1].name}`);
+      }
+    }
   }
 
   if (!checked) {
     console.log('  ok    no published orderings to check');
   } else if (!violations && !cycles) {
     console.log(`  ok    ${checked} published ordering(s) honoured where the masterlist carries them, no cycles`
-      + (overruled ? `, ${overruled} pair(s) left to the players` : ''));
+      + (overruled ? `, ${overruled} pair(s) left to the players` : '')
+      + `, ${bridged} gap(s) bridged`);
   } else {
     failures++;
     if (cycles) console.log(`  FAIL  ${cycles} cycle(s) introduced by a published ordering`);
