@@ -43,11 +43,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       <Sidebar />
 
+      {/* Relative, so it is the containing block for anything absolutely
+          positioned inside it. Otherwise a visually hidden table caption deep
+          in a long page is placed against the root, which stretches the
+          document past the shell and shows a band of bare page below it. */}
       <main
         id="main"
         ref={main}
         tabIndex={-1}
-        className="flex-1 focus:outline-none lg:overflow-auto"
+        className="relative flex-1 focus:outline-none lg:overflow-auto"
       >
         {children}
       </main>
