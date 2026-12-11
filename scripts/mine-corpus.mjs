@@ -1550,7 +1550,9 @@ const sequenceEdges = [];
     unreachable.push(...resolved.unreachable);
     let previous = null;
     for (const row of resolved.rows) {
-      if (previous) sequenceEdges.push({ row, before: previous, why: seq.why, kind: seq.kind });
+      if (previous) {
+        sequenceEdges.push({ row, before: previous, why: seq.why, kind: seq.kind, source: seq.source });
+      }
       previous = row;
     }
   }
@@ -1865,11 +1867,14 @@ const corpusOverrulesAuthor = (dependent, dependency) => {
  * pair set aside is recorded in the masterlist's provenance with the count
  * behind it, so the landing report can name it; the first one went unseen
  * until a run log was read.
+ *
+ * Each edge that stands keeps its rule's kind and link, so the row can say
+ * whose order it is and readers can check it at the source (issue #219).
  */
 const sequencePairsSetAside = [];
 {
   let applied = 0;
-  for (const { row, before, why, kind } of sequenceEdges) {
+  for (const { row, before, why, kind, source } of sequenceEdges) {
     const overruled = kind === 'author'
       ? corpusOverrulesAuthor(row.uuid, before.uuid)
       : corpusOverrules(row.uuid, before.uuid);
@@ -1882,7 +1887,7 @@ const sequencePairsSetAside = [];
         + `working orders load them the other way ${w.after} to ${w.before}`);
       continue;
     }
-    (row.loadAfter ??= []).push({ uuid: before.uuid, name: before.name, why });
+    (row.loadAfter ??= []).push({ uuid: before.uuid, name: before.name, why, kind, ...(source ? { source } : {}) });
     applied++;
   }
   console.log(

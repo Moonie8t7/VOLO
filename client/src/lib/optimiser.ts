@@ -143,6 +143,25 @@ function searchableName(name: string): string {
 }
 
 /**
+ * A link to where a load order was published, worded for the site it is on.
+ *
+ * The address is typed by hand into the rules file, so anything that does not
+ * parse as an https address gets no link.
+ *
+ * @param source The address from the rules file, if the rule has one.
+ * @returns The link to show, or null when there is nothing safe to link.
+ */
+export function sourceLink(source?: string): { href: string; label: string } | null {
+  if (!source) return null;
+  let url: URL;
+  try { url = new URL(source); } catch { return null; }
+  if (url.protocol !== 'https:') return null;
+  const host = url.hostname.replace(/^www\./, '');
+  const site = host === 'nexusmods.com' ? 'Nexus' : host === 'mod.io' ? 'mod.io' : host;
+  return { href: url.href, label: `Read it on ${site}` };
+}
+
+/**
  * Rank groups from their `after` relations rather than array order, so that
  * reordering the masterlist by hand cannot silently change how mods sort.
  */
@@ -600,6 +619,10 @@ export function sortLoadOrder(
    * say the later ones need the earlier ones, so nothing here can report a mod
    * as missing. If the mod named ahead of this one is not in the user's list,
    * the constraint simply has nothing to apply to and is dropped.
+   *
+   * Both mods in the pair get a line, the earlier one naming what it goes
+   * before. When a row only named the mod ahead of it, following a chain meant
+   * opening every row in it (issue #219).
    */
   for (const mod of mods) {
     for (const ahead of masterlistEntry(mod)?.loadAfter ?? []) {
@@ -613,10 +636,19 @@ export function sortLoadOrder(
       indegree.set(mod.uuid, (indegree.get(mod.uuid) ?? 0) + 1);
       hardEdges++;
 
+      const whose = ahead.kind === 'convention' ? 'A published community load order' : "The author's published load order";
+      const link = sourceLink(ahead.source);
       reasons.get(mod.uuid)!.push({
         kind: 'sequence',
-        text: `The author publishes a load order putting this after ${target.name}.`,
+        text: `${whose} puts this after ${target.name}.`,
         relatedUuid: target.uuid,
+        ...(link ? { link } : {}),
+      });
+      reasons.get(target.uuid)!.push({
+        kind: 'sequence',
+        text: `${whose} puts this before ${mod.name}.`,
+        relatedUuid: mod.uuid,
+        ...(link ? { link } : {}),
       });
     }
   }

@@ -361,6 +361,19 @@
                 },
                 "why": {
                   "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "author",
+                    "convention"
+                  ],
+                  "description": "Whose order this is, the mod author's own or a documented community convention such as a wiki guide."
+                },
+                "source": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "Where the order was published, so a reader can check it."
                 }
               },
               "required": [

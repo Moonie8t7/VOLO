@@ -2727,6 +2727,9 @@ for (const file of fs.readdirSync(CORPUS).sort()) {
  * Dominion three orders to two, this check failed the landing of every order
  * after it, because it asserted the rule while the masterlist followed the
  * players. A dropped pair is reported, not failed.
+ *
+ * Both mods in a carried pair have to explain it on their rows, and where the
+ * rule has a source, link to it. Issue #219 asked for both.
  */
 {
   console.log('');
@@ -2759,6 +2762,12 @@ for (const file of fs.readdirSync(CORPUS).sort()) {
       if (a > b) {
         violations++;
         console.log(`  FAIL  ${rows[i].name} should load before ${rows[i + 1].name}`);
+      }
+      const says = (uuid, other) => (out.placements.get(uuid)?.reasons ?? []).some(r =>
+        r.kind === 'sequence' && r.relatedUuid === other && (!seq.source || r.link?.href === new URL(seq.source).href));
+      if (!says(rows[i + 1].uuid, rows[i].uuid) || !says(rows[i].uuid, rows[i + 1].uuid)) {
+        violations++;
+        console.log(`  FAIL  ${rows[i].name} and ${rows[i + 1].name} do not both explain the published order with its link`);
       }
     }
   }

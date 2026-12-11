@@ -729,7 +729,22 @@ export default function OptimisePage() {
                         {p.reasons.map((r, i) => (
                           <p key={i} className="flex gap-2">
                             <span className="text-primary/60">-</span>
-                            {r.text}
+                            <span>
+                              {r.text}
+                              {r.link && (
+                                <>
+                                  {' '}
+                                  <a
+                                    href={r.link.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="underline hover:text-foreground"
+                                  >
+                                    {r.link.label}
+                                  </a>
+                                </>
+                              )}
+                            </span>
                           </p>
                         ))}
                         <p className="text-xs pt-1 opacity-70">{PROVENANCE[p.groupSource].full}</p>

@@ -86,7 +86,13 @@ export interface MasterlistPlugin {
    * ones, and reporting a missing dependency on that basis would invent a claim
    * the author never made.
    */
-  loadAfter?: (ModRef & { why?: string })[];
+  loadAfter?: (ModRef & {
+    why?: string;
+    /** Whose order it is, the mod author's own or a documented convention. */
+    kind?: 'author' | 'convention';
+    /** Where the order was published, so readers can check it. */
+    source?: string;
+  })[];
   /**
    * Other names this mod has been published under, most frequent first.
    *
@@ -198,7 +204,7 @@ export interface Placement {
   groupSource: 'masterlist' | 'curated' | 'inferred' | 'listing' | 'author' | 'name-pattern' | 'default' | 'you';
   /** Neighbour agreement behind an inferred group, when that is the source. */
   groupConfidence?: number;
-  /** Mods that had to load before this one, and why. */
+  /** Mods this one had to load before or after, and why. */
   reasons: Reason[];
   /** How far this mod moved. Negative = earlier. */
   movedBy: number;
@@ -208,6 +214,11 @@ export interface Reason {
   kind: 'dependency' | 'group' | 'sequence';
   text: string;
   relatedUuid?: string;
+  /**
+   * A page backing the reason, shown as a link after its text. Set when a
+   * person published the ordering, so readers can check what they said.
+   */
+  link?: { href: string; label: string };
 }
 
 export type IssueSeverity = 'critical' | 'warning' | 'info';
