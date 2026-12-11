@@ -775,6 +775,23 @@ for (const file of fs.readdirSync(CORPUS).sort()) {
     console.log("  FAIL  Astra's dividers were inserted over the user's own");
   }
 
+  // A set that heads no category is still the user's set. With only the
+  // scattered divider carried, none of theirs maps onto a group, and Astra's
+  // paks would land beside it, each one listed as missing if not installed.
+  const scatteredOnly = parseLoadOrder(JSON.stringify({
+    Order: [MINE_C, { Name: ui2.name, UUID: ui2.uuid }, { Name: other2.name, UUID: other2.uuid }],
+  }), 'scattered.json');
+  const withScattered = JSON.parse(exportOrder(sortLoadOrder(scatteredOnly.mods, masterlist), 'bg3mm', {
+    insertDividers: true, sections: scatteredOnly.sections,
+  }));
+  const scatteredEmitted = withScattered.Order.map(e => e.UUID);
+  if (scatteredEmitted.includes(MINE_C.UUID) && !scatteredEmitted.some(u => astraUuids.has(u))) {
+    console.log("  ok    a set that heads no category still keeps Astra's out");
+  } else {
+    failures++;
+    console.log(`  FAIL  Astra's dividers were added beside a set that heads no category: ${JSON.stringify(scatteredEmitted)}`);
+  }
+
   // An order that arrived with none still gets the catalogued set offered.
   const bare = parseLoadOrder(JSON.stringify({
     Order: [{ Name: ui.name, UUID: ui.uuid }, { Name: other.name, UUID: other.uuid }],

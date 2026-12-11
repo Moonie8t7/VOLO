@@ -32,11 +32,13 @@ function Gold({ children }: { children: ReactNode }) {
 
 /**
  * The placement sources grouped as the labels on a sorted order group them.
- * A played order is the strongest evidence, whether the mod was filed there
- * itself, filed there by most orders, or placed between its neighbours.
+ * A mod filed in played orders, by every order or by most, is one bar. A mod
+ * placed from its neighbours in those orders is labelled inferred on its row,
+ * so it gets a bar of its own here too.
  */
 const SOURCES = [
-  { keys: ["section", "section-majority", "inferred"], name: "Played orders" },
+  { keys: ["section", "section-majority"], name: "Played orders" },
+  { keys: ["inferred"], name: "Neighbours in played orders" },
   { keys: ["name-pattern"], name: "The mod's name" },
   { keys: ["external-category"], name: "Nexus or mod.io listing" },
   { keys: ["none"], name: "Unplaced" },

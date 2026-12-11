@@ -182,7 +182,10 @@ function plannedDividers(
       : undefined;
     const theirs = exact && imported.has(exact.uuid.toLowerCase()) ? exact : undefined;
     const mine = placement?.group ? own.get(placement.group) : undefined;
-    const fallback = own.size ? undefined : (exact ?? (placement?.group
+    // Astra's set stands in only for an order that carried no divider paks.
+    // Ours share Astra's uuids, so an exact match above already covers both,
+    // and any other set is the user's even when none of it heads a category.
+    const fallback = imported.size ? undefined : (exact ?? (placement?.group
       ? (dividers.byGroup as Record<string, { uuid: string; name: string } | undefined>)[placement.group]
       : undefined));
 

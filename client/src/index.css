@@ -1112,11 +1112,12 @@
   /* A large load order is a thousand rows, and laying out the ones nobody
      has scrolled to costs real time on a mid-range machine. This lets the
      browser skip that work until a row approaches the viewport. The size
-     hint matches a collapsed row, so the scrollbar does not jump as rows
-     resolve. Cheaper than virtualising, and find-in-page keeps working. */
+     hint sits between a collapsed row with an author line (66px) and one
+     without (57px), so the scrollbar barely moves as rows resolve. Cheaper
+     than virtualising, and find-in-page keeps working. */
   .row-defer {
     content-visibility: auto;
-    contain-intrinsic-size: auto 57px;
+    contain-intrinsic-size: auto 62px;
   }
 
   /* On a phone the badge wraps under the name, so a collapsed row is taller. */
