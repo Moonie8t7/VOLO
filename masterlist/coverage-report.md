@@ -1,20 +1,20 @@
 # Masterlist coverage report
 
-Generated 2026-12-10T23:53:16.274Z by `scripts/mine-corpus.mjs`.
+Generated 2026-12-11T06:36:36.992Z by `scripts/mine-corpus.mjs`.
 
 ## Corpus
 
 | | |
 |---|---|
-| Load orders analysed | 241 |
+| Load orders analysed | 242 |
 | labelled working | 186 |
-| labelled broken | 53 |
-| load-after edges promoted from catalogues | 908 |
+| labelled broken | 54 |
+| load-after edges promoted from catalogues | 910 |
 | unlabelled | 2 |
 | Separator headers parsed | 5473 |
-| **Unique mods indexed** | **12489** |
-| Seen in more than one order | 8813 |
-| With declared dependencies | 868 |
+| **Unique mods indexed** | **12538** |
+| Seen in more than one order | 8844 |
+| With declared dependencies | 870 |
 | With Script Extender flags | 237 |
 | With author metadata | 1314 |
 
@@ -24,7 +24,7 @@ Calibrated against **Patch 8** (build `4.8.700.7143220`).
 
 BG3 patches change what is compatible, so the build a load order was made on
 matters. Full BG3MM exports record it on the base-game packages, which is where
-this comes from. Only 6 of 241 orders carry it, because the short
+this comes from. Only 6 of 242 orders carry it, because the short
 export format omits dependency metadata entirely.
 
 Builds observed across the corpus, newest first:
@@ -40,12 +40,12 @@ Builds observed across the corpus, newest first:
 |---|---|---|
 | Curated override | 98 | highest, hand-verified infrastructure |
 | Human-authored section header | 7703 | high, a modder put it there |
-| Name pattern fallback | 2279 | medium, needs review |
-| Nexus or mod.io listing category | 1303 | medium, the author's own words about what the mod is |
+| Name pattern fallback | 2289 | medium, needs review |
+| Nexus or mod.io listing category | 1315 | medium, the author's own words about what the mod is |
 | Author's other catalogued mods | 17 | medium, a specialist author's habit; needs three catalogued mods with eighty percent in one group |
-| Neighbour inference, 0.85 agreement or better | 110 | high, measured 97 percent accurate at this band |
-| Neighbour inference, 0.70 to 0.85 | 96 | medium, roughly 75 percent accurate, carries a confidence score |
-| Uncategorised | 883 | none, needs community input |
+| Neighbour inference, 0.85 agreement or better | 111 | high, measured 97 percent accurate at this band |
+| Neighbour inference, 0.70 to 0.85 | 97 | medium, roughly 75 percent accurate, carries a confidence score |
+| Uncategorised | 908 | none, needs community input |
 
 Inferred placements come from where a mod sits in submitted orders: labelled
 neighbours within six places vote for their group, weighted by closeness.
@@ -55,22 +55,22 @@ inferred entry stores its agreement score as `evidence.confidence`.
 ## Group distribution
 
 - `Top of Load Order`: 13
-- `Resources`: 300
+- `Resources`: 302
 - `Utilities`: 116
-- `Visuals`: 130
-- `Animations`: 203
-- `User Interface`: 214
-- `Clothing`: 156
-- `Equipment`: 1860
-- `Miscellaneous`: 236
-- `Spells`: 927
+- `Visuals`: 131
+- `Animations`: 204
+- `User Interface`: 215
+- `Clothing`: 155
+- `Equipment`: 1861
+- `Miscellaneous`: 237
+- `Spells`: 928
 - `Dyes`: 86
-- `Armor`: 408
+- `Armor`: 410
 - `Weapons`: 564
-- `Gameplay`: 729
-- `Races`: 343
-- `Classes`: 1501
-- `Character Customization`: 516
+- `Gameplay`: 733
+- `Races`: 346
+- `Classes`: 1507
+- `Character Customization`: 517
 - `Bug Fixes`: 552
 - `Accessories`: 126
 - `Quests`: 32
@@ -78,12 +78,12 @@ inferred entry stores its agreement score as `evidence.confidence`.
 - `Audio`: 33
 - `Heads`: 759
 - `Hair`: 375
-- `Companions`: 474
+- `Companions`: 475
 - `NPC`: 346
 - `Bodies`: 47
 - `Dice`: 477
 - `Bottom of Load Order`: 13
-- `unsorted`: 883
+- `unsorted`: 908
 
 ## What the broken orders do differently
 
@@ -94,11 +94,11 @@ easier to lose.
 
 | Signal | Broken orders | Working orders | Separates? |
 |---|---|---|---|
-| Category pairs against the working consensus | 19.8% | 20.3% | no, and it points the other way |
+| Category pairs against the working consensus | 20.0% | 20.3% | no, and it points the other way |
 | Mods in no working order anywhere | 8% | 0% | yes |
 | Declared dependencies not installed | 0.0 | 0.0 | no |
 
-Measured over 53 broken and 186 working orders, against 147 category conventions, each held by at least 75 percent of at least 500 observed pairs.
+Measured over 54 broken and 186 working orders, against 147 category conventions, each held by at least 75 percent of at least 500 observed pairs.
 
 Read the broken column with that first count in mind. A handful of orders
 cannot say what breaks a game, and the ordering signal still runs backwards,
@@ -167,7 +167,7 @@ _none: every stated requirement names a mod this masterlist knows_
   working orders overfits badly: most pairs reflect one person's arbitrary sequencing
   rather than a real constraint. Only declared `dependencies` are emitted as hard
   edges. Revisit once submissions reach ~100 orders.
-- **883 mods are `unsorted`.** These need community categorisation.
+- **908 mods are `unsorted`.** These need community categorisation.
 - **Thin exports dominate.** Most submissions use the `{UUID, Name}` format, which
   carries no dependency or version data. Only the full BG3MM export does.
 

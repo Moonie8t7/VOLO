@@ -83,12 +83,12 @@ Full detail in [docs/architecture.md](docs/architecture.md).
 
 ## The masterlist
 
-`masterlist/bg3-masterlist.json` covers 12,489 mods. 7,703 were
+`masterlist/bg3-masterlist.json` covers 12,538 mods. 7,703 were
 categorised from section headers modders wrote in their own orders,
-2,279 from name patterns, 1,303 from a Nexus or mod.io listing,
-17 from where their author's other catalogued mods sit, 206 inferred
-from their neighbours, 98 from curated overrides, and 883 are not
-categorised at all. 11,589 of the 12,489 sit on a divider position.
+2,289 from name patterns, 1,315 from a Nexus or mod.io listing,
+17 from where their author's other catalogued mods sit, 208 inferred
+from their neighbours, 98 from curated overrides, and 908 are not
+categorised at all. 11,613 of the 12,538 sit on a divider position.
 
 These move as the corpus grows.
 [masterlist/coverage-report.md](masterlist/coverage-report.md) is regenerated on
@@ -109,7 +109,7 @@ nothing scores well; a mod left at the end because nothing is known about it is
 rewarded precisely because unplaced mods cluster there. Read it alongside the
 per-order and mod-weighted splits rather than on its own.
 
-883 mods have no category from any source. Almost all appeared in exactly one
+908 mods have no category from any source. Almost all appeared in exactly one
 submitted order, so there is nothing to infer from.
 
 The automated checks parse VOLO's own output with VOLO's own parser, which is
