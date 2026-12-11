@@ -77,13 +77,22 @@ export default function MasterlistPage() {
         <Alert className="border-primary/30 bg-primary/5">
           <Database className="h-4 w-4" aria-hidden="true" />
           <AlertDescription className="font-body">
-            Built from load orders the community sent in, topped up from Nexus
-            and mod.io listings where nobody has placed a mod yet. Entries
-            marked <span className="mx-1 text-xs uppercase tracking-wider">listing</span>
-            came from the second sort, and mods in{' '}
-            <Badge variant="outline" className="mx-1">unsorted</Badge> from neither.
-            If you know where one belongs, telling us is the most useful contribution you
-            can make.
+            Built from load orders the community sent in. Where nobody has placed
+            a mod yet, it is filed from its Nexus or mod.io listing, its author's
+            other mods or its name, and rows marked{' '}
+            <span className="mx-1 text-xs uppercase tracking-wider">listing</span> or{' '}
+            <span className="mx-1 text-xs uppercase tracking-wider">guessed</span> say so.
+            Mods in <Badge variant="outline" className="mx-1">unsorted</Badge> had
+            nothing to go on. If you know where one belongs,{' '}
+            <a
+              href="https://github.com/Moonie8t7/VOLO/issues/new?template=wrong-placement.yml"
+              target="_blank"
+              rel="noreferrer"
+              className="underline hover:text-foreground"
+            >
+              report it
+            </a>
+            , and a link to where the author says so helps most.
           </AlertDescription>
         </Alert>
 
@@ -167,7 +176,10 @@ export default function MasterlistPage() {
                     )}
                   </span>
                   {p.evidence?.source === 'inferred' && p.evidence.confidence && (
-                    <span className="text-xs text-muted-foreground shrink-0">
+                    <span
+                      className="text-xs text-muted-foreground shrink-0"
+                      title={`${Math.round(p.evidence.confidence * 100)} percent of its neighbours in submitted orders sit in this group.`}
+                    >
                       inferred, {Math.round(p.evidence.confidence * 100)}%
                     </span>
                   )}
@@ -207,7 +219,7 @@ export default function MasterlistPage() {
                       className="text-xs text-muted-foreground shrink-0"
                       title={[
                         `Seen in ${p.evidence.installs} submitted orders.`,
-                        `${p.evidence.workingInstalls ?? 0} confirmed working`,
+                        ` ${p.evidence.workingInstalls ?? 0} confirmed working`,
                         `, ${p.evidence.brokenInstalls ?? 0} reported broken`,
                         p.evidence.voloSortedInstalls
                           ? `, ${p.evidence.voloSortedInstalls} sorted by VOLO, whose sequence is not counted as evidence`
@@ -216,7 +228,7 @@ export default function MasterlistPage() {
                       ].join('')}
                     >
                       {(p.evidence.workingInstalls ?? 0) > 0
-                        ? `verified in ${p.evidence.workingInstalls}`
+                        ? `working in ${p.evidence.workingInstalls}`
                         : `seen in ${p.evidence.installs}, none confirmed working`}
                     </span>
                   )}

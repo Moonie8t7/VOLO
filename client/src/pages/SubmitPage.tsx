@@ -170,9 +170,10 @@ export default function SubmitPage() {
         <header>
           <h1 className="fluid-h2 ruled">Submit a load order</h1>
           <p className="text-muted-foreground mt-2 font-body">
-            Orders you have actually played on are what VOLO learns from.
-            Working orders sharpen where mods belong; broken ones sharpen the
-            warnings. You do not need an account for any of it.
+            VOLO learns from orders people have played on. Working orders show
+            where mods belong, broken ones feed the warnings, and the section
+            headers in either still count. You do not need an account for any
+            of it.
           </p>
         </header>
 
@@ -184,9 +185,11 @@ export default function SubmitPage() {
                 Submitted. Thank you.
               </p>
               <p className="text-sm text-muted-foreground">
-                Your order joins the public queue, gets validated against the
-                corpus, and the masterlist learns from it once a human approves
-                the change.{' '}
+                Your order joins the public queue and gets checked. If it reads
+                cleanly and does not pull the agreement figure down, it lands and
+                the masterlist is rebuilt with it, usually within the hour. If
+                it does pull it down, it waits for me to look at it, and the issue
+                says so.{' '}
                 <a href={submittedUrl} target="_blank" rel="noreferrer" className="underline hover:text-foreground">
                   Follow it here
                 </a>
@@ -206,8 +209,9 @@ export default function SubmitPage() {
                     <AlertDescription className="font-body flex items-center justify-between gap-4">
                       <span>
                         {order.count} mods from <strong>{order.label}</strong> ({order.format}).
-                        {' '}This is submitted as it is; it does not change what the
-                        Import and Export pages are working on.
+                        {' '}This is what gets sent, with paths stripped and converted
+                        to a BG3MM export if it was not one already. It does not
+                        change what the Import and Export pages are working on.
                       </span>
                       <button
                         onClick={() => setOrder(null)}
@@ -220,11 +224,11 @@ export default function SubmitPage() {
                 ) : (
                   <>
                     <p className="text-sm text-muted-foreground">
-                      What helps most is an order you have actually played on,
-                      working or broken. Send the file as it is, a BG3 Mod Manager export or the game's own
-                      modsettings.lsx, without tidying it first. The dividers,
-                      section headers and version data are half of what VOLO
-                      learns from.
+                      What helps most is an order you have played on, working or
+                      broken. Send the file as it is, a BG3 Mod Manager export or
+                      the game's own modsettings.lsx, without tidying it first.
+                      The dividers, section headers and version data all get
+                      used, so leave them in.
                     </p>
 
                     {mods.length >= 5 && (
@@ -323,8 +327,7 @@ export default function SubmitPage() {
                     <span className="block text-xs text-muted-foreground mt-1">
                       An order VOLO sorted still teaches it which mods work
                       together. It cannot teach it where they go, because that
-                      part came from VOLO. Saying so keeps the figures accurate.
-                      The game's own mod manager is independent of VOLO, so an
+                      part came from VOLO, so it is not counted for that. The game's own mod manager is independent of VOLO, so an
                       order it arranged counts in full.
                     </span>
                   </p>
@@ -376,7 +379,7 @@ export default function SubmitPage() {
                   <label htmlFor="submit-notes" className="text-sm font-medium font-subheader">
                     Anything worth knowing
                     <span className="block text-xs font-normal font-body normal-case tracking-normal text-muted-foreground mt-1">
-                      Optional. {verdict === 'broken' ? 'What went wrong is the most valuable part.' : 'Anything the order does not say for itself.'}
+                      Optional. {verdict === 'broken' ? 'What went wrong helps most.' : 'Anything the order does not say for itself.'}
                     </span>
                   </label>
                   <Textarea
@@ -385,7 +388,7 @@ export default function SubmitPage() {
                     onChange={e => setNotes(e.target.value)}
                     placeholder={
                       verdict === 'broken'
-                        ? 'What went wrong? That detail is the most valuable part.'
+                        ? 'What went wrong? That detail helps most.'
                         : 'Anything worth knowing (optional)'
                     }
                     className="font-body text-sm h-20"

@@ -37,6 +37,9 @@ export const SELF_SORTED = 'selfSorted' in measured ? (measured.selfSorted as nu
 /** The headline: agreement with players on orders the masterlist never read. */
 export const HELD_OUT = pct(mean(held));
 
+/** How much better the sort looks when scored on orders it learned from. */
+export const OPTIMISM = pct(measured.inSample - measured.heldOut);
+
 /** The same orders shuffled, the figure the sorter has to beat. */
 export const RANDOM = pct(mean(ORDERS.map(o => o.random)));
 

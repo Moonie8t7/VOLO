@@ -17,6 +17,9 @@ import { useStore } from '@/lib/store';
 import { parseLoadOrder } from '@/lib/parser';
 import type { ParseResult } from '@/lib/types';
 
+/** Source name for a pasted order, shown where a file name would be. */
+const PASTED = 'pasted list';
+
 export default function ImportPage() {
   const [, navigate] = useLocation();
   const { importParsed, mods, remember, setRemember, requestMasterlist } = useStore();
@@ -74,13 +77,14 @@ export default function ImportPage() {
           </p>
         </header>
 
-        <Alert className="border-primary/30 bg-primary/5">
+        {/* A standing note, not an event, so it must not be announced as an alert. */}
+        <Alert role="note" className="border-primary/30 bg-primary/5">
           <ShieldCheck className="h-4 w-4" aria-hidden="true" />
           <AlertDescription className="font-body">
             VOLO's code runs in your browser. Opening a file here reads it from
-            your disk into this page, which is not an upload: nothing about this
-            file leaves your machine. The site has exactly one endpoint that
-            accepts anything, and only the Submit page ever calls it.
+            your disk into this page, and nothing about it leaves your machine.
+            The only thing on the site that sends your list anywhere is the
+            button on the Submit page.
           </AlertDescription>
         </Alert>
 
@@ -117,7 +121,7 @@ export default function ImportPage() {
               <Button
                 className="mt-3"
                 disabled={!pasted.trim()}
-                onClick={() => ingest(pasted, 'pasted')}
+                onClick={() => ingest(pasted, PASTED)}
               >
                 Read pasted list
               </Button>
@@ -142,7 +146,7 @@ export default function ImportPage() {
                   <span className="block text-xs text-muted-foreground mt-1">
                     {remember
                       ? 'Your order stays here when you close the tab. It is kept in this browser only, and clearing it removes it.'
-                      : 'Off, so VOLO forgets your order as soon as you close the tab. Turn it on if you want to come back to the same list.'}
+                      : 'Off, so VOLO forgets your order when you reload or close the tab. Turn it on if you want to come back to the same list.'}
                   </span>
                 </span>
               </label>
@@ -160,8 +164,8 @@ export default function ImportPage() {
                   ? <CheckCircle2 className="h-5 w-5 text-green-500" aria-hidden="true" />
                   : <AlertCircle className="h-5 w-5 text-destructive" aria-hidden="true" />}
                 {parsed.mods.length
-                  ? `Read ${parsed.mods.length} mods`
-                  : 'Nothing could be read from that file'}
+                  ? `Read ${parsed.mods.length} mod${parsed.mods.length === 1 ? '' : 's'}`
+                  : `Nothing could be read from that ${preview?.name === PASTED ? 'list' : 'file'}`}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 font-body">
@@ -186,7 +190,7 @@ export default function ImportPage() {
 
               {parsed.warnings.length > 0 && (
                 <details className="text-sm text-muted-foreground">
-                  <summary className="cursor-pointer">{parsed.warnings.length} warnings</summary>
+                  <summary className="cursor-pointer">{parsed.warnings.length} warning{parsed.warnings.length === 1 ? '' : 's'}</summary>
                   <ul className="mt-2 space-y-1 pl-4 list-disc">
                     {parsed.warnings.slice(0, 20).map((w, i) => <li key={i}>{w}</li>)}
                   </ul>
@@ -196,8 +200,8 @@ export default function ImportPage() {
               {parsed.sections.length > 0 && (
                 <p className="text-sm text-muted-foreground">
                   Found your own section headers ({parsed.sections.slice(0, 6).map(s => s.label).join(', ')}
-                  {parsed.sections.length > 6 ? ', and more' : ''}). They are not used to sort this order. They are the most valuable part of a
-                  submission: most of what the masterlist knows about
+                  {parsed.sections.length > 6 ? ', and more' : ''}). They are not used to sort this order, but they help most in a
+                  submission, because most of what the masterlist knows about
                   categories came from headers somebody wrote by hand.
                 </p>
               )}
@@ -205,7 +209,7 @@ export default function ImportPage() {
               {parsed.mods.length > 0 && (
                 <Button size="lg" className="w-full" onClick={() => navigate('/optimise')}>
                   <FileJson className="mr-2 h-4 w-4" aria-hidden="true" />
-                  Sort {parsed.mods.length} mods
+                  Sort {parsed.mods.length} mod{parsed.mods.length === 1 ? '' : 's'}
                 </Button>
               )}
             </CardContent>
@@ -214,7 +218,7 @@ export default function ImportPage() {
 
         {!preview && mods.length > 0 && (
           <p className="text-sm text-muted-foreground font-body">
-            You already have {mods.length} mods loaded from a previous session.{' '}
+            You already have {mods.length} mod{mods.length === 1 ? '' : 's'} loaded.{' '}
             <button className="underline hover:text-foreground" onClick={() => navigate('/optimise')}>
               Continue where you left off
             </button>

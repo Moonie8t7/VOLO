@@ -344,7 +344,7 @@ function collect(entries: unknown[], format: string): ParseResult {
     return empty(format, [
       'This looks like a Mod Organizer mod list rather than a load order: nearly every line is a '
       + 'name with a plus or minus in front, and none carries a UUID. Export the load order from '
-      + 'BG3 Mod Manager, or send the game\'s own modsettings.lsx.',
+      + 'BG3 Mod Manager, or use the game\'s own modsettings.lsx.',
     ]);
   }
 

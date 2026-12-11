@@ -1,9 +1,9 @@
 /**
  * The frame of a load order, settling into it.
  *
- * The section this sits in described the frame in prose and showed nothing.
- * Names and sequence are the masterlist's own first six groups, so if that
- * order changes this is wrong and should change with it.
+ * Names and sequence are the first six section headers in Astra's divider
+ * set (dividers.json), which is the skeleton the sorter files mods on. If
+ * that set is reordered or renamed, this should change with it.
  */
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -13,16 +13,17 @@ const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /**
- * The first six groups in masterlist order, each with the position a mod
- * manager hands it over at. Fixed values, so the prerendered HTML and the browser agree.
+ * The first six sections in sorted order, each with the position a mod
+ * manager hands it over at. Fixed values, so the prerendered HTML and the
+ * browser agree.
  */
 const ROWS = [
-  { name: "Top of Load Order", from: 3 },
-  { name: "Resources", from: 5 },
-  { name: "Utilities", from: 0 },
-  { name: "Visuals", from: 4 },
-  { name: "Animations", from: 1 },
-  { name: "User Interface", from: 2 },
+  { name: "UI Mods", from: 3 },
+  { name: "Library Mods", from: 5 },
+  { name: "Script-Based Mods", from: 0 },
+  { name: "Story Content", from: 4 },
+  { name: "World Content", from: 1 },
+  { name: "Items & Equipment", from: 2 },
 ] as const;
 
 /** Row pitch in rem. Every row translates by a multiple of it. */
@@ -101,8 +102,9 @@ export default function SortingDemo() {
         })}
       </div>
       <figcaption className="mt-3 text-sm" style={{ color: "hsl(var(--bg3-main) / 0.7)" }}>
-        The first six sections of the frame, in the order VOLO files them. A
-        hundred-odd more follow, down to compatibility patches at the bottom.
+        The first six of the fifteen sections, in the order VOLO files them.
+        The rest follow, down to the late loaders and compatibility patches
+        at the bottom.
       </figcaption>
     </figure>
   );

@@ -410,7 +410,7 @@ export function CorpusCharts() {
         eyebrow="Evidence"
         title={<>Where placements <Gold>come from</Gold></>}
         unit="Mods in the masterlist, by the evidence behind the placement"
-        note="The same groups label every row of a sorted order, so a guess never passes for evidence."
+        note="Rows in a sorted order carry the same labels, so you can see what each placement rests on."
         chart={<PlacementChart />}
         table={
           <Table

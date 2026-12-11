@@ -15,7 +15,7 @@ import { useStore } from '@/lib/store';
 import {
   EXPORT_FORMATS, exportOrder, dividerPlan, download, type ExportFormat,
 } from '@/lib/exporter';
-import { countWordCap } from '@/lib/words';
+import { countWord, countWordCap } from '@/lib/words';
 import dividers from '@/lib/dividers.json';
 
 /**
@@ -117,7 +117,7 @@ export default function ExportPage() {
         <header>
           <h1 className="fluid-h2 ruled">Export</h1>
           <p className="text-muted-foreground mt-2 font-body">
-            {result.mods.length} mods, ready to go back into BG3 Mod Manager.
+            {result.mods.length} mod{result.mods.length === 1 ? '' : 's'}, ready to go back into BG3 Mod Manager.
           </p>
         </header>
 
@@ -160,8 +160,8 @@ export default function ExportPage() {
         <Alert className="border-primary/30 bg-primary/5">
           <AlertDescription className="font-body">
             <strong>Start a new game on the new order.</strong> The game writes the mod
-            order into each save, and changing it under a playthrough in progress is what
-            makes items unequippable and areas fail to load.
+            order into each save, and changing it under a playthrough in progress can
+            make items unequippable and stop areas loading.
           </AlertDescription>
         </Alert>
 
@@ -256,30 +256,35 @@ export default function ExportPage() {
                   />
                   <span className="text-sm font-body">
                     {plan.carried
-                      ? 'Keep my section dividers, putting each one back above the category it was heading.'
-                      : 'Insert load order dividers at each category boundary, so the order arrives in BG3MM already sectioned.'}
+                      ? 'Keep my section dividers.'
+                      : 'Insert load order dividers above each section of the sorted order, so it arrives in BG3MM already sectioned.'}
                   </span>
                 </label>
                 {keepDividers && plan.carried > 0 && (
                   <p className="text-xs text-muted-foreground pl-7">
                     Your own dividers, the ones that came in with this order, so
-                    BG3MM already has them. All {countWordCap(plan.carried)} go back.{' '}
+                    BG3MM already has them.{' '}
+                    {plan.carried === 1 ? 'It goes back.' : `All ${countWord(plan.carried)} go back.`}{' '}
                     {plan.byCategory < plan.carried ? (
                       <>
-                        {countWordCap(plan.byCategory)} head the category their mods went to.
-                        The other {countWordCap(plan.carried - plan.byCategory)} headed mods that
-                        ended up spread across several categories, so each stays above the
-                        first mod it was heading rather than being left out, which BG3MM
-                        would read as disabled.
+                        {plan.byCategory > 0 && (plan.byCategory === 1
+                          ? 'One heads the category its mods went to. '
+                          : `${countWordCap(plan.byCategory)} head the category their mods went to. `)}
+                        {plan.byCategory > 0
+                          ? `The other ${plan.carried - plan.byCategory === 1 ? 'one' : countWord(plan.carried - plan.byCategory)}`
+                          : plan.carried === 1 ? 'It' : 'They'}{' '}
+                        headed mods that ended up spread across several categories, so each
+                        stays above the first mod it was heading. Left out, BG3MM would list
+                        it as disabled.
                       </>
                     ) : (
-                      <>Each heads the category its mods went to.</>
+                      <>{plan.carried === 1 ? 'It heads' : 'Each heads'} the category its mods went to.</>
                     )}
                   </p>
                 )}
                 {!keepDividers && plan.carried > 0 && (
                   <p className="text-xs text-muted-foreground pl-7">
-                    Leaving them out means BG3MM lists those {countWordCap(plan.carried)} paks as
+                    Leaving {plan.carried === 1 ? 'it out means BG3MM lists that pak' : `them out means BG3MM lists those ${countWord(plan.carried)} paks`} as
                     disabled when you import this.
                   </p>
                 )}
@@ -324,9 +329,9 @@ export default function ExportPage() {
             </div>
 
             <p className="text-xs text-muted-foreground font-body">
-              The save dialog makes this look like a download, but the file is
-              built inside this page and written straight to your disk. Nothing
-              is fetched from a server and your list is not sent to one.
+              Your browser saves this like any download, but the file is built
+              inside this page and written to your disk from there. Nothing is
+              fetched from a server and your list is not sent to one.
             </p>
 
             <div>
@@ -348,9 +353,9 @@ export default function ExportPage() {
           </CardHeader>
           <CardContent className="space-y-4 font-body">
             <p className="text-sm text-muted-foreground">
-              Once you have actually played on this order, submitting it teaches VOLO.
-              Working orders sharpen where mods belong; broken ones sharpen the warnings.
-              Every future user sorts against what you verified.
+              Once you have played on this order, submit it to teach VOLO.
+              Working orders show where mods belong, and broken ones feed the
+              warnings. Once it lands, every sort after it uses what you played.
             </p>
             <Link href="/submit">
               <Button>

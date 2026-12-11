@@ -111,8 +111,8 @@ export default function DonationSection({ variant = "full", className = "" }: Do
         Support VOLO
       </h2>
       <p className="text-muted-foreground leading-relaxed mb-8 max-w-[62ch]">
-        VOLO is free and stays free. There is nothing to pay for and no server
-        bill to cover. If it saved you an evening of load order wrangling and
+        VOLO is free and stays free. There is no server bill, only the domain.
+        If it saved you an evening of load order wrangling and
         you feel like putting something in the tip jar, these work:
       </p>
 

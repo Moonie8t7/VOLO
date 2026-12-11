@@ -15,6 +15,7 @@ import {
   EVALUATED,
   HELD_OUT,
   LARGEST,
+  OPTIMISM,
   ORDERS,
   RANDOM,
   SELF_SORTED,
@@ -83,7 +84,7 @@ export default function MeasuredPage() {
       <div className="max-w-3xl mx-auto space-y-10">
         <header>
           <h1 className="fluid-h2 ruled">
-            How well does VOLO actually sort?
+            How well does VOLO sort?
           </h1>
           <p className="text-muted-foreground mt-2 font-body">
             The measurements behind the tool, including the ideas that made it worse.
@@ -96,13 +97,13 @@ export default function MeasuredPage() {
             Take a load order somebody played on and enjoyed. Rebuild the
             masterlist from scratch with that order left out, so the tool has
             never seen it. Sort the mods and count how many pairs come out in
-            the same relative order as the one the player actually used. Shuffle
+            the same relative order as the one the player used. Shuffle
             the same list at random for comparison.
           </p>
           <p>
-            Leaving the order out matters. Scored against orders it learned
-            from, VOLO looks about four points better than it is, because it is
-            being asked to recall an answer it has already read.
+            Score it against orders it learned from instead and VOLO looks about{' '}
+            {OPTIMISM} points better than it is, because it is being asked to
+            recall an answer it has already read.
           </p>
         </section>
 
@@ -111,20 +112,18 @@ export default function MeasuredPage() {
           <p>
             Across {countWord(EVALUATED)} working orders, VOLO agrees with the player{' '}
             <strong>{HELD_OUT} percent</strong> of the time, against{' '}
-            <strong>{RANDOM} percent</strong> for a random shuffle. So it is doing
-            real work, and it is nowhere near a solved problem.
+            <strong>{RANDOM} percent</strong> for a random shuffle.
           </p>
           <p>
             The corpus holds {summary.workingOrders} working orders and{' '}
-            {countWord(EVALUATED)} are scored here. {countWordCap(SELF_SORTED)} of
-            them VOLO sorted itself, and marking its own homework measures
-            nothing except that the sort is deterministic
+            {countWord(EVALUATED)} are scored here. {countWordCap(SELF_SORTED)} were
+            sorted by VOLO, and scoring those would only show that the sort
+            gives the same answer twice.
             {DUPLICATES > 0
               ? DUPLICATES === 1
-                ? ', and one more is a byte-identical copy of another file'
-                : `, and ${countWord(DUPLICATES)} more are byte-identical copies of other files`
+                ? ' One more is left out as a copy of another file or as too short to score (under 20 mods).'
+                : ` ${countWordCap(DUPLICATES)} more are left out as copies of other files or as too short to score (under 20 mods).`
               : ''}
-            .
           </p>
           <p>
             The average treats every order equally, so a {SMALLEST}-mod list
@@ -141,8 +140,8 @@ export default function MeasuredPage() {
             The five orders VOLO reconstructed best, by how far it beat a random
             shuffle of the same list. This is the good end of the range and
             nothing more: the average above also carries{' '}
-            {countWord(BELOW_CHANCE)} orders where the sort did no better than
-            chance at all.
+            {BELOW_CHANCE === 1 ? 'one order' : `${countWord(BELOW_CHANCE)} orders`} where
+            the sort did no better than chance at all.
           </p>
           <OrderTable rows={BEST} caption="The five orders with the largest gain over a random shuffle" />
         </section>
@@ -173,8 +172,8 @@ export default function MeasuredPage() {
             Things that sounded sensible and were not
           </h2>
           <p>
-            Most of what was tried made the sort worse. Recording the failures
-            is the only way to stop them being tried again. Each figure below is
+            Most of what was tried made the sort worse, and it is listed here so
+            nobody tries it again. Each figure below is
             against the baseline of its own run, from an older scoring pass, so
             the pairs compare with each other and not with the headline above;
             where only a cost in points is given, that cost is against the same
@@ -182,12 +181,12 @@ export default function MeasuredPage() {
           </p>
           <dl className="space-y-4">
             <div>
-              <dt className="font-subheader">Filing unknown mods near their neighbours</dt>
+              <dt className="font-subheader">Keeping unknown mods where you had them</dt>
               <dd className="text-muted-foreground">
                 Instead of sending an unplaced mod to the end, give it the position of the
-                last known mod above it. Scored 61.8 against
+                last known mod above it in your own order. Scored 61.8 against
                 63.6. Mods nobody has categorised really do pile up at the end of
-                real load orders, so the tool leaves them there.
+                real load orders, so a mod nothing can place still goes there.
               </dd>
             </div>
             <div>
@@ -237,7 +236,7 @@ export default function MeasuredPage() {
             <div>
               <dt className="font-subheader">Reordering the dividers from the data</dt>
               <dd className="text-muted-foreground">
-                The same dividers, put in the order players actually use them.
+                The same dividers, put in the order players use them.
                 Tested on half the orders and scored on the other half, ten
                 times over, the divider set's own numbering scored 74.7 and the
                 learned order 74.2.
@@ -271,16 +270,16 @@ export default function MeasuredPage() {
             Why the score is not the goal
           </h2>
           <p>
-            The test scores VOLO against orders that already work. That quietly
-            rewards doing nothing: leave every mod exactly where the player put
+            The test scores VOLO against orders that already work. That rewards
+            doing nothing: leave every mod exactly where the player put
             it and you score perfectly, while sorting nothing at all. Any real
             change costs points before it earns them back.
           </p>
           <p>
-            It also flatters ignorance. A mod dumped at the end because the tool
-            knows nothing about it scores well, precisely because unplaced mods
-            cluster at the end anyway. That says something about the corpus, not
-            about whether the sort is useful to you.
+            A mod dumped at the end because the tool knows nothing about it also
+            scores well, because unplaced mods cluster at the end of real orders
+            anyway. That is a fact about the corpus, and it says nothing about
+            whether the sort helps you.
           </p>
           <p>
             So when the community divider structure was adopted, the score fell
@@ -295,25 +294,23 @@ export default function MeasuredPage() {
         <section className="space-y-4 font-body leading-relaxed">
           <h2 className="fluid-h3 ruled">The limits</h2>
           <p>
-            {countWordCap(EVALUATED)} scored orders is a small corpus, and it is
-            the thing holding the tool back rather than the sorting itself. The
+            {countWordCap(EVALUATED)} scored orders is a small corpus, and it
+            limits how sure any figure here can be. The
             headline carries about {ERROR} points of uncertainty on that
             sample, and it would take something like {TARGET} scored orders to
             bring that under half a point.
           </p>
           <p>
-            Orders also arrive anonymously, which is deliberate but costs
-            something here: there is no way to know how many different people
-            are behind them, so what reads as {EVALUATED} independent opinions
-            may be fewer. Every measurement on this page should be read with
-            that in mind.
+            Orders sent through this site arrive with no name, which is
+            deliberate but costs something here. There is no way to know how many
+            different people are behind them, so what reads as {EVALUATED} independent opinions
+            may be fewer.
           </p>
           <p>
             The automated tests parse VOLO's own output with VOLO's own parser,
-            which proves the tool is consistent with itself and nothing more.
-            Exported orders have been loaded in Baldur's Gate 3 by hand and
-            worked, but that is a manual check, not something the test suite can
-            promise you.
+            which only proves the tool is consistent with itself. Exported
+            orders have been loaded in Baldur's Gate 3 by hand and worked, and
+            that check is a person's, since the test suite cannot run the game.
           </p>
           <p>
             If you have played on an order, submitting it moves these numbers

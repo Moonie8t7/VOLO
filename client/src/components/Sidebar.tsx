@@ -93,7 +93,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
               Verified Order and Load Optimisation
             </span>
             <span className="mt-1 block text-xs text-muted-foreground/70">
-              for Baldur's Gate III
+              for Baldur's Gate 3
             </span>
           </>
         )}

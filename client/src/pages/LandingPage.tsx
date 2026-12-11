@@ -37,19 +37,16 @@ export default function LandingPage() {
       <div className="shroud relative overflow-hidden">
         <div className="relative max-w-4xl mx-auto px-6 py-20 text-center">
           {/*
-            The wordmark and the descriptive line are one heading.
-            "VOLO" alone told a reader arriving from a search nothing, and it
-            collides with a Forgotten Realms character and several unrelated
-            products, so the words people actually search on belong here rather
-            than in a paragraph underneath.
-          */}
-          {/*
+            The wordmark and the descriptive line are one heading. "VOLO" alone
+            tells a reader arriving from a search nothing, and it collides with
+            a Forgotten Realms character and several unrelated products, so the
+            words people search on belong in the heading.
+
             Mark, name and expansion are one lockup, the same way the sidebar
-            sets them. The expansion used to sit below the descriptive line as
-            its own paragraph, which put an explanation of the name in the
-            middle of the pitch; it belongs against the wordmark it explains.
-            The mark carries no frame. It is already a circle with a heavy outline, and a
-            box around it would look like an avatar chip.
+            sets them, so the expansion sits against the wordmark it explains
+            and stays out of the pitch. The mark carries no frame: it is
+            already a circle with a heavy outline, and a box around it would
+            look like an avatar chip.
           */}
           <h1 className="mb-6">
             <span className="flex items-center justify-center gap-4 md:gap-5">
@@ -87,7 +84,7 @@ export default function LandingPage() {
           <p className="text-lg mb-8 max-w-2xl mx-auto leading-relaxed" style={{ color: "hsl(var(--bg3-main))" }}>
             Mods in the wrong order override each other or never load, and the
             usual fix is moving them one at a time. VOLO sorts yours the way
-            orders that actually work are sorted, with the reasoning shown for
+            working orders are sorted, with the reasoning shown for
             every mod. Runs in your browser, needs no account, and costs nothing.
           </p>
 
@@ -185,11 +182,12 @@ export default function LandingPage() {
               themselves.
             </p>
             <p>
-              Which position a mod belongs at comes from the best evidence there
-              is, in that order: where players filed it in orders they submitted,
-              then what its name plainly says, then the category on its Nexus or
-              mod.io page. Every row tells you which of the three you are looking
-              at, so a guess never passes for evidence.
+              Which position a mod gets comes from the best evidence there is. A
+              hand-written rule comes first, then where players filed the mod in
+              orders they submitted. After that VOLO reads the mod's name, then
+              the category on its Nexus or mod.io page, then where its author's
+              other mods sit, and last the mods either side of it in submitted
+              orders. Every row tells you which of these it rests on.
             </p>
           </div>
           <div className="lg:order-1">
@@ -203,12 +201,13 @@ export default function LandingPage() {
         </h2>
         <div className="space-y-6 mb-16 leading-relaxed" style={{ color: "hsl(var(--bg3-main))" }}>
           <p>
-            Dependencies are absolute: a mod that declares it needs another is
-            never placed before it, whatever the sections say. Where VOLO has
-            nothing to go on it leaves your order alone, so what you see moved
-            is what it had a reason to move. Mods it knows nothing about wait at
-            the end instead of being filed somewhere flattering, and you can
-            move anything by hand.
+            A mod that declares it needs another goes after it, whatever the
+            sections say, and so does a mod whose author publishes the order it
+            loads in. Only enough working orders loading the pair the other way
+            will overrule either. Mods that land in the same slot keep the order
+            you had them in, so what you see moved is what VOLO had a reason to
+            move. Mods it knows nothing about wait at the end instead of being
+            filed on a guess, and you can move anything by hand.
           </p>
         </div>
 
@@ -283,11 +282,11 @@ export default function LandingPage() {
                 from there to your disk.
               </p>
               <p>
-                Check it in the browser's network panel. Everything you see
-                comes from this site: VOLO's own code, styles, images and
-                typeface, and the masterlist it sorts against, which is one file
-                of public data served the same way to everybody. Your mod list
-                is in none of them. The Submit page adds Cloudflare's anti-spam widget, and
+                Check it in the browser's network panel. VOLO's own code,
+                styles, images and typeface come from this site. The masterlist
+                and category list come from this site too, with a fresher copy
+                fetched from GitHub, and both are public data served the same
+                way to everybody. Your mod list is in none of them. The Submit page adds Cloudflare's anti-spam widget, and
                 sends your order only once you press the button. That button is
                 the only thing on the site that sends your list anywhere.
               </p>
@@ -334,23 +333,25 @@ export default function LandingPage() {
               <p>
                 They say how much the placement is worth, because a guess and a
                 verified position should not look alike. No label means players
-                filed that mod there themselves, which is the strongest evidence
-                VOLO has. A curated placement is a maintainer's hand-written
+                filed that mod there themselves, and only a curated rule
+                outranks that. A curated placement is a maintainer's hand-written
                 rule. An inferred one was voted on by the mods either side of it
                 in submitted orders, and the percentage is how much they agreed.
                 A listing placement came from the mod's own Nexus or mod.io page, which
-                describes the mod but says nothing about where people load it. An author placement means the mod itself is
-                listed nowhere, but its author's other catalogued mods
-                overwhelmingly sit in one section, so the mod is filed with
-                them. A guess means VOLO read the title and had
-                nothing else to go on, and unplaced means it had not even that,
-                so the mod waits at the end.
+                describes the mod but says nothing about where people load it.
+                An author placement means the mod itself is listed nowhere, but
+                its author's other catalogued mods overwhelmingly sit in one
+                section, so the mod is filed with them. Guessed means VOLO read
+                the title and had nothing else to go on, and unplaced means it
+                had not even that, so the mod waits at the end. A mod you filed
+                yourself says so.
               </p>
               <p>
                 Expanding a row gives the reasoning in full, including any
-                dependency that forced it. If a placement looks wrong, move it,
-                and if the moved order works, submitting it is what corrects
-                VOLO for the next person.
+                dependency that forced it and any load order its author
+                published, with a link to where they said so. If a placement
+                looks wrong, move it, and if the moved order works, submit it so
+                VOLO gets it right for the next person.
               </p>
             </AccordionContent>
           </AccordionItem>
@@ -366,8 +367,8 @@ export default function LandingPage() {
               behind it, and plenty of mods have not been categorised yet. Every
               placement shows its reasoning, so you can see why a mod landed
               where it did and judge it for yourself. If you know better, put it
-              right in your mod manager and submit that order; correcting VOLO
-              is the whole idea.
+              right in your mod manager and submit that order, so VOLO learns
+              it for the next person.
             </AccordionContent>
           </AccordionItem>
 
@@ -390,7 +391,7 @@ export default function LandingPage() {
             </AccordionTrigger>
             <AccordionContent className="space-y-3">
               <p>
-                Not today. This has been checked, so it is a confirmed answer.
+                Not today.
               </p>
               <p>
                 I asked Larian directly in August 2026, and a Community Manager
@@ -408,10 +409,9 @@ export default function LandingPage() {
                 on a console.
               </p>
               <p>
-                What already works in your favour is that the masterlist is
-                built from mod.io as well as Nexus Mods, and mod.io is the
-                platform behind the in-game mod manager. Your mods are in the
-                data and sorted like anyone else's.
+                VOLO does keep a catalogue of mod.io, the platform behind the
+                in-game mod manager, alongside Nexus Mods, so a console mod
+                nobody has submitted yet can still be filed from its listing.
               </p>
               <p>
                 So there is one workflow left, and it ends with you doing the
@@ -420,12 +420,12 @@ export default function LandingPage() {
                 yourself. I could make that much less tedious by letting you
                 connect your mod.io account, so VOLO reads what you are
                 subscribed to and builds the list without you typing two hundred
-                names in. However, it would still be incredibly manual (and
-                tedious) to reorder them on a console.
+                names in. Reordering them on the console would still be manual,
+                and tedious.
               </p>
               <p>
                 I have not built it, because it is only worth building if people
-                would actually use it, and dragging a long list around with a
+                would use it, and dragging a long list around with a
                 controller may cost more than it saves. If you would use it, say
                 so on the Nexus page or open an issue on GitHub. If enough
                 people want it, I will build it.
@@ -438,9 +438,10 @@ export default function LandingPage() {
               Is this like LOOT?
             </AccordionTrigger>
             <AccordionContent>
-              Same spirit, different method. LOOT sorts Bethesda games with a
-              hand-written masterlist. VOLO is only for Baldur's Gate 3, and its
-              rules are learned from orders the community has actually played on.
+              In purpose, yes. LOOT sorts Bethesda games against a masterlist
+              its maintainers write by hand. VOLO is only for Baldur's Gate 3,
+              and most of its masterlist is counted from orders the community
+              has played on, with a short set of hand-written rules on top.
             </AccordionContent>
           </AccordionItem>
         </Accordion>

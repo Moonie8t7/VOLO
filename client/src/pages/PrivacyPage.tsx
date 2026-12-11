@@ -36,7 +36,7 @@ export default function PrivacyPage() {
             There is no account, no advertising, no tracking cookie and nothing
             sold to anybody. Your load order is read inside your browser and is
             never uploaded, unless you decide to submit it, which is a separate
-            button that says so. Everything below is the detail behind that.
+            button that says so.
           </p>
         </section>
 
@@ -75,7 +75,11 @@ export default function PrivacyPage() {
             becomes a public issue on the repository and then a file in a public
             corpus, released under CC0, because the whole tool is built by
             counting what is in those files and nobody can check the counting
-            without the files. No name, no email and no account go with it.
+            without the files. Sent with the button on this site, no name, no
+            email and no account go with it. If you use the GitHub form instead,
+            the issue is posted under your GitHub account and stays exactly as
+            you pasted it. Intake strips paths from the copy that goes into the
+            corpus, and the issue itself is left alone.
           </p>
           <p>
             Before it leaves your browser, filesystem paths are stripped out.
@@ -88,11 +92,13 @@ export default function PrivacyPage() {
           <p>
             An order too large to fit in an issue is stored first in Cloudflare
             R2, and the issue carries a link to it with an entry count and a
-            checksum. That copy holds the same scrubbed text that would have
-            gone into the issue.
+            checksum, so anyone reading the issue can download it. That copy
+            holds the same scrubbed text that would have gone into the issue,
+            and it expires on its own.
           </p>
           <p>
-            Anything you write in the Notes box is kept too, beside the order in
+            Your answers about the patch and how the order was arranged are kept
+            with it. So is anything you write in the Notes box, beside the order in
             the same public corpus, because what a submitter says about their
             own game is often the only record that two mods fight or where a
             crash happened. It is your words as you wrote them, with filesystem
@@ -114,18 +120,22 @@ export default function PrivacyPage() {
             it as part of that check.
           </p>
           <p>
-            <strong>Nobody else.</strong> The typeface used to come from Google
-            Fonts, which meant Google received a request from your browser on
-            every page you opened here. It is served from this site now, so it
-            does not. There is no content delivery network in front of the code,
-            no embedded video, no comment widget and no advertising.
+            <strong>GitHub</strong> is asked for the latest masterlist and
+            category list whenever a page needs them (importing an order, or
+            opening the masterlist), so a correction reaches you without waiting
+            for the site to be redeployed. GitHub sees that request, your IP
+            with it, and nothing else of yours goes along.
           </p>
           <p>
-            <strong>GitHub</strong> is contacted only as a fallback, if the
-            masterlist fails to download from this site.{' '}
+            <strong>No fonts or scripts from anyone else.</strong> The typeface
+            is served from this site, so Google Fonts never sees your visit. No
+            script, font or stylesheet comes from a third-party CDN, and there
+            is no embedded video, no comment widget and no advertising.
+          </p>
+          <p>
             <strong>Ko-fi, Patreon and PayPal</strong> are contacted only if you
-            click one of those links: the support page uses plain links, not embedded widgets, so nothing loads from
-            them unless you choose to go there.
+            click one of those links. The support page uses plain links, so
+            nothing loads from them unless you choose to go there.
           </p>
         </section>
 
@@ -140,15 +150,15 @@ export default function PrivacyPage() {
           </p>
           <p>
             It sets no cookie, stores nothing on your machine, and cannot follow
-            you to any other site, so there is no consent banner on this page
-            because there is nothing stored to consent to. There is no Google
+            you to any other site. There is no consent banner because there is
+            nothing stored to consent to. There is no Google
             Analytics, no advertising pixel, no cross-site tracker and no
             fingerprinting.
           </p>
           <p>
-            Two smaller things. Cloudflare keeps request logs the way any host does,
-            covered above. Search Console tells me which searches this site
-            turns up in, which concerns queries, not people.
+            Cloudflare also keeps request logs, covered above, and Google Search
+            Console shows me which searches the site turns up in. It has nothing
+            on who searched.
           </p>
         </section>
 
@@ -188,8 +198,7 @@ export default function PrivacyPage() {
             >
               the history is public
             </a>
-            , so you can read what changed and when instead of trusting a line at the
-            bottom.
+            , so you can read what changed and when.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link href="/about">

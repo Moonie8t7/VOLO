@@ -35,7 +35,7 @@ export const PAGES: Record<string, PageMeta> = {
     title: "VOLO: Load Order Sorting for Baldur's Gate 3",
     description:
       "Sort your Baldur's Gate 3 mod load order against orders players have " +
-      'actually played on. Runs in your browser, nothing to install, and every ' +
+      'played on. Runs in your browser, nothing to install, and every ' +
       'placement shows its reasoning.',
   },
   '/import': {
