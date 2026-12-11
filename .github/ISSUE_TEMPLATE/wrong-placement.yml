@@ -51,6 +51,14 @@ body:
         - Something else, explained in the notes
     validations:
       required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where it says so
+      description: >
+        If the mod page or its author told you, link the page, post or comment
+        where they said it. With a link it can be checked and added as a rule.
+      placeholder: "https://www.nexusmods.com/baldursgate3/mods/1258"
   - type: textarea
     id: order
     attributes:
@@ -93,4 +101,4 @@ body:
     id: notes
     attributes:
       label: Notes
-      description: Anything else worth knowing, including links to the mod page or author guidance.
+      description: Anything else worth knowing.
