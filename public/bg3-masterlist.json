@@ -1,7 +1,7 @@
 {
   "$schema": "./masterlist.schema.json",
   "version": "2.0.0",
-  "generated": "2026-12-11T08:49:42.164Z",
+  "generated": "2026-12-11T21:24:26.271Z",
   "generator": "scripts/mine-corpus.mjs",
   "license": "CC0-1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -45,7 +45,7 @@
     "working": 186,
     "broken": 54,
     "unlabelled": 2,
-    "externalDependencyEdges": 910,
+    "externalDependencyEdges": 916,
     "ordersWithKnownBuild": 6,
     "sequencePairsSetAside": []
   },
@@ -140779,6 +140779,16 @@
         "workingInstalls": 0,
         "brokenInstalls": 1,
         "voloSortedInstalls": 0
+      },
+      "dependencies": [
+        {
+          "uuid": "26922ba9-6018-5252-075d-7ff2ba6ed879",
+          "name": "ImpUI (ImprovedUI)"
+        }
+      ],
+      "absence": {
+        "held": 0,
+        "witnesses": 1
       }
     },
     {
@@ -167191,6 +167201,10 @@
       },
       "dependencies": [
         {
+          "uuid": "39bc76ae-8d42-4ca5-8c6b-1ce06be517dc",
+          "name": "Chains of Cania"
+        },
+        {
           "uuid": "a0c28e3e-5b07-4624-9ed3-2f5d8eb9ec6d",
           "name": "Better Cambion Summon"
         }
@@ -174293,7 +174307,25 @@
         "workingInstalls": 0,
         "brokenInstalls": 1,
         "voloSortedInstalls": 0
-      }
+      },
+      "dependencies": [
+        {
+          "uuid": "26922ba9-6018-5252-075d-7ff2ba6ed879",
+          "name": "ImpUI (ImprovedUI)"
+        },
+        {
+          "uuid": "2cba831e-bc5e-4ed5-b831-b5c4580b02b0",
+          "name": "TagFramework"
+        },
+        {
+          "uuid": "396c5966-09b0-40a1-af3f-93a5e9ce71c0",
+          "name": "CommunityLibrary"
+        },
+        {
+          "uuid": "67fbbd53-7c7d-4cfa-9409-6d737b4d92a9",
+          "name": "CompatibilityFramework"
+        }
+      ]
     },
     {
       "name": "Storm Guard - All",
