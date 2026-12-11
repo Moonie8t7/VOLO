@@ -106,22 +106,28 @@ export default function AboutPage() {
             about your own list is sent anywhere unless you choose to submit it.
           </p>
           <p>
-            The sections come from Astra's load order dividers, in Astra's
-            order, because players already know them. Inside a section, the
-            order comes from counting the corpus: every pair of mods in every
-            submitted order is tallied to see which category tends to load
-            before which, and the sorter follows the result. Some of it
-            contradicts advice in comment sections. Where they disagree, the
-            played orders win.
+            Astra's load order dividers set the order: 131 numbered slots,
+            fifteen of them section headings. VOLO keeps Astra's numbering
+            because players already know it, and because it scored better than
+            an order learned from the corpus. The corpus decides which slot each
+            mod goes in, from where players filed it in their own orders. When
+            mods of different categories share a slot, VOLO tallies every pair
+            of mods in every submitted order to see which category tends to load
+            first, and follows that. Where played orders and advice in comment
+            sections disagree, the played orders win.
           </p>
           <p>
-            Two catalogues sit alongside the corpus: published BG3 mods on Nexus
-            Mods, and on mod.io, the platform behind the official in-game mod
-            manager. They supply two things the corpus cannot. One is the
-            requirements a mod declares on another, which become hard rules
-            unless working orders consistently load the pair the other way. The
-            other is a category for a mod no submitted order has placed yet,
-            which is weak evidence and is labelled wherever it is used.
+            Most requirements are declared by each mod in its own pak and arrive
+            with every submitted export. Nexus Mods lists more on each mod's
+            page, which covers mods no submitted order has included. Either kind becomes a hard rule
+            unless working orders consistently load the pair the other way.
+          </p>
+          <p>
+            Two catalogues sit alongside the corpus: published BG3 mods on
+            Nexus Mods, and on mod.io, the platform behind the official in-game
+            mod manager. They give a category for a mod no submitted order has
+            placed yet, which is weak evidence and is labelled wherever it is
+            used.
           </p>
           <p>
             Most of the masterlist is counted by a script. A short hand-written

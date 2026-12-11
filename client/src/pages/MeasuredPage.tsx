@@ -193,7 +193,11 @@ export default function MeasuredPage() {
               <dt className="font-subheader">Adopting the divider order wholesale</dt>
               <dd className="text-muted-foreground">
                 Throwing out the learned sequence and using the community
-                divider numbering for everything scored 60.4 against 63.6.
+                divider numbering for everything scored 60.4 against 63.6. A
+                milder form was adopted later anyway, for the reasons under Why
+                the score is not the goal. The numbering decides the order, and
+                the learned sequence only settles mods that share a slot. Later
+                scoring passes favoured the numbering as well, 74.7 to 74.2.
               </dd>
             </div>
             <div>
@@ -210,7 +214,7 @@ export default function MeasuredPage() {
                 Using the Nexus or mod.io category for mods the community has
                 never placed cost 0.6 points, and it was rejected on that basis.
                 Then it was adopted anyway. The measurement was answering the
-                wrong question, which is the next section.
+                wrong question, as Why the score is not the goal explains.
               </dd>
             </div>
             <div>

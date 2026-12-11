@@ -204,8 +204,8 @@ export default function LandingPage() {
             A mod that declares it needs another goes after it, whatever the
             sections say, and so does a mod whose author publishes the order it
             loads in. Only enough working orders loading the pair the other way
-            will overrule either. Mods that land in the same slot keep the order
-            you had them in, so what you see moved is what VOLO had a reason to
+            will overrule either. Mods that land in the same slot and category
+            keep the order you had them in, so what you see moved is what VOLO had a reason to
             move. Mods it knows nothing about wait at the end instead of being
             filed on a guess, and you can move anything by hand.
           </p>
