@@ -1,20 +1,20 @@
 # Masterlist coverage report
 
-Generated 2026-12-11T21:58:50.911Z by `scripts/mine-corpus.mjs`.
+Generated 2026-12-12T10:00:47.088Z by `scripts/mine-corpus.mjs`.
 
 ## Corpus
 
 | | |
 |---|---|
-| Load orders analysed | 243 |
-| labelled working | 186 |
+| Load orders analysed | 244 |
+| labelled working | 187 |
 | labelled broken | 55 |
-| load-after edges promoted from catalogues | 916 |
+| load-after edges promoted from catalogues | 917 |
 | unlabelled | 2 |
-| Separator headers parsed | 5473 |
-| **Unique mods indexed** | **12545** |
-| Seen in more than one order | 8850 |
-| With declared dependencies | 872 |
+| Separator headers parsed | 5521 |
+| **Unique mods indexed** | **12556** |
+| Seen in more than one order | 8861 |
+| With declared dependencies | 873 |
 | With Script Extender flags | 237 |
 | With author metadata | 1314 |
 
@@ -24,7 +24,7 @@ Calibrated against **Patch 8** (build `4.8.700.7143220`).
 
 BG3 patches change what is compatible, so the build a load order was made on
 matters. Full BG3MM exports record it on the base-game packages, which is where
-this comes from. Only 6 of 243 orders carry it, because the short
+this comes from. Only 6 of 244 orders carry it, because the short
 export format omits dependency metadata entirely.
 
 Builds observed across the corpus, newest first:
@@ -39,13 +39,13 @@ Builds observed across the corpus, newest first:
 | Source | Count | Trust |
 |---|---|---|
 | Curated override | 98 | highest, hand-verified infrastructure |
-| Human-authored section header | 7703 | high, a modder put it there |
-| Name pattern fallback | 2290 | medium, needs review |
-| Nexus or mod.io listing category | 1319 | medium, the author's own words about what the mod is |
+| Human-authored section header | 7743 | high, a modder put it there |
+| Name pattern fallback | 2283 | medium, needs review |
+| Nexus or mod.io listing category | 1299 | medium, the author's own words about what the mod is |
 | Author's other catalogued mods | 17 | medium, a specialist author's habit; needs three catalogued mods with eighty percent in one group |
-| Neighbour inference, 0.85 agreement or better | 111 | high, measured 97 percent accurate at this band |
+| Neighbour inference, 0.85 agreement or better | 112 | high, measured 97 percent accurate at this band |
 | Neighbour inference, 0.70 to 0.85 | 97 | medium, roughly 75 percent accurate, carries a confidence score |
-| Uncategorised | 910 | none, needs community input |
+| Uncategorised | 907 | none, needs community input |
 
 Inferred placements come from where a mod sits in submitted orders: labelled
 neighbours within six places vote for their group, weighted by closeness.
@@ -57,33 +57,33 @@ inferred entry stores its agreement score as `evidence.confidence`.
 - `Top of Load Order`: 13
 - `Resources`: 302
 - `Utilities`: 116
-- `Visuals`: 131
+- `Visuals`: 129
 - `Animations`: 204
-- `User Interface`: 215
-- `Clothing`: 155
-- `Equipment`: 1862
+- `User Interface`: 213
+- `Clothing`: 154
+- `Equipment`: 1875
 - `Miscellaneous`: 237
-- `Spells`: 928
-- `Dyes`: 86
-- `Armor`: 411
-- `Weapons`: 564
-- `Gameplay`: 734
+- `Spells`: 929
+- `Dyes`: 87
+- `Armor`: 407
+- `Weapons`: 562
+- `Gameplay`: 732
 - `Races`: 346
-- `Classes`: 1510
+- `Classes`: 1511
 - `Character Customization`: 517
-- `Bug Fixes`: 552
+- `Bug Fixes`: 553
 - `Accessories`: 126
-- `Quests`: 32
+- `Quests`: 34
 - `Environment`: 70
-- `Audio`: 33
+- `Audio`: 34
 - `Heads`: 758
-- `Hair`: 375
-- `Companions`: 475
-- `NPC`: 346
+- `Hair`: 374
+- `Companions`: 474
+- `NPC`: 355
 - `Bodies`: 47
 - `Dice`: 477
 - `Bottom of Load Order`: 13
-- `unsorted`: 910
+- `unsorted`: 907
 
 ## What the broken orders do differently
 
@@ -94,11 +94,11 @@ easier to lose.
 
 | Signal | Broken orders | Working orders | Separates? |
 |---|---|---|---|
-| Category pairs against the working consensus | 19.6% | 20.3% | no, and it points the other way |
+| Category pairs against the working consensus | 19.4% | 20.1% | no, and it points the other way |
 | Mods in no working order anywhere | 8% | 0% | yes |
 | Declared dependencies not installed | 0.0 | 0.0 | no |
 
-Measured over 55 broken and 186 working orders, against 147 category conventions, each held by at least 75 percent of at least 500 observed pairs.
+Measured over 55 broken and 187 working orders, against 145 category conventions, each held by at least 75 percent of at least 500 observed pairs.
 
 Read the broken column with that first count in mind. A handful of orders
 cannot say what breaks a game, and the ordering signal still runs backwards,
@@ -141,15 +141,15 @@ Framework are present in every working order that needs them.
 |---|---|---|---|
 | `Character Creation Overhaul` | 7 | 7 | 2 |
 | `ContainersExtended` | 13 | 13 | 5 |
-| `TutorialChestSummoning 한글화` | 56 | 56 | 30 |
+| `TutorialChestSummoning 한글화` | 57 | 57 | 30 |
 | `Highmost Spell Foci` | 5 | 4 | 1 |
 | `HybridUI` | 25 | 20 | 1 |
 | `Snapshots` | 10 | 8 | 2 |
 | `UnlockLevelCurve - Level 13-20 | Patch 8` | 10 | 8 | 9 |
-| `Ornamental Body Jewellery` | 13 | 10 | 2 |
 | `Calimshan Pirate Outfit` | 4 | 3 | 1 |
 | `Camp Robes` | 4 | 3 | 1 |
 | `Celestial Threads` | 4 | 3 | 1 |
+| `Ornamental Body Jewellery` | 14 | 10 | 2 |
 | `Bleeding Overhaul` | 16 | 10 | 1 |
 | `HomeBrew - Comprehensive Reworks` | 5 | 3 | 1 |
 
@@ -163,11 +163,11 @@ _none: every stated requirement names a mod this masterlist knows_
 
 ## Known limitations
 
-- **Ordering rules are not derived here.** Pairwise co-occurrence over 186
+- **Ordering rules are not derived here.** Pairwise co-occurrence over 187
   working orders overfits badly: most pairs reflect one person's arbitrary sequencing
   rather than a real constraint. Only declared `dependencies` are emitted as hard
   edges. Revisit once submissions reach ~100 orders.
-- **910 mods are `unsorted`.** These need community categorisation.
+- **907 mods are `unsorted`.** These need community categorisation.
 - **Thin exports dominate.** Most submissions use the `{UUID, Name}` format, which
   carries no dependency or version data. Only the full BG3MM export does.
 
