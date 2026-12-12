@@ -1,7 +1,7 @@
 {
   "$schema": "./masterlist.schema.json",
   "version": "2.0.0",
-  "generated": "2026-12-12T10:00:47.088Z",
+  "generated": "2026-12-12T20:14:45.149Z",
   "generator": "scripts/mine-corpus.mjs",
   "license": "CC0-1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -45,7 +45,7 @@
     "working": 187,
     "broken": 55,
     "unlabelled": 2,
-    "externalDependencyEdges": 917,
+    "externalDependencyEdges": 918,
     "ordersWithKnownBuild": 6,
     "sequencePairsSetAside": []
   },
@@ -116938,12 +116938,13 @@
     {
       "name": "Immersive Icons",
       "uuid": "33c559cf-181a-45d4-8d1a-3fa22410b6ee",
-      "group": "unsorted",
+      "group": "User Interface",
       "alternateNames": [
         "Immersive Tooltip Icons"
       ],
+      "divider": 5,
       "evidence": {
-        "source": "none",
+        "source": "external-category",
         "installs": 2,
         "workingInstalls": 1,
         "brokenInstalls": 1,
@@ -167215,7 +167216,13 @@
         "workingInstalls": 0,
         "brokenInstalls": 1,
         "voloSortedInstalls": 1
-      }
+      },
+      "dependencies": [
+        {
+          "uuid": "fb5f528d-4d48-4bf2-a668-2274d3cfba96",
+          "name": "5eSpells"
+        }
+      ]
     },
     {
       "name": "Puppetmaster - Joint Stage",

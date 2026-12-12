@@ -6,19 +6,19 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 
 | | |
 |---|---|
-| Masterlist mods | 12538 |
-| Matched exactly by name | 2872 |
+| Masterlist mods | 12556 |
+| Matched exactly by name | 2879 |
 | Matched fuzzily (>= 0.9) | 760 |
-| Unmatched | 8906 |
+| Unmatched | 8917 |
 
 ## What the match would add
 
-- 34 currently unsorted mods would receive a category from their
+- 35 currently unsorted mods would receive a category from their
   Nexus listing.
-- 1174 mods have a Nexus category that disagrees with the
+- 1177 mods have a Nexus category that disagrees with the
   masterlist group. Disagreement is information, not an instruction; each needs
   a look before anything changes.
-- 1940 dependency edges from author-maintained Requirements tables land
+- 1944 dependency edges from author-maintained Requirements tables land
   on matched masterlist mods, 902 of them resolved to a uuid on both
   ends and usable as load-after constraints today.
 
@@ -38,12 +38,12 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 - BG3CraftingUpdate: Gameplay (fuzzy match)
 - Durge Noblestalk Memory Swap: Gameplay (fuzzy match)
 - IllithidPowersOverhaul: Gameplay (fuzzy match)
+- Immersive Icons: User Interface (exact match)
 - kjm_InvulnerableGondians: Gameplay (fuzzy match)
 - Lay on Hands Enhanced - DND 5R: Classes (fuzzy match)
 - AbjurationWizardShield: Gameplay (fuzzy match)
 - AbsoluteWrath_ES: Gameplay (fuzzy match)
 - ArcaneArcher: Classes (fuzzy match)
-- Ase Glamping - Player Housing for Camp: Character Customization (fuzzy match)
 
 ### Sample disagreements
 
@@ -60,8 +60,8 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 - Race CC Universal Automatic Patcher (UAP): ours Bug Fixes (section-majority), Nexus says Races
 - HT_Early Access Scenes Restored: ours Bug Fixes (section-majority), Nexus says Gameplay
 - Tepkunset Hair Collection: ours Hair (section-majority), Nexus says Character Customization
-- Essential_Feats: ours Classes (section), Nexus says Gameplay
 - Jerinski's Alt Hairs: ours Hair (section-majority), Nexus says Character Customization
+- Essential_Feats: ours Classes (section), Nexus says Gameplay
 
 ## Unmapped Nexus categories
 
