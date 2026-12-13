@@ -1,6 +1,6 @@
 # Masterlist coverage report
 
-Generated 2026-12-12T20:14:45.149Z by `scripts/mine-corpus.mjs`.
+Generated 2026-12-13T19:35:50.095Z by `scripts/mine-corpus.mjs`.
 
 ## Corpus
 
@@ -61,13 +61,13 @@ inferred entry stores its agreement score as `evidence.confidence`.
 - `Animations`: 204
 - `User Interface`: 214
 - `Clothing`: 154
-- `Equipment`: 1875
+- `Equipment`: 1874
 - `Miscellaneous`: 237
 - `Spells`: 929
 - `Dyes`: 87
 - `Armor`: 407
 - `Weapons`: 562
-- `Gameplay`: 732
+- `Gameplay`: 733
 - `Races`: 346
 - `Classes`: 1511
 - `Character Customization`: 517
