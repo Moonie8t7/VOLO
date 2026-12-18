@@ -8,8 +8,8 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 |---|---|
 | Masterlist mods | 12556 |
 | Matched exactly by name | 2879 |
-| Matched fuzzily (>= 0.9) | 760 |
-| Unmatched | 8917 |
+| Matched fuzzily (>= 0.9) | 761 |
+| Unmatched | 8916 |
 
 ## What the match would add
 
