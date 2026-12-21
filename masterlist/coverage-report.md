@@ -1,14 +1,14 @@
 # Masterlist coverage report
 
-Generated 2026-12-20T10:40:39.259Z by `scripts/mine-corpus.mjs`.
+Generated 2026-12-21T02:54:20.572Z by `scripts/mine-corpus.mjs`.
 
 ## Corpus
 
 | | |
 |---|---|
-| Load orders analysed | 244 |
+| Load orders analysed | 245 |
 | labelled working | 187 |
-| labelled broken | 55 |
+| labelled broken | 56 |
 | load-after edges promoted from catalogues | 914 |
 | unlabelled | 2 |
 | Separator headers parsed | 5521 |
@@ -24,7 +24,7 @@ Calibrated against **Patch 8** (build `4.8.700.7143220`).
 
 BG3 patches change what is compatible, so the build a load order was made on
 matters. Full BG3MM exports record it on the base-game packages, which is where
-this comes from. Only 6 of 244 orders carry it, because the short
+this comes from. Only 6 of 245 orders carry it, because the short
 export format omits dependency metadata entirely.
 
 Builds observed across the corpus, newest first:
@@ -94,11 +94,11 @@ easier to lose.
 
 | Signal | Broken orders | Working orders | Separates? |
 |---|---|---|---|
-| Category pairs against the working consensus | 19.4% | 20.1% | no, and it points the other way |
+| Category pairs against the working consensus | 19.1% | 20.1% | no, and it points the other way |
 | Mods in no working order anywhere | 8% | 0% | yes |
 | Declared dependencies not installed | 0.0 | 0.0 | no |
 
-Measured over 55 broken and 187 working orders, against 145 category conventions, each held by at least 75 percent of at least 500 observed pairs.
+Measured over 56 broken and 187 working orders, against 145 category conventions, each held by at least 75 percent of at least 500 observed pairs.
 
 Read the broken column with that first count in mind. A handful of orders
 cannot say what breaks a game, and the ordering signal still runs backwards,
