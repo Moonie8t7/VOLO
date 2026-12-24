@@ -6,16 +6,16 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 
 | | |
 |---|---|
-| Masterlist mods | 12556 |
+| Masterlist mods | 12560 |
 | Matched exactly by name | 2881 |
-| Matched fuzzily (>= 0.9) | 762 |
-| Unmatched | 8913 |
+| Matched fuzzily (>= 0.9) | 763 |
+| Unmatched | 8916 |
 
 ## What the match would add
 
 - 34 currently unsorted mods would receive a category from their
   Nexus listing.
-- 1179 mods have a Nexus category that disagrees with the
+- 1178 mods have a Nexus category that disagrees with the
   masterlist group. Disagreement is information, not an instruction; each needs
   a look before anything changes.
 - 1945 dependency edges from author-maintained Requirements tables land
