@@ -6,10 +6,10 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 
 | | |
 |---|---|
-| Masterlist mods | 12560 |
-| Matched exactly by name | 2881 |
-| Matched fuzzily (>= 0.9) | 763 |
-| Unmatched | 8916 |
+| Masterlist mods | 12562 |
+| Matched exactly by name | 2880 |
+| Matched fuzzily (>= 0.9) | 764 |
+| Unmatched | 8918 |
 
 ## What the match would add
 
@@ -18,8 +18,8 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 - 1178 mods have a Nexus category that disagrees with the
   masterlist group. Disagreement is information, not an instruction; each needs
   a look before anything changes.
-- 1945 dependency edges from author-maintained Requirements tables land
-  on matched masterlist mods, 902 of them resolved to a uuid on both
+- 1946 dependency edges from author-maintained Requirements tables land
+  on matched masterlist mods, 900 of them resolved to a uuid on both
   ends and usable as load-after constraints today.
 
 ### Sample category fills

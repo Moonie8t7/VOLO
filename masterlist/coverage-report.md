@@ -1,6 +1,6 @@
 # Masterlist coverage report
 
-Generated 2026-12-25T08:08:47.760Z by `scripts/mine-corpus.mjs`.
+Generated 2026-12-25T12:08:48.252Z by `scripts/mine-corpus.mjs`.
 
 ## Corpus
 
@@ -9,7 +9,7 @@ Generated 2026-12-25T08:08:47.760Z by `scripts/mine-corpus.mjs`.
 | Load orders analysed | 247 |
 | labelled working | 187 |
 | labelled broken | 58 |
-| load-after edges promoted from catalogues | 914 |
+| load-after edges promoted from catalogues | 913 |
 | unlabelled | 2 |
 | Separator headers parsed | 5521 |
 | **Unique mods indexed** | **12562** |
@@ -151,7 +151,6 @@ Framework are present in every working order that needs them.
 | `Celestial Threads` | 4 | 3 | 1 |
 | `Ornamental Body Jewellery` | 14 | 10 | 2 |
 | `Bleeding Overhaul` | 16 | 10 | 1 |
-| `HomeBrew - Comprehensive Reworks` | 5 | 3 | 1 |
 
 ## Requirements naming something unknown
 
