@@ -1,18 +1,18 @@
 # Masterlist coverage report
 
-Generated 2026-12-24T12:19:37.253Z by `scripts/mine-corpus.mjs`.
+Generated 2026-12-25T08:08:47.760Z by `scripts/mine-corpus.mjs`.
 
 ## Corpus
 
 | | |
 |---|---|
-| Load orders analysed | 246 |
+| Load orders analysed | 247 |
 | labelled working | 187 |
-| labelled broken | 57 |
+| labelled broken | 58 |
 | load-after edges promoted from catalogues | 914 |
 | unlabelled | 2 |
 | Separator headers parsed | 5521 |
-| **Unique mods indexed** | **12560** |
+| **Unique mods indexed** | **12562** |
 | Seen in more than one order | 8865 |
 | With declared dependencies | 871 |
 | With Script Extender flags | 237 |
@@ -24,7 +24,7 @@ Calibrated against **Patch 8** (build `4.8.700.7143220`).
 
 BG3 patches change what is compatible, so the build a load order was made on
 matters. Full BG3MM exports record it on the base-game packages, which is where
-this comes from. Only 6 of 246 orders carry it, because the short
+this comes from. Only 6 of 247 orders carry it, because the short
 export format omits dependency metadata entirely.
 
 Builds observed across the corpus, newest first:
@@ -40,8 +40,8 @@ Builds observed across the corpus, newest first:
 |---|---|---|
 | Curated override | 98 | highest, hand-verified infrastructure |
 | Human-authored section header | 7743 | high, a modder put it there |
-| Name pattern fallback | 2285 | medium, needs review |
-| Nexus or mod.io listing category | 1301 | medium, the author's own words about what the mod is |
+| Name pattern fallback | 2286 | medium, needs review |
+| Nexus or mod.io listing category | 1302 | medium, the author's own words about what the mod is |
 | Author's other catalogued mods | 17 | medium, a specialist author's habit; needs three catalogued mods with eighty percent in one group |
 | Neighbour inference, 0.85 agreement or better | 112 | high, measured 97 percent accurate at this band |
 | Neighbour inference, 0.70 to 0.85 | 97 | medium, roughly 75 percent accurate, carries a confidence score |
@@ -67,9 +67,9 @@ inferred entry stores its agreement score as `evidence.confidence`.
 - `Dyes`: 87
 - `Armor`: 409
 - `Weapons`: 563
-- `Gameplay`: 733
+- `Gameplay`: 734
 - `Races`: 346
-- `Classes`: 1511
+- `Classes`: 1512
 - `Character Customization`: 517
 - `Bug Fixes`: 553
 - `Accessories`: 126
@@ -94,11 +94,11 @@ easier to lose.
 
 | Signal | Broken orders | Working orders | Separates? |
 |---|---|---|---|
-| Category pairs against the working consensus | 18.8% | 20.1% | no, and it points the other way |
+| Category pairs against the working consensus | 19.5% | 20.1% | no, and it points the other way |
 | Mods in no working order anywhere | 8% | 0% | yes |
 | Declared dependencies not installed | 0.0 | 0.0 | no |
 
-Measured over 57 broken and 187 working orders, against 145 category conventions, each held by at least 75 percent of at least 500 observed pairs.
+Measured over 58 broken and 187 working orders, against 145 category conventions, each held by at least 75 percent of at least 500 observed pairs.
 
 Read the broken column with that first count in mind. A handful of orders
 cannot say what breaks a game, and the ordering signal still runs backwards,
