@@ -6,10 +6,10 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 
 | | |
 |---|---|
-| Masterlist mods | 12562 |
-| Matched exactly by name | 2880 |
+| Masterlist mods | 12567 |
+| Matched exactly by name | 2882 |
 | Matched fuzzily (>= 0.9) | 764 |
-| Unmatched | 8918 |
+| Unmatched | 8921 |
 
 ## What the match would add
 
