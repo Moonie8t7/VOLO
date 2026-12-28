@@ -1,6 +1,6 @@
 # Masterlist coverage report
 
-Generated 2026-12-28T02:11:51.350Z by `scripts/mine-corpus.mjs`.
+Generated 2026-12-28T13:49:31.075Z by `scripts/mine-corpus.mjs`.
 
 ## Corpus
 
@@ -9,12 +9,12 @@ Generated 2026-12-28T02:11:51.350Z by `scripts/mine-corpus.mjs`.
 | Load orders analysed | 251 |
 | labelled working | 190 |
 | labelled broken | 59 |
-| load-after edges promoted from catalogues | 913 |
+| load-after edges promoted from catalogues | 914 |
 | unlabelled | 2 |
 | Separator headers parsed | 5582 |
 | **Unique mods indexed** | **12577** |
 | Seen in more than one order | 8886 |
-| With declared dependencies | 871 |
+| With declared dependencies | 872 |
 | With Script Extender flags | 237 |
 | With author metadata | 1314 |
 
