@@ -6,16 +6,16 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 
 | | |
 |---|---|
-| Masterlist mods | 12577 |
-| Matched exactly by name | 2885 |
-| Matched fuzzily (>= 0.9) | 765 |
-| Unmatched | 8927 |
+| Masterlist mods | 12591 |
+| Matched exactly by name | 2889 |
+| Matched fuzzily (>= 0.9) | 764 |
+| Unmatched | 8938 |
 
 ## What the match would add
 
 - 34 currently unsorted mods would receive a category from their
   Nexus listing.
-- 1180 mods have a Nexus category that disagrees with the
+- 1181 mods have a Nexus category that disagrees with the
   masterlist group. Disagreement is information, not an instruction; each needs
   a look before anything changes.
 - 1947 dependency edges from author-maintained Requirements tables land
@@ -50,8 +50,8 @@ Catalogue scanned through id 9848 of 24245 (crawl still in progress).
 - Tav's Hair Salon: ours Hair (section-majority), Nexus says Character Customization
 - Transmog Enhanced Revamped: ours Miscellaneous (section-majority), Nexus says Gameplay
 - Myky's Hairstyles: ours Hair (section-majority), Nexus says Character Customization
-- AnimationUnlocker: ours Resources (section-majority), Nexus says Animations
 - Faces of Faerun: ours Heads (section-majority), Nexus says Character Customization
+- AnimationUnlocker: ours Resources (section-majority), Nexus says Animations
 - PixellBytes' Adjustable Party Limit: ours Miscellaneous (section-majority), Nexus says Companions
 - Fade's Assorted Treasure Expansion: ours Equipment (section-majority), Nexus says Gameplay
 - Myky's Heads: ours Heads (section-majority), Nexus says Character Customization
