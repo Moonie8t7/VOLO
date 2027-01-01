@@ -1,6 +1,6 @@
 # Masterlist coverage report
 
-Generated 2026-12-31T12:59:09.391Z by `scripts/mine-corpus.mjs`.
+Generated 2027-01-01T13:31:31.265Z by `scripts/mine-corpus.mjs`.
 
 ## Corpus
 
@@ -9,12 +9,12 @@ Generated 2026-12-31T12:59:09.391Z by `scripts/mine-corpus.mjs`.
 | Load orders analysed | 252 |
 | labelled working | 190 |
 | labelled broken | 60 |
-| load-after edges promoted from catalogues | 914 |
+| load-after edges promoted from catalogues | 913 |
 | unlabelled | 2 |
 | Separator headers parsed | 5630 |
 | **Unique mods indexed** | **12591** |
 | Seen in more than one order | 8893 |
-| With declared dependencies | 872 |
+| With declared dependencies | 871 |
 | With Script Extender flags | 237 |
 | With author metadata | 1314 |
 
@@ -67,7 +67,7 @@ inferred entry stores its agreement score as `evidence.confidence`.
 - `Dyes`: 87
 - `Armor`: 411
 - `Weapons`: 566
-- `Gameplay`: 737
+- `Gameplay`: 736
 - `Races`: 346
 - `Classes`: 1513
 - `Character Customization`: 517
@@ -78,7 +78,7 @@ inferred entry stores its agreement score as `evidence.confidence`.
 - `Audio`: 34
 - `Heads`: 759
 - `Hair`: 376
-- `Companions`: 475
+- `Companions`: 476
 - `NPC`: 355
 - `Bodies`: 47
 - `Dice`: 477
